@@ -16,7 +16,7 @@ Voice input inserts a recording's transcript into the unsent draft (`a0608d3f`, 
 
 Side chat forks any standing agent or branch for a typed or spoken conversation. It can read and run quick checks, but it cannot edit files. It can hand work to its source, a branch on screen, or another standing agent. It closes after 20 quiet minutes and sends a summary card when needed (`4ac2d928`, `extensions/side-chat/README.md`). Side chat ships on by default (`d9d02fd3`).
 
-The `viewers` extension gives each allowed Tailscale login its own navigation while conversations and answer cards stay shared (`585db442`, `extensions/viewers/README.md`). Presence shows other people who have the instance open and where they are (`d0e7237a`, `extensions/presence/README.md`).
+For per-login navigation in a shared instance, see [remote access](B16-remote-backup-update.md) (`585db442`). Presence shows other people who have the instance open and where they are (`d0e7237a`, `extensions/presence/README.md`).
 
 The optional `acp` extension opens a direct Antigravity conversation. Ultimate sends only the user's prompt and never approves Antigravity's permission requests (`fe1c9caa`, `extensions/acp/README.md`).
 

@@ -123,7 +123,7 @@ These flows connect the parts at the snapshot. The linked files hold the mechani
 | `extensions/projects/`     | The projects rail for each Ultimate on this machine                            | [Projects](../../extensions/projects/README.md)                    |
 | `extensions/viewers/`      | Separate navigation for each viewer of a shared instance                       | [Viewers](../../extensions/viewers/README.md)                      |
 | `extensions/read-aloud/`   | Spoken agent answers                                                           | [Read aloud](../../extensions/read-aloud/README.md)                |
-| `extensions/antigravity/`  | Models of the Antigravity CLI login                                            | [Antigravity](../../extensions/antigravity/README.md)              |
+| `extensions/antigravity/`  | The external Antigravity agent tool                                            | [Antigravity](../../extensions/antigravity/README.md)              |
 | `extensions/video/`        | Video uploads and `video_ask`                                                  | [Video](../../extensions/video/README.md)                          |
 | `extensions/ui/`           | The log of changes to stored UI state                                          | [UI](../../extensions/ui/README.md)                                |
 | `extensions/reel/`         | The reel of a branch's screenshots                                             | [Reel](../../extensions/reel/README.md)                            |

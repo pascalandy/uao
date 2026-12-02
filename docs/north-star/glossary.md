@@ -188,13 +188,12 @@ Do not use these names for current things:
 - **Exclusive commands**: an extension that `89676a2` removed
 - **Subscription**: the old name for a script trigger. `e099781` replaced subscriptions with script triggers in automations. Not: a subscription login
 - **Automation grant**: approval for an automation's dream, compaction, or chapter action. `ef738270` removed grants and the `act` operation
-- **Forest**: the former word in `AGENTS.md` for a project's conversation tree. The guide removed it (`0f9ca7a9`)
 - **Report judge**: the Jev choice that decided whether a branch report woke its starter or stayed a note. `b47f302e` removed it
 - **Triage**: the model's former decision about whether an upward message should wake @ultimate. State-based rules replaced it (`136d9c01`)
 - **Voice mode**: the former name for spoken Side chat, which replaced the separate voice fork (`4ac2d928`)
 - **Wire**: the former System tab for recent model requests and responses. `f54d8397` removed it
 - **Catch-up**: the former note that told a resumed branch what its siblings did and which target commits were new. `607dd8ca` replaced it with the overlap note
-- **Voice** and **GPT-Live**: the former standing agent of live voice and its audio model. `1401d351` replaced both with voice mode
+- **Voice** and **GPT-Live**: the former standing agent of live voice and its audio model. `1401d351` replaced both with voice mode; `4ac2d928` replaced voice mode with Side chat
 - **React facet**: a `web.tsx` facet. `256f9cee` removed the compat layer that ran it
 - **Graveyard**: the short-lived folder for rejected ideas. `63f87af5` replaced it with tombstones in project memory
 - **Emergency terminal agent**: the former server-independent recovery agent. `17d186bf` removed `pnpm cli` and `ultimate --cli`

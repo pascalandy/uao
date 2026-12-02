@@ -16,7 +16,7 @@ An overlay can give a coordinator deferred tools, even when its base inherits ev
 
 Shipped agent definitions name model families instead of pinned models (`741ec0da`, `06399140`). The branch tool can set the coordinator's family (`0c176481`). A parent can start a subagent from a label, a family or a model, and instructions, with no definition file (`6b0fb859`). A branch sends decisions to @ultimate before it asks the user ([D044](../decisions/D044-branches-ask-the-user.md)).
 
-In a new chapter, a standing subagent can continue its prior conversation with a recap (`08394017`, `extensions/subagents/README.md`).
+In a new chapter, a standing agent can continue its prior conversation with a recap (`08394017`, `extensions/subagents/README.md`).
 
 ## Where it lives
 

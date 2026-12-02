@@ -41,18 +41,17 @@ uao forked from upstream `33c05e9` on 2026-10-23. Its first commit after the for
 uao does not change these files ([D034](decisions/D034-follow-upstream.md)). Read each pointer with its meaning in uao:
 
 - [Push permission](../../AGENTS.md#push-permission) and `docs/worktrees.md` name `origin` as `HazAT/ultimate`. In uao, `origin` is `pascalandy/uao`
-- `extensions/cloud/README.md` still places the backup Worker in `HazAT/ultimate-fleet`. The Worker code remains absent, so uao needs its own Worker for backups (inferred from `67caeb6` and `extensions/cloud/README.md`)
 - `README.md` and the [explainer](sources/explainer-page.md) give a setup prompt for `HazAT/ultimate` (`4c4b02f1`). A uao setup must use `pascalandy/uao` instead (inferred from the remotes)
 - `CONTRIBUTING.md`, `extensions/dream/DREAM.md`, `agents/ultimate.md`, and `skills/integrate-ultimate/SKILL.md` search `HazAT/ultimate` for feature reference PRs (`465cf344`). The contribution policy now accepts selected core improvements ([D016](decisions/D016-personal-project.md))
 - `extensions/update/` compares the clone with `origin`. In uao, the extension follows `pascalandy/uao` (inferred from `extensions/update/README.md` and the remotes)
 - `.ultimate/settings.json` sets `"push": "origin"`, so the lander pushes to `pascalandy/uao` (inferred from the remotes)
 - `README.md` tells a fork to paste the changelog's follow prompt into @ultimate (`c19ee333`). uao does not need that prompt, because it merges upstream each week ([D034](decisions/D034-follow-upstream.md))
 
-The old machine-specific paths and user names in `docs/worktrees.md`, `docs/running.md`, and `extensions/pause/README.md` are gone (`eb5b61d2`). The comment cleanup removed the links to `HazAT/ultimate` pull requests from `lib/schema.ts` and `server/http.ts` (`950a7ef9`, `b889d083`, [D045](decisions/D045-code-explains-itself.md)). `AGENTS.md` no longer advertises the private backup Worker (`55544315`).
+The old machine-specific paths and user names in `docs/worktrees.md`, `docs/running.md`, and `extensions/pause/README.md` are gone (`eb5b61d2`). The comment cleanup removed the links to `HazAT/ultimate` pull requests from `lib/schema.ts` and `server/http.ts` (`950a7ef9`, `b889d083`, [D045](decisions/D045-code-explains-itself.md)). `AGENTS.md` no longer advertises the private backup Worker (`55544315`). The cloud README no longer names `HazAT/ultimate-fleet`; it says that the Worker lives in its own repository and is deployed from there (`extensions/cloud/README.md`, `65b15d79`).
 
 ## Sync rule
 
-The job `uao-sync` merges `upstream/main` into uao each Wednesday through a pull request. The job runs the checks and its two review loops, then merges the pull request without Pascal ([D034](decisions/D034-follow-upstream.md)). To undo one sync, run `git revert -m 1 <merge>` on a branch, and merge that revert through a pull request. The sync pull request lands with a merge commit, never with a squash or a rebase (Pascal, 2026-10-24). A squash or a rebase replaces the upstream commits with new commits, so `check_links.py` rejects the upstream SHAs that the north-star cites. uao keeps its own additions in places that upstream does not edit: `docs/north-star/`, new files in `.ultimate/`, and `~/.ultimate/`.
+The job `uao-sync` merges `upstream/main` into uao each Wednesday through a pull request. The job runs the checks and its two review loops, then merges the pull request without Pascal ([D034](decisions/D034-follow-upstream.md)). To undo one sync, run `git revert -m 1 <merge>` on a branch, and merge that revert through a pull request. The sync pull request lands with a merge commit, never with a squash or a rebase (Pascal, 2026-10-24). A squash or a rebase replaces the upstream commits with new commits, so `check_links.py` rejects the upstream SHAs that the north-star cites. uao keeps its own additions in places that upstream does not edit: `docs/north-star/`, `docs/assets/`, new files in `.ultimate/`, and `~/.ultimate/`.
 
 After each merge:
 
@@ -73,9 +72,10 @@ These upstream texts disagree with the code at the snapshot. uao records these d
 - `extensions/instance/README.md` gives one fixed default preview model. The preview uses its assigned family when no model pin is set (`741ec0da`, `extensions/instance/server.ts`)
 - `docs/subagents.md` lists `voice` among the shipped definitions on the `tiny` family. `1401d351` removed that definition with the Voice agent
 - `docs/settings.md` says Update checks hourly. The timer compares every five minutes; only fetches have an hourly gate (`extensions/update/server.ts`, `extensions/update/README.md`)
+- The forked `README.md` calls a project a forest, says that each project has one root, and says that roots run no turns (`README.md`, `0f9ca7a9`). The lineage guide says that the first branch makes an empty root a tally, and the code refuses input only after `lineage.tally.since` is set (`extensions/lineage/README.md`, `extensions/lineage/server.ts`). An empty root can take turns before its first branch (inferred from `extensions/lineage/server.ts`).
 
 The old list of seven default-off built-ins in `extensions/onboarding/README.md` is gone. The README now names the choices that `extensions/onboarding/choices.web.ts` offers (`5b561d69`). The old pinned-model list is fixed in `docs/subagents.md`. Shipped definitions now name families (`741ec0da`, `b2f7043f`). The event-history description in [Events](../extensions/events.md) does not claim exclusivity, so event triggers do not contradict it (`a7f32b5`). The README now says that some built-ins start off, so it agrees with [D031](decisions/D031-resource-built-ins-off.md) (`464697b3`).
 
-`AGENTS.md` no longer uses the forest wording or says that each project has one root or that roots run no turns (`0f9ca7a9`). The workspaces README now says that a starter gets a waking input only when its branch concludes; otherwise it gets a note (`218c5107`).
+The workspaces README now says that a starter gets a waking input only when its branch concludes; otherwise it gets a note (`218c5107`).
 
 The former health-backup claim is fixed in settings and health docs (`f6a7d570`, `e766c96e`). The former mismatch around automation `act` is gone because grants and `act` were removed (`ef738270`).

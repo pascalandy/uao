@@ -577,11 +577,11 @@ Upstream moves its whole interface from React to Solid in four days ([D046](deci
 Agent messages have no reply path. A subagent reports once to its parent. A branch report wakes its starter only when no work remains under way (`e8fc99c6`, `25a4bec6`, `b47f302e`, [D041](decisions/D041-state-based-waking.md)). An open plan reaches the model as a note before each run (`5e0f1cce`). Each viewer has separate navigation, and the instance shows who else is present (`585db442`, `d0e7237a`, [B12](bricks/B12-human-in-the-loop.md)).
 
 - Added:
-  - durable test runs that return their result as an input (`cf59b966`, [B13](bricks/B13-background-work.md))
+  - durable test runs that return their result as an input (`cf59b966`, [B05](bricks/B05-agent-tools.md))
   - separate navigation for each viewer (`585db442`, [B12](bricks/B12-human-in-the-loop.md))
 - Reworked:
   - messages from one agent to another (`e8cf5ec3`, `25a4bec6`, [B11](bricks/B11-notes-and-messages.md), [D041](decisions/D041-state-based-waking.md))
-  - plans arrive as notes before a run, instead of system sections (`5e0f1cce`, [B11](bricks/B11-notes-and-messages.md))
+  - plans arrive as notes before a run, instead of system sections (`5e0f1cce`, [B07](bricks/B07-conversation-tree.md))
   - Dream's prepare step lists open work and what the handoff leaves out (`43bbf1bc`, [B15](bricks/B15-dreams-and-chapters.md))
 - Removed:
   - waits between agents (`53ffb84e`, [B11](bricks/B11-notes-and-messages.md))
@@ -645,70 +645,73 @@ Other numbers from #230 to #364 have no merge in this sync's history.
 
 ### Outside contributions in the December 2 sync
 
-`git log --merges --format='%h %s' e8abe7f1..d872c7e0` lists the sync's merges. Sixty outside pull requests appear in merge subjects that name `PR #<n>`, `pull request #<n>`, or `pr-<n>`. Each row gives the source commit and the merge that brought it into upstream history.
+`git log --merges --format='%h %s' e8abe7f1..d872c7e0` lists the sync's merges. Sixty-three outside pull requests appear in merge subjects that name `PR #<n>`, `pull request #<n>`, or `pr-<n>`. Each row gives the source commit and the merge that brought it into upstream history.
 
-| PR                                                 | Change                                                          | Work commit and merge  |
-| -------------------------------------------------- | --------------------------------------------------------------- | ---------------------- |
-| [#365](https://github.com/HazAT/ultimate/pull/365) | Prevent false failure notices for a completed branch            | `6ad14aca`, `25923ea8` |
-| [#367](https://github.com/HazAT/ultimate/pull/367) | Name a project in its project setting                           | `5e6e7971`, `dba5661d` |
-| [#373](https://github.com/HazAT/ultimate/pull/373) | Show the Inbox count on the app icon                            | `2cdc8b6e`, `3a959065` |
-| [#374](https://github.com/HazAT/ultimate/pull/374) | Keep the reading position, caret, and keys on web reload        | `ed87f0ca`, `3e258b8d` |
-| [#379](https://github.com/HazAT/ultimate/pull/379) | Stop asking what children are waiting for while they run        | `bad785b3`, `9a28b685` |
-| [#380](https://github.com/HazAT/ultimate/pull/380) | Strip Markdown fences before parsing summary JSON               | `b16a4185`, `c4bfb7b7` |
-| [#382](https://github.com/HazAT/ultimate/pull/382) | Keep old resource fields on reload and fill new fields          | `9fa15c68`, `c499bbab` |
-| [#385](https://github.com/HazAT/ultimate/pull/385) | Send a result to a closed asker as a note                       | `ce99160b`, `d11f4f83` |
-| [#386](https://github.com/HazAT/ultimate/pull/386) | Name the extension when its beforeTool hook blocks a call       | `d5d2d0e4`, `06308509` |
-| [#387](https://github.com/HazAT/ultimate/pull/387) | Merge only the user's queued inputs during composer steering    | `c1fb8f2a`, `001b773a` |
-| [#390](https://github.com/HazAT/ultimate/pull/390) | Clean schedule text for a promptless automation                 | `6853414c`, `e10427fa` |
-| [#391](https://github.com/HazAT/ultimate/pull/391) | Add an action to update to-dos                                  | `be2e59c0`, `a15db6ed` |
-| [#392](https://github.com/HazAT/ultimate/pull/392) | Merge the Vite config for source copies                         | `e5c063cc`, `492eae8c` |
-| [#394](https://github.com/HazAT/ultimate/pull/394) | Link to a relative path in Markdown                             | `f082bea6`, `3bbcc006` |
-| [#395](https://github.com/HazAT/ultimate/pull/395) | Show group previews on foldable screens                         | `8a5faed9`, `f7094c95` |
-| [#397](https://github.com/HazAT/ultimate/pull/397) | Keep the context meter visible on phones                        | `bbc2ea44`, `20a78c33` |
-| [#398](https://github.com/HazAT/ultimate/pull/398) | Reject dictation shorter than the spoken minimum                | `25a593b3`, `559cbdc1` |
-| [#399](https://github.com/HazAT/ultimate/pull/399) | Keep focus after a send-menu choice                             | `005b4e5f`, `989bdbd1` |
-| [#406](https://github.com/HazAT/ultimate/pull/406) | List large MCP servers by tool name and match their schemas     | `b9ccff9f`, `b8b3ac1b` |
-| [#411](https://github.com/HazAT/ultimate/pull/411) | Match release replies to the swap request                       | `9e850750`, `8dc1c147` |
-| [#413](https://github.com/HazAT/ultimate/pull/413) | Skip e2e preparation when ffmpeg has no libx264                 | `39f51448`, `4ae31e9e` |
-| [#415](https://github.com/HazAT/ultimate/pull/415) | Fix queued Dream starts, patch docs, and test hygiene           | `cfaf81e5`, `b0e55a3e` |
-| [#419](https://github.com/HazAT/ultimate/pull/419) | Return focus to the editor after a file attach                  | `e37a4624`, `6fec70ba` |
-| [#421](https://github.com/HazAT/ultimate/pull/421) | Kill a browser if its close call hangs                          | `7b58d845`, `7c79d934` |
-| [#422](https://github.com/HazAT/ultimate/pull/422) | Stop helper process groups when the host dies                   | `f74c73b2`, `54191e80` |
-| [#423](https://github.com/HazAT/ultimate/pull/423) | Rebuild the web UI after a failed first build                   | `9a126f44`, `b878a878` |
-| [#426](https://github.com/HazAT/ultimate/pull/426) | Serve the last web bundle while a new one rebuilds              | `0c437642`, `89e42cae` |
-| [#427](https://github.com/HazAT/ultimate/pull/427) | Block service workers so the question test sees answer requests | `25c8cd4c`, `05c9db3e` |
-| [#434](https://github.com/HazAT/ultimate/pull/434) | Keep the main process error when cleanup also fails             | `5d564f89`, `34bb41a9` |
-| [#436](https://github.com/HazAT/ultimate/pull/436) | Fetch model families again when a newer revision arrives        | `a0c5e9ef`, `860bf680` |
-| [#438](https://github.com/HazAT/ultimate/pull/438) | Ignore old refresh results                                      | `0a368706`, `000a21ce` |
-| [#439](https://github.com/HazAT/ultimate/pull/439) | Limit watchdog receipts and process environments by directory   | `d549ce3b`, `0e80015d` |
-| [#440](https://github.com/HazAT/ultimate/pull/440) | Fix flaky supervisor teardown and extension watcher races       | `d42a3639`, `2f7a5274` |
-| [#441](https://github.com/HazAT/ultimate/pull/441) | Show an actionable error for an unknown extension action        | `2fb817d4`, `fe3de4bb` |
-| [#443](https://github.com/HazAT/ultimate/pull/443) | Keep a landed branch open while background commands run         | `93f48edb`, `b3639e0d` |
-| [#444](https://github.com/HazAT/ultimate/pull/444) | Link extension folders by name when the check runs              | `f21a21c7`, `c5c74060` |
-| [#446](https://github.com/HazAT/ultimate/pull/446) | Read branch, commit, and dirty state with one Git status call   | `3ace1911`, `e1e0ca74` |
-| [#447](https://github.com/HazAT/ultimate/pull/447) | Keep a running automation when history reaches 50 runs          | `c1bb9691`, `c9bbf6e8` |
-| [#448](https://github.com/HazAT/ultimate/pull/448) | Wait for the intent summary before the main model call          | `c02aec0c`, `0b665004` |
-| [#449](https://github.com/HazAT/ultimate/pull/449) | Load the Vite config without writing to the install             | `20062f00`, `dab9485e` |
-| [#450](https://github.com/HazAT/ultimate/pull/450) | Send Pi telemetry through the configured pi-otel                | `7e38e938`, `a6ee56d6` |
-| [#451](https://github.com/HazAT/ultimate/pull/451) | Mark an unanswered read as unread                               | `0b2c66fb`, `3bd8c166` |
-| [#453](https://github.com/HazAT/ultimate/pull/453) | Keep automation state reset in its durable delivery task        | `48a0099f`, `c76e51ae` |
-| [#455](https://github.com/HazAT/ultimate/pull/455) | Forward images when a parent starts or messages a child         | `7be684b5`, `a2e10059` |
-| [#457](https://github.com/HazAT/ultimate/pull/457) | Find a GitHub remote behind an SSH host alias                   | `be045d48`, `30a4ba1b` |
-| [#458](https://github.com/HazAT/ultimate/pull/458) | Let a parent steer a busy child                                 | `d2dbc24c`, `1f3bc574` |
-| [#462](https://github.com/HazAT/ultimate/pull/462) | Keep task links when a Plan worker changes                      | `2776545e`, `56cb3117` |
-| [#468](https://github.com/HazAT/ultimate/pull/468) | Skip node_modules and .git when copying a linked preview        | `2f1086cb`, `25f1ed76` |
-| [#470](https://github.com/HazAT/ultimate/pull/470) | Send an open plan as a note before each model run               | `5e0f1cce`, `223510b8` |
-| [#471](https://github.com/HazAT/ultimate/pull/471) | Wait for the first branch answer before reading its run         | `21248512`, `ced3b06d` |
-| [#474](https://github.com/HazAT/ultimate/pull/474) | Save agent forms to the last overlay                            | `2e64175d`, `13d4ff2b` |
-| [#478](https://github.com/HazAT/ultimate/pull/478) | Conclude a watcher when its script ends                         | `cce35d06`, `56522c44` |
-| [#481](https://github.com/HazAT/ultimate/pull/481) | Keep test servers out of the model cache                        | `39db84e1`, `4f9dd97e` |
-| [#483](https://github.com/HazAT/ultimate/pull/483) | Dismiss an extension error card until its error changes         | `2048e415`, `e9b94125` |
-| [#484](https://github.com/HazAT/ultimate/pull/484) | Link card and message numbers in transcripts                    | `0023597c`, `e82e25d1` |
-| [#486](https://github.com/HazAT/ultimate/pull/486) | Wait for the watcher before removing a landed file              | `7b062e22`, `5c653d70` |
-| [#488](https://github.com/HazAT/ultimate/pull/488) | Save the operation and its length when a message is too long    | `292726fc`, `cbd24a32` |
-| [#489](https://github.com/HazAT/ultimate/pull/489) | List open work and missing handoff items in Dream prepare       | `43bbf1bc`, `1ea4b0c9` |
-| [#490](https://github.com/HazAT/ultimate/pull/490) | Group Dream failures by the calling entry                       | `916218f7`, `8cfa91ec` |
-| [#491](https://github.com/HazAT/ultimate/pull/491) | Change the theme only when it changes                           | `73dfc2c0`, `04a08f25` |
+| PR                                                 | Change                                                                   | Work commit and merge  |
+| -------------------------------------------------- | ------------------------------------------------------------------------ | ---------------------- |
+| [#365](https://github.com/HazAT/ultimate/pull/365) | Prevent false failure notices for a completed branch                     | `6ad14aca`, `25923ea8` |
+| [#367](https://github.com/HazAT/ultimate/pull/367) | Name a project in its project setting                                    | `5e6e7971`, `dba5661d` |
+| [#373](https://github.com/HazAT/ultimate/pull/373) | Show the Inbox count on the app icon                                     | `2cdc8b6e`, `3a959065` |
+| [#374](https://github.com/HazAT/ultimate/pull/374) | Keep the reading position, caret, and keys on web reload                 | `ed87f0ca`, `3e258b8d` |
+| [#379](https://github.com/HazAT/ultimate/pull/379) | Stop asking what children are waiting for while they run                 | `bad785b3`, `9a28b685` |
+| [#380](https://github.com/HazAT/ultimate/pull/380) | Strip Markdown fences before parsing summary JSON                        | `b16a4185`, `c4bfb7b7` |
+| [#382](https://github.com/HazAT/ultimate/pull/382) | Keep old resource fields on reload and fill new fields                   | `9fa15c68`, `c499bbab` |
+| [#385](https://github.com/HazAT/ultimate/pull/385) | Send a result to a closed asker as a note                                | `ce99160b`, `d11f4f83` |
+| [#386](https://github.com/HazAT/ultimate/pull/386) | Name the extension when its beforeTool hook blocks a call                | `d5d2d0e4`, `06308509` |
+| [#387](https://github.com/HazAT/ultimate/pull/387) | Merge only the user's queued inputs during composer steering             | `c1fb8f2a`, `001b773a` |
+| [#390](https://github.com/HazAT/ultimate/pull/390) | Clean schedule text for a promptless automation                          | `6853414c`, `e10427fa` |
+| [#391](https://github.com/HazAT/ultimate/pull/391) | Add an action to update to-dos                                           | `be2e59c0`, `a15db6ed` |
+| [#392](https://github.com/HazAT/ultimate/pull/392) | Merge the Vite config for source copies                                  | `e5c063cc`, `492eae8c` |
+| [#394](https://github.com/HazAT/ultimate/pull/394) | Link to a relative path in Markdown                                      | `f082bea6`, `3bbcc006` |
+| [#395](https://github.com/HazAT/ultimate/pull/395) | Show group previews on foldable screens                                  | `8a5faed9`, `f7094c95` |
+| [#397](https://github.com/HazAT/ultimate/pull/397) | Keep the context meter visible on phones                                 | `bbc2ea44`, `20a78c33` |
+| [#398](https://github.com/HazAT/ultimate/pull/398) | Reject dictation shorter than the spoken minimum                         | `25a593b3`, `559cbdc1` |
+| [#399](https://github.com/HazAT/ultimate/pull/399) | Keep focus after a send-menu choice                                      | `005b4e5f`, `989bdbd1` |
+| [#406](https://github.com/HazAT/ultimate/pull/406) | List large MCP servers by tool name and match their schemas              | `b9ccff9f`, `b8b3ac1b` |
+| [#411](https://github.com/HazAT/ultimate/pull/411) | Match release replies to the swap request                                | `9e850750`, `8dc1c147` |
+| [#413](https://github.com/HazAT/ultimate/pull/413) | Skip e2e preparation when ffmpeg has no libx264                          | `39f51448`, `4ae31e9e` |
+| [#415](https://github.com/HazAT/ultimate/pull/415) | Fix queued Dream starts, patch docs, and test hygiene                    | `cfaf81e5`, `b0e55a3e` |
+| [#419](https://github.com/HazAT/ultimate/pull/419) | Return focus to the editor after a file attach                           | `e37a4624`, `6fec70ba` |
+| [#421](https://github.com/HazAT/ultimate/pull/421) | Kill a browser if its close call hangs                                   | `7b58d845`, `7c79d934` |
+| [#422](https://github.com/HazAT/ultimate/pull/422) | Stop helper process groups when the host dies                            | `f74c73b2`, `54191e80` |
+| [#423](https://github.com/HazAT/ultimate/pull/423) | Rebuild the web UI after a failed first build                            | `9a126f44`, `b878a878` |
+| [#426](https://github.com/HazAT/ultimate/pull/426) | Serve the last web bundle while a new one rebuilds                       | `0c437642`, `89e42cae` |
+| [#427](https://github.com/HazAT/ultimate/pull/427) | Block service workers so the question test sees answer requests          | `25c8cd4c`, `05c9db3e` |
+| [#430](https://github.com/HazAT/ultimate/pull/430) | Carry card options and the old script folder into a new chapter's to-dos | `f97c913d`, `3dea5351` |
+| [#434](https://github.com/HazAT/ultimate/pull/434) | Keep the main process error when cleanup also fails                      | `5d564f89`, `34bb41a9` |
+| [#435](https://github.com/HazAT/ultimate/pull/435) | Keep 402 billing outages in their own health slot                        | `cf61ac79`, `9a5add64` |
+| [#436](https://github.com/HazAT/ultimate/pull/436) | Fetch model families again when a newer revision arrives                 | `a0c5e9ef`, `860bf680` |
+| [#438](https://github.com/HazAT/ultimate/pull/438) | Ignore old refresh results                                               | `0a368706`, `000a21ce` |
+| [#439](https://github.com/HazAT/ultimate/pull/439) | Limit watchdog receipts and process environments by directory            | `d549ce3b`, `0e80015d` |
+| [#440](https://github.com/HazAT/ultimate/pull/440) | Fix flaky supervisor teardown and extension watcher races                | `d42a3639`, `2f7a5274` |
+| [#441](https://github.com/HazAT/ultimate/pull/441) | Show an actionable error for an unknown extension action                 | `2fb817d4`, `fe3de4bb` |
+| [#443](https://github.com/HazAT/ultimate/pull/443) | Keep a landed branch open while background commands run                  | `93f48edb`, `b3639e0d` |
+| [#444](https://github.com/HazAT/ultimate/pull/444) | Link extension folders by name when the check runs                       | `f21a21c7`, `c5c74060` |
+| [#446](https://github.com/HazAT/ultimate/pull/446) | Read branch, commit, and dirty state with one Git status call            | `3ace1911`, `e1e0ca74` |
+| [#447](https://github.com/HazAT/ultimate/pull/447) | Keep a running automation when history reaches 50 runs                   | `c1bb9691`, `c9bbf6e8` |
+| [#448](https://github.com/HazAT/ultimate/pull/448) | Wait for the intent summary before the main model call                   | `c02aec0c`, `0b665004` |
+| [#449](https://github.com/HazAT/ultimate/pull/449) | Load the Vite config without writing to the install                      | `20062f00`, `dab9485e` |
+| [#450](https://github.com/HazAT/ultimate/pull/450) | Send Pi telemetry through the configured pi-otel                         | `7e38e938`, `a6ee56d6` |
+| [#451](https://github.com/HazAT/ultimate/pull/451) | Mark an unanswered read as unread                                        | `0b2c66fb`, `3bd8c166` |
+| [#453](https://github.com/HazAT/ultimate/pull/453) | Keep automation state reset in its durable delivery task                 | `48a0099f`, `c76e51ae` |
+| [#455](https://github.com/HazAT/ultimate/pull/455) | Forward images when a parent starts or messages a child                  | `7be684b5`, `a2e10059` |
+| [#457](https://github.com/HazAT/ultimate/pull/457) | Find a GitHub remote behind an SSH host alias                            | `be045d48`, `30a4ba1b` |
+| [#458](https://github.com/HazAT/ultimate/pull/458) | Let a parent steer a busy child                                          | `d2dbc24c`, `1f3bc574` |
+| [#459](https://github.com/HazAT/ultimate/pull/459) | Name the Git failure in the tool gate                                    | `648575c3`, `4a8a92c9` |
+| [#462](https://github.com/HazAT/ultimate/pull/462) | Keep task links when a Plan worker changes                               | `2776545e`, `56cb3117` |
+| [#468](https://github.com/HazAT/ultimate/pull/468) | Skip node_modules and .git when copying a linked preview                 | `2f1086cb`, `25f1ed76` |
+| [#470](https://github.com/HazAT/ultimate/pull/470) | Send an open plan as a note before each model run                        | `5e0f1cce`, `223510b8` |
+| [#471](https://github.com/HazAT/ultimate/pull/471) | Wait for the first branch answer before reading its run                  | `21248512`, `ced3b06d` |
+| [#474](https://github.com/HazAT/ultimate/pull/474) | Save agent forms to the last overlay                                     | `2e64175d`, `13d4ff2b` |
+| [#478](https://github.com/HazAT/ultimate/pull/478) | Conclude a watcher when its script ends                                  | `cce35d06`, `56522c44` |
+| [#481](https://github.com/HazAT/ultimate/pull/481) | Keep test servers out of the model cache                                 | `39db84e1`, `4f9dd97e` |
+| [#483](https://github.com/HazAT/ultimate/pull/483) | Dismiss an extension error card until its error changes                  | `2048e415`, `e9b94125` |
+| [#484](https://github.com/HazAT/ultimate/pull/484) | Link card and message numbers in transcripts                             | `0023597c`, `e82e25d1` |
+| [#486](https://github.com/HazAT/ultimate/pull/486) | Wait for the watcher before removing a landed file                       | `7b062e22`, `5c653d70` |
+| [#488](https://github.com/HazAT/ultimate/pull/488) | Save the operation and its length when a message is too long             | `292726fc`, `cbd24a32` |
+| [#489](https://github.com/HazAT/ultimate/pull/489) | List open work and missing handoff items in Dream prepare                | `43bbf1bc`, `1ea4b0c9` |
+| [#490](https://github.com/HazAT/ultimate/pull/490) | Group Dream failures by the calling entry                                | `916218f7`, `8cfa91ec` |
+| [#491](https://github.com/HazAT/ultimate/pull/491) | Change the theme only when it changes                                    | `73dfc2c0`, `04a08f25` |
 
 ## Life of a change unit
 
@@ -742,7 +745,7 @@ Landings and their commit trailers can name different conversations. `0eb16c0` n
 | Merge by hand                 | `chore(integration): ...`                     |     24 |
 | Other                         | Free text                                     |    299 |
 
-The row for merges of `main` also counts subjects that start with `Merge main`, and remote-tracking merges of `origin/main` or `coord/main`. Of the 539 landing merges of both shapes, 226 have no trailer and 313 carry trailers (`git log --merges --format='%s %(trailers:key=Ultimate-Conversation,valueonly)' d872c7e0`). Five name conversation 30726, including conflict repair in `23f26ba` (inferred from its body). Two name conversation 377718. The 306 landing merges after `9a79b7f9` name their own conversation. The Other row includes pull request merges and merges of `pr-*` or satellite branches. Its share of all merges grew most in the November 9 sync, from 11.8 to 17.7 percent (53 of 448, then 98 of 553), because outside pull requests land through such merges ([Era 10](#era-10-outside-contributions)). At `11c89136`, the share was 17.9 percent (102 of 570). At `6b6d88b6`, it was 23.6 percent (171 of 726), because the November 18 sync landed 60 outside pull requests. At `e8abe7f1`, it was 24.6 percent (234 of 951). At `d872c7e0`, it is 25.7 percent (299 of 1,164). The December 2 sync lands 60 outside pull requests ([table](#outside-contributions-in-the-december-2-sync)). The six shapes partition all merges, as the command below checks.
+The row for merges of `main` also counts subjects that start with `Merge main`, and remote-tracking merges of `origin/main` or `coord/main`. Of the 539 landing merges of both shapes, 226 have no trailer and 313 carry trailers (`git log --merges --format='%s %(trailers:key=Ultimate-Conversation,valueonly)' d872c7e0`). Five name conversation 30726, including conflict repair in `23f26ba` (inferred from its body). Two name conversation 377718. The 306 landing merges after `9a79b7f9` name their own conversation. The Other row includes pull request merges and merges of `pr-*` or satellite branches. Its share of all merges grew most in the November 9 sync, from 11.8 to 17.7 percent (53 of 448, then 98 of 553), because outside pull requests land through such merges ([Era 10](#era-10-outside-contributions)). At `11c89136`, the share was 17.9 percent (102 of 570). At `6b6d88b6`, it was 23.6 percent (171 of 726), because the November 18 sync landed 60 outside pull requests. At `e8abe7f1`, it was 24.6 percent (234 of 951). At `d872c7e0`, it is 25.7 percent (299 of 1,164). The December 2 sync lands 63 outside pull requests ([table](#outside-contributions-in-the-december-2-sync)). The six shapes partition all merges, as the command below checks.
 
 ### Reproduce the merge shapes
 

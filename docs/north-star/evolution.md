@@ -73,7 +73,7 @@ The conversation lifecycle and the web app have many historical edits. Recent wo
 
 A count covers 62 days. A low count can mean a new path rather than a stable one. For example, `extensions/side-chat` exists only since 2026-10-22 (`34c3633`). A rename starts a new count. Thus, `extensions/messages` has 318 commits (the command above). Before the rename, the Board extension's folder had 94 (`git log --no-merges --oneline d872c7e0 -- extensions/board | wc -l`, `28d657a`).
 
-Seventeen extension folders left `extensions/` before the snapshot. Sixteen were deleted, including the minimap, feature threads, Sketch, Voice, and the redraws extension (`6dfcf451`, `fe08571f`, `e6909945`, `b4de946d`, `4ac2d928`). The Board folder became `extensions/messages` (`28d657a`). This command counts folders that appear in history but are absent at the snapshot:
+Seventeen extension folders left `extensions/` before the snapshot. Sixteen were deleted, including the minimap, feature threads, Sketch, Voice, and the redraws extension (`6dfcf451`, `fe08571f`, `e6909945`, `4533a515`, `b4de946d`). The Board folder became `extensions/messages` (`28d657a`). This command counts folders that appear in history but are absent at the snapshot:
 
 ```sh
 comm -23 \
