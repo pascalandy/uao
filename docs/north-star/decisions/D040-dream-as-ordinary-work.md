@@ -1,6 +1,6 @@
 # D040 Make dreaming ordinary work
 
-Decided 2026-10-27, revised 2026-12-02. Source: upstream. Status: active.
+Decided 2026-10-27, revised 2026-11-26. Source: upstream. Status: active.
 
 @ultimate starts one dream branch with its handoff when the user starts a dream (`be1608a7`, `extensions/dream/DREAM.md`). A built-in automation opens an Inbox ask and starts no dream branch (`eef8b1c1`, `extensions/dream/built-ins.ts`). The trigger wakes @ultimate to write and park a handoff for the user (`eef8b1c1`, `extensions/dream/DREAM.md`).
 
