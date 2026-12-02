@@ -8,7 +8,9 @@ The user talks to one agent, @ultimate, which keeps its conversation between vis
 
 The first-run walkthrough introduces Ultimate before project setup (`79107fdd`). It supports replay and skipping the remaining steps (`79107fdd`, `skills/how-ultimate-works/SKILL.md`). Start here stays in @ultimate's conversation until setup runs or the user dismisses it (`c5ec041a`, `08c63235`). An onboarding start whose run failed before an answer, for example because of an expired login, can start again (`b59483eb`, `e77a4a21`, `extensions/onboarding/README.md`).
 
-A standing agent can send a message to the user, as any conversation except a subagent can ([D044](../decisions/D044-branches-ask-the-user.md), `400f5758`, `3aed7ab8`). Voice mode forks @ultimate for a spoken conversation, and the fork hands the outcome back to @ultimate. The Voice standing agent is gone ([B12](B12-human-in-the-loop.md), [D019](../decisions/D019-standing-agents.md), `1401d351`). The lander is now code with a log conversation ([D042](../decisions/D042-model-free-landing.md)).
+The start screen shows what is still loading and accepts text. When the app is ready, it moves that text to the composer (`879689c6`, `extensions/splash/README.md`).
+
+A standing agent can send a message to the user, as any conversation except a subagent can ([D044](../decisions/D044-branches-ask-the-user.md), `400f5758`, `3aed7ab8`). The Voice standing agent is gone ([D019](../decisions/D019-standing-agents.md), `1401d351`). Spoken conversations now use Side chat ([B12](B12-human-in-the-loop.md), `4ac2d928`). The lander is code with a log conversation ([D042](../decisions/D042-model-free-landing.md)).
 
 @ultimate derives other local projects and their standing agents from project manifests (`08d193b3`, `extensions/messages/remote.ts`). The subagent prompt derives agent models from current definitions (`08d193b3`, `extensions/subagents/server.ts`). Instructions prohibit storing those derived facts in project memory (`08d193b3`, `agents/ultimate.md`).
 
@@ -19,6 +21,7 @@ A failed run of a standing agent, @ultimate included, shows as a card in its own
 - `agents/ultimate.md`: the definition of @ultimate
 - `extensions/subagents/`: standing conversations
 - `extensions/onboarding/`: project setup through @ultimate
+- `extensions/splash/`: the start screen while the app loads
 - `extensions/agent/`: the Agent surface
 
 ## Decisions

@@ -12,9 +12,15 @@ The user can start one hands-off goal and let @ultimate make goal decisions and 
 
 **Play by itself** releases a rate-limit pause after a delay, 30 minutes by default. Only the user can change it or turn it off (`87d81283`, `extensions/pause/README.md`). A pause that the user starts always waits for Play (`extensions/pause/server.ts`).
 
-Voice input inserts a recording's transcript into the unsent draft, through an OpenAI API key (`a0608d3f`, `extensions/voice/README.md`). Dictation now lives in the prompt box (`72db8020`). Voice mode replaces the live voice session and the Voice agent. The user holds a key or the talk bar, and a fork of @ultimate thinks the matter through, speaks its answer, and highlights the sentence that it reads. The fork can read, look things up, and drive the user's page, but it cannot run commands or edit files. When the user agrees, it hands the outcome to @ultimate, or to the branch on screen, as a card (`1401d351`, `a6d74768`, `553717c9`). The user can collect several recordings and send them together (`1e6c09e5`). Voice mode ships off by default. It needs the login of its model, Claude Opus 5.5 by default, and an OpenAI API key for transcription (`59f993ce`, `extensions/voice-live/README.md`).
+Voice input inserts a recording's transcript into the unsent draft (`a0608d3f`, `extensions/dictation/README.md`). Dictation lives in the prompt box (`72db8020`).
 
-Read aloud puts a speaker button on agent messages. It plays the whole answer, which the summary model rewrites lightly for listening (`e78fefa8`, `extensions/read-aloud/README.md`). It uses OpenAI speech with a key, or browser speech without one (`extensions/read-aloud/README.md`). It is on by default, because `defaultOff` does not list it (`e78fefa8`, `shared/extension-api.ts`). The narrator can use a local command for speech (`e8de47a0`).
+Side chat forks any standing agent or branch for a typed or spoken conversation. It can read and run quick checks, but it cannot edit files. It can hand work to its source, a branch on screen, or another standing agent. It closes after 20 quiet minutes and sends a summary card when needed (`4ac2d928`, `extensions/side-chat/README.md`). Side chat ships on by default (`d9d02fd3`).
+
+For per-login navigation in a shared instance, see [remote access](B16-remote-backup-update.md) (`585db442`). Presence shows other people who have the instance open and where they are (`d0e7237a`, `extensions/presence/README.md`).
+
+The optional `acp` extension opens a direct Antigravity conversation. Ultimate sends only the user's prompt and never approves Antigravity's permission requests (`fe1c9caa`, `extensions/acp/README.md`).
+
+Read aloud puts a speaker button on agent messages. It plays the whole answer, which the summary model rewrites lightly for listening (`e78fefa8`, `extensions/read-aloud/README.md`). It marks the part that is speaking, and a click on another part starts playback there (`d59c025a`, `extensions/read-aloud/highlight.web.ts`). It uses OpenAI or Gemini speech when configured, or browser speech without a provider key (`extensions/read-aloud/README.md`). It is on by default (`e78fefa8`, `shared/extension-api.ts`). The narrator can use a local command for speech (`e8de47a0`).
 
 The user can install the web app on a device's home screen (`12fd115c`). Draft images survive a page reload (`4eb6a626`). Between @ultimate's messages, the transcript folds updates and steps into one expandable line (`ebb71f13`).
 
@@ -41,7 +47,9 @@ The narrator is off by default (`extensions/sounds/web.solid.tsx`). When enabled
 - `extensions/pause/`: the host-wide pause
 - `extensions/side-chat/`: side chats
 - `extensions/sounds/`: sound cues
-- `extensions/voice/` and `extensions/voice-live/`: dictated drafts and voice mode
+- `extensions/dictation/`: dictated drafts
+- `extensions/acp/`: direct Antigravity conversations
+- `extensions/presence/` and `extensions/viewers/`: people and per-login navigation
 - `extensions/video/` and `extensions/screen-recorder/`: videos in the prompt box and screen recordings
 - `extensions/reel/`: the reel of a branch's screenshots
 - `extensions/read-aloud/`: spoken answers

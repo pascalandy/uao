@@ -20,7 +20,9 @@ import { basename, dirname, isAbsolute, join, resolve as resolvePath } from 'nod
 import { createHash, randomUUID } from 'node:crypto'
 import type { Context } from '@earendil-works/chord/context'
 import { int, nullable, obj, opt, str } from '@earendil-works/pi-schema'
+import { getAgentDir } from '@earendil-works/pi-coding-agent'
 import { strEnum } from '../../lib/schema.ts'
+import { privateModelsStore } from '../../lib/project-paths.ts'
 import { defineExtension, defineTool, section } from '@earendil-works/pi-durable'
 import type { ExtensionAction } from '../../server/actions.ts'
 import type { ExtensionHost } from '../../server/extensions.ts'
@@ -31,15 +33,21 @@ import type { WorkspaceService } from '../workspaces/api.ts'
 import { cleanPreview, makeOwnerWritable, sweepPreviews } from './cleanup.ts'
 import { implementAction } from '../../lib/actions.ts'
 import { git, isolatable } from '../../lib/git.ts'
-import { ignoring, isMissing, rebuiltOnOpen, meansNone, overshadowed } from '../../lib/errors.ts'
+import {
+  ignoring,
+  isMissing,
+  rebuiltOnOpen,
+  meansNone,
+  overshadowed,
+} from '../../lib/errors.shared.ts'
 import { spawnGroup, stopGroup, sweepPidFiles } from '../../lib/process-group.ts'
-import { within } from '../../lib/timers.ts'
+import { within } from '../../lib/timers.shared.ts'
 import type { Group, GroupProcess } from '../../lib/process-group.ts'
 import { Previews } from '../conversations/api.ts'
 import { ListAction } from './refs.ts'
 import { readSettings, userSettingsPath } from '../../lib/settings.ts'
 import { readFamilies } from '../../lib/families-settings.ts'
-import { BUILTIN_FAMILIES, DEFAULT_FAMILY, FEATURES } from '../../lib/families.ts'
+import { BUILTIN_FAMILIES, DEFAULT_FAMILY, FEATURES } from '../../lib/families.shared.ts'
 
 export const DEFAULT_PREVIEW_MODEL = BUILTIN_FAMILIES[FEATURES.preview.family].model!
 
@@ -90,6 +98,8 @@ const PRIVATE_CONFIG_COPIES = [
   'extensions',
 ]
 
+const withoutVendored = (source: string) => !['.git', 'node_modules'].includes(basename(source))
+
 export async function seedUserHome(from: string, to: string) {
   const source = join(from, '.ultimate')
   await mkdir(dirname(to), { recursive: true })
@@ -104,8 +114,12 @@ export async function seedUserHome(from: string, to: string) {
         dereference: true,
         errorOnExist: true,
         force: false,
+        filter: withoutVendored,
       })
     }
+    const userCatalog = join(getAgentDir(), 'models-store.json')
+    if (await lstat(userCatalog).catch(ignoring(isMissing)))
+      await cp(userCatalog, privateModelsStore(staging), { dereference: true })
     await makeOwnerWritable(target)
     await symlink(join(source, 'tailscale.json'), join(target, 'tailscale.json'))
     await rename(staging, to)
@@ -613,7 +627,8 @@ export default function instanceExtension(
   return defineExtension({
     name: 'instance',
     sections: [
-      section('test_core_changes', async () => {
+      section('test_core_changes', async (input) => {
+        if (!input.agent.tools.some((tool) => tool.name === 'instance')) return undefined
         const model = await previewModelSetting(host)
         const runs = model
           ? `every agent on ${model} (the \`instance.model\` setting)`

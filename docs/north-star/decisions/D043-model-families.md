@@ -2,7 +2,7 @@
 
 Decided 2026-10-28, revised 2026-11-17. Source: upstream. Status: active.
 
-Agent definitions and model features use named model families (`741ec0da`). A model pin takes precedence over a family (`lib/families.ts`). A family in an overlay replaces an earlier model pin (`a0b75c9e`). The Agents panel configures families and their assignments (`490f88b2`). `modelFamilies` in the user settings applies over the built-in families and under the saved and team families of a project (`db80d3fa`).
+Agent definitions and model features use named model families (`741ec0da`). A model pin takes precedence over a family (`lib/families.shared.ts`). A family in an overlay replaces an earlier model pin (`a0b75c9e`). The Agents panel configures families and their assignments (`490f88b2`). `modelFamilies` in the user settings applies over the built-in families and under the saved and team families of a project (`db80d3fa`).
 
 **Why.** One family change sets the model for each assigned agent or feature (`741ec0da`). Open conversations keep their model (`extensions/models/README.md`).
 

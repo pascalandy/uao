@@ -17,9 +17,10 @@ This file defines the names in uao. Each thing has one name, and each name has o
 - **Pi**: Earendil's minimal coding agent. Ultimate shares its logins, models, and settings in `~/.pi/agent` (`docs/running.md`)
 - **Subscription login**: a provider login that Pi marks as a subscription, except `anthropic`. Ultimate treats `anthropic` as the pay-per-token Anthropic API, because Claude uses its subscription only through Claude Code. A conversation on a subscription login never falls back to a pay-per-token login (`extensions/models/fallback.ts`). Not: a subscription, the retired name for a script trigger
 - **Pi Durable**: the library `@earendil-works/pi-durable`. It stores each conversation and its tasks, and it resumes them after a crash (`docs/durability.md`)
-- **Model family**: a named model role with a model, a thinking level, and a color. Agent definitions and features use families (`741ec0da`, `lib/families.ts`). Not: a group of related models from a provider
+- **Model family**: a named model role with a model, a thinking level, and a color. Agent definitions and features use families (`741ec0da`, `lib/families.shared.ts`). Not: a group of related models from a provider
 - **Model pin**: a model set directly in an agent definition or a feature setting. A model pin takes precedence over a family (`lib/agents.ts`, `extensions/conversations/summary-model.ts`)
-- **Antigravity**: the provider that runs the models of the user's Antigravity CLI login as ordinary models (`76280bf9`)
+- **Antigravity**: Google's coding agent. Ultimate can call the unmodified `agy -p` CLI as an external agent (`extensions/antigravity/README.md`)
+- **Agent Client Protocol (ACP)**: the protocol for direct Antigravity conversations. Ultimate sends user text only and does not approve permissions (`extensions/acp/README.md`)
 - **Jev**: the TypeSafe model that gives typed judgments, through the optional `classify` extension (`extensions/classify/`)
 
 ## Work model
@@ -31,7 +32,6 @@ This file defines the names in uao. Each thing has one name, and each name has o
 - **Root**: the top conversation of a project's tree. It becomes a tally when its first branch starts, and then it accepts no input and runs no turns (`extensions/lineage/server.ts`). It holds the project memory and the tally. A project has one root (`extensions/lineage/README.md`)
 - **Tally**: the record that a root keeps of its tree. It holds branch intents, abstracts, notes, and landings. UI: **History** page, also called project context. Code: `lineage.tally` (`76eaa574`). Not: the context window of a model
 - **History**: the read-only page for a project's tally. The sidebar's project path opens it (`76eaa574`, `6ee7d47c`)
-- **Forest**: the word that `AGENTS.md` uses for a project's conversation trees. Since `86ed900`, a project has one root, so its forest holds one tree (inferred)
 - **Branch**: a conversation that forks from the root or from a branch to do one feature, fix, or experiment. Its prompt is its first input (`extensions/lineage/README.md`). Not: a subagent
 - **Intent**: the one line that names a branch in the tally. The full prompt stays in the branch (`ad1b2dd`)
 - **Abstract**: the summary of one conversation in the tally. The abstract changes with the work. A landing keeps the abstract unchanged (`fc99691`)
@@ -47,7 +47,7 @@ This file defines the names in uao. Each thing has one name, and each name has o
 ## Agents
 
 - **Agent definition**: a Markdown file with frontmatter for an agent's model, tools, and instructions. Built-ins live in `agents/` or an enabled extension's `agents/` folder (`ab959a36`). Early commits call it a "profile" (`703b104`)
-- **Agent mark**: the icon and tint of a standing agent, set by `icon` and `tint` in its frontmatter (`17157665`, `lib/marks.ts`)
+- **Agent mark**: the icon and tint of a standing agent, set by `icon` and `tint` in its frontmatter (`17157665`, `lib/marks.shared.ts`)
 - **Agents tab**: the UI tab where the user edits agent definitions (`extensions/subagents/README.md`). UI: **Agents tab**. Not: the Agent surface
 - **Overlay**: an agent definition with the name of an earlier definition and an `addTools` key. It can change settings, add tools, and append text, but it keeps the earlier instructions (`docs/subagents.md`, `9d40a9b`)
 - **Deferred tool**: a tool that loads when an agent definition names it, including through an overlay's `addTools` (`lib/agents.ts`, `d3178ff`)
@@ -108,16 +108,14 @@ This file defines the names in uao. Each thing has one name, and each name has o
 - **Projects rail**: the switcher at the left edge of the window. It lists each Ultimate that runs on this machine (`f5e963f1`, `extensions/projects/README.md`)
 - **MCP**: Model Context Protocol. Ultimate connects external tool servers and exposes them through one `mcp` tool (`5eae312d`, `extensions/mcp/server.ts`)
 - **Web bundle**: the production build of `web/` and the enabled web facets that the browser runs. A child process builds it, and open pages switch to a new bundle after a change (`47c08a50`, `server/web.ts`). Not: the Vite dev server, which the browser no longer uses
-- **Wire**: an optional System tab that keeps the raw request and response of a conversation's recent model calls. It ships off by default (`9b8f1866`, `c16450c9`, `extensions/wire/README.md`)
 - **UI change log**: the UI tab of the System surface. It shows the `ui.changed` events: changes to stored UI state by a person or an agent, except `shell.*` keys, with values other than flags, numbers, and null redacted (`45b6719e`, `server/events.ts`)
 
 ## Messages and the user
 
-- **Message**: a durable delivery that wakes its recipient. One-way updates to a subagent's parent or a branch's starter become notes instead (`136d9c01`). Code: extension `messages`, events `board.*`
-- **Note**: context that starts no turn. The `note` tool writes context for the recipient's next input (`extensions/lineage/README.md`). Upward one-way messages reach its next model request, also during a run (`extensions/messages/README.md`). Not: the comment field on an answer card, whose reply wakes the sender (`extensions/questions/README.md`)
+- **Message**: a durable delivery that steers or queues another agent's work. Agent-to-agent messages have no reply path (`extensions/messages/README.md`). Code: extension `messages`, events `board.*`
+- **Note**: context that starts no turn. The recipient reads it with its next request (`extensions/lineage/README.md`, `extensions/messages/README.md`). Not: the comment field on an answer card, whose reply wakes the sender (`extensions/questions/README.md`)
 - **Starter**: the conversation that called `branch`. Code: a branch's `board.started` document (`extensions/messages/branch.ts`)
-- **Report**: a branch's final answer that wakes its starter when no work remains under way. Code: `report: true` (`136d9c01`)
-- **Report judge**: the Jev choice that decides whether a would-be report wakes the starter or stays a note. Code: the `messages.judge` point, which `classify` provides (`161901f2`)
+- **Report**: the one final answer a helper sends to its caller. A branch report wakes its starter only when no work remains under way (`extensions/messages/README.md`)
 - **Notify**: a request to know when another conversation finishes. Code: the tool `notify` (`AGENTS.md`)
 - **Steer**: a message that enters a run in progress, after the current tool calls (`extensions/messages/README.md`)
 - **Question**: one structured request for a user answer, carried by a message (`extensions/messages/questions.ts`). Its answer card stays open until the user answers or dismisses the message (`extensions/questions/README.md`)
@@ -128,15 +126,16 @@ This file defines the names in uao. Each thing has one name, and each name has o
 - **Goal decision**: a choice that @ultimate records for the user during a hands-off goal, including the reason (`extensions/goal/README.md`). Code: `goal {action: 'decide'}`. Not: a north-star decision
 - **Goal report**: the card that records a hands-off goal's outcome, criteria, summary, and goal decisions (`extensions/goal/README.md`). UI: **Hands-off report**. Code: `goal.report`
 - **To-do**: an open item for the user or for @ultimate, in one short list for each project (`extensions/todos/README.md`)
-- **Side chat**: a temporary fork of @ultimate for a tangent. The user discards it, or injects a summary into the main conversation (`extensions/side-chat/README.md`)
+- **Side chat**: a temporary typed or spoken fork of any standing agent or branch. It can read, run quick checks, and hand off a brief, but cannot edit files (`extensions/side-chat/README.md`)
 - **Prompt box**: the box that holds a draft, its attachments, and dictation. The composer is a layer around it, with steer, queue, and stop (`72db8020`)
-- **Voice input**: microphone recording that becomes unsent text at the cursor of the prompt box. Not: voice mode (`a0608d3f`, `72db8020`)
-- **Voice mode**: a push-to-talk conversation with a fork of @ultimate. The fork speaks its answers and hands an agreed outcome back as a card. Code: the `voice-live` extension (`1401d351`)
+- **Voice input**: microphone recording that becomes unsent text at the cursor of the prompt box. Code: the `dictation` extension (`a0608d3f`, `4533a515`)
 - **Reel**: a full-screen slideshow of the screenshots of a branch, beside its question or its landing (`3abdf324`)
 - **Video ask**: the tool `video_ask`, which asks Gemini about a video that the user attached (`604927c2`)
 - **Goal proposal**: a card from @ultimate that the user presses to start a hands-off goal (`1b9c842a`)
-- **Read aloud**: a speaker button on agent messages that plays the whole answer, lightly rewritten for listening (`e78fefa8`, `extensions/read-aloud/README.md`). Not: the narrator
-- **Wait label**: the label on a sidebar row or a System lane that says what a conversation waits on: work, the user, an agent, a remote project, a timer, or its starter (`900c96cc`, `lib/waits.ts`)
+- **Read aloud**: a speaker button on agent messages that plays the whole answer and marks the part being spoken (`e78fefa8`, `d59c025a`, `extensions/read-aloud/README.md`). Not: the narrator
+- **Viewer**: a Tailscale login with a separate navigation view in a shared instance. Conversation state stays shared (`extensions/viewers/README.md`)
+- **Presence**: the optional view of other people who have the instance open and where they are (`extensions/presence/README.md`)
+- **Wait label**: the label that shows when a conversation has work in progress, an open user question, or a subscribed timer (`900c96cc`, `lib/waits.web.ts`, `extensions/messages/README.md`)
 - **Narrator**: optional speech for questions, failures, landings, and new branches. It uses OpenAI audio when a key is present, or browser speech otherwise (`451ac392`)
 - **Push notification**: a Web Push message from the optional `push` extension for a question, a landing, or a failed run of @ultimate. A question's notification can carry Reply and Approve (`ff44988c`, `extensions/push/README.md`)
 - **Attachment**: a file that the user adds to a draft. An image goes inline. Another file uploads to the host, and the prompt names its path (`80016496`, `extensions/attachments/README.md`)
@@ -146,6 +145,7 @@ This file defines the names in uao. Each thing has one name, and each name has o
 ## Background work and records
 
 - **Task**: a unit of work that Pi Durable runs and checkpoints, such as a model request or a tool call ([Pi Durable](https://earendil.com/posts/pi-durable/)). Not: a task in a plan of `extensions/plan/`
+- **Test run**: one test command that the `test` tool runs as durable background work. The caller receives its result as a later input (`extensions/tester/README.md`)
 - **Epic**: a plan record for a piece of work, its approach, and its acceptance criteria. An epic can have no plan tasks (`extensions/plan/README.md`, `34624b5d`)
 - **Effect task**: a durable task for an effect outside the store, such as a post or a push. The commit that decides the effect creates it, and it runs at least once (`4dfe1142`, `lib/effect.ts`)
 - **Background group**: a process group that `bash` starts with `background: true`. Ultimate records it and stops it after its conversation concludes (`5abd5a39`, `extensions/coding-tools/README.md`)
@@ -188,9 +188,12 @@ Do not use these names for current things:
 - **Exclusive commands**: an extension that `89676a2` removed
 - **Subscription**: the old name for a script trigger. `e099781` replaced subscriptions with script triggers in automations. Not: a subscription login
 - **Automation grant**: approval for an automation's dream, compaction, or chapter action. `ef738270` removed grants and the `act` operation
-- **Triage**: the model's former decision about whether a message should wake @ultimate. `136d9c01` replaced it with state-based waking. The report judge weighs only reports ([D041](decisions/D041-state-based-waking.md))
+- **Report judge**: the Jev choice that decided whether a branch report woke its starter or stayed a note. `b47f302e` removed it
+- **Triage**: the model's former decision about whether an upward message should wake @ultimate. State-based rules replaced it (`136d9c01`)
+- **Voice mode**: the former name for spoken Side chat, which replaced the separate voice fork (`4ac2d928`)
+- **Wire**: the former System tab for recent model requests and responses. `f54d8397` removed it
 - **Catch-up**: the former note that told a resumed branch what its siblings did and which target commits were new. `607dd8ca` replaced it with the overlap note
-- **Voice** and **GPT-Live**: the former standing agent of live voice and its audio model. `1401d351` replaced both with voice mode
+- **Voice** and **GPT-Live**: the former standing agent of live voice and its audio model. `1401d351` replaced both with voice mode; `4ac2d928` replaced voice mode with Side chat
 - **React facet**: a `web.tsx` facet. `256f9cee` removed the compat layer that ran it
 - **Graveyard**: the short-lived folder for rejected ideas. `63f87af5` replaced it with tombstones in project memory
 - **Emergency terminal agent**: the former server-independent recovery agent. `17d186bf` removed `pnpm cli` and `ultimate --cli`

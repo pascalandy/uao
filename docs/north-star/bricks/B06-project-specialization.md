@@ -12,6 +12,8 @@ An enabled extension can ship agent definitions in its own `agents/` folder (`ab
 
 An agent definition can name a model family ([D043](../decisions/D043-model-families.md)). A standing agent's frontmatter can set its icon and tint (`17157665`), and a `title` that the UI shows as its name (`b9fb3b92`). A subagent can also start without a definition, from a label, a family or a model, tools, and instructions (`6b0fb859`).
 
+A definition that lists `message` also gets `ask`; `denyTools: [ask]` removes it (`8794f933`, `extensions/subagents/README.md`).
+
 Extensions declare their required secrets for setup and the Secrets panel (`457c5a53`, `40b17d20`). A named provider's login can satisfy a declared secret (`07172eed`). An OpenAI API key login can supply the `OPENAI_API_KEY` of voice. An OAuth login cannot (`fa24927a`).
 
 An agent definition can list the skills that its agent sees in `skills:`. An empty list gives no skills, and no list gives all skills. The Agent card shows the listed skills as pills (`85b68619`, [Discovery and settings](../../../docs/settings.md)). The shipped scout, dream-pass, watcher, and reviewer definitions have empty lists (`3f1ca441`).

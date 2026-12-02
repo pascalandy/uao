@@ -4,7 +4,9 @@ Status: shipped, at the snapshot. Source: upstream.
 
 The user reaches a running Ultimate over Tailscale (`extensions/tailscale/README.md`). Remotes in user settings locate other machines' instances without cloud backups (`2a6d9e51`). Remote reads and `tell` can select a machine (`197a3e3f`, `extensions/codemode/README.md`).
 
-A project can back up to the user's backup Worker and restore on another machine ([D028](../decisions/D028-cloud-only-backs-up.md)). uao does not ship that Worker ([upstream.md](../upstream.md#what-still-points-at-hazat)). A satellite refuses every backup, including forced backups, to protect the owner's history (`2bfc6b22`).
+With `viewers` on, each allowed Tailscale login gets its own navigation in a shared instance (`585db442`, `extensions/viewers/README.md`).
+
+A project can back up to the user's backup Worker and restore on another machine ([D028](../decisions/D028-cloud-only-backs-up.md)). The Worker lives in its own repository and is deployed from there (`extensions/cloud/README.md`, `65b15d79`). A satellite refuses every backup, including forced backups, to protect the owner's history (`2bfc6b22`).
 
 Update ships on by default and follows the clone's origin (`7f011b47`). Its direct update remains fast-forward only (`extensions/update/README.md`). When clone and project are the same repository, the user can ask @ultimate to merge a diverged origin through a coordinator branch (`7f011b47`, `extensions/update/README.md`).
 
