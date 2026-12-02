@@ -73,7 +73,7 @@ The conversation lifecycle and the web app have many historical edits. Recent wo
 
 A count covers 62 days. A low count can mean a new path rather than a stable one. For example, `extensions/side-chat` exists only since 2026-10-22 (`34c3633`). A rename starts a new count. Thus, `extensions/messages` has 318 commits (the command above). Before the rename, the Board extension's folder had 94 (`git log --no-merges --oneline d872c7e0 -- extensions/board | wc -l`, `28d657a`).
 
-Seventeen extension folders left `extensions/` before the snapshot. Sixteen were deleted, including the minimap, feature threads, Sketch, Voice, and the redraws extension (`6dfcf451`, `fe08571f`, `e6909945`, `4533a515`, `b4de946d`). The Board folder became `extensions/messages` (`28d657a`). This command counts folders that appear in history but are absent at the snapshot:
+Seventeen extension folders were absent from `extensions/` at snapshot `d872c7e0`. Fourteen folders were deleted, including the minimap, feature threads, Sketch, and the redraws extension (`6dfcf451`, `fe08571f`, `e6909945`, `b4de946d`). Three folders were renamed: the Board folder became `extensions/messages` (`28d657a`), the voice folder became `extensions/dictation` (`4533a515`), and the live voice folder became `extensions/side-chat` (`d9d02fd3`). This command counts folders that appear in history but are absent at the snapshot:
 
 ```sh
 comm -23 \
@@ -81,7 +81,7 @@ comm -23 \
 	<(git ls-tree -d --name-only d872c7e0:extensions | sort) | wc -l
 ```
 
-Output: `17`. The redraws extension came and went in the November 25 sync, on 2026-11-22 (`d4a349a9`, `b4de946d`). Eight folders are new in this sync: `acp`, `dictation`, `limits`, `manager`, `page-agent`, `presence`, `tester`, and `viewers` (`fe1c9caa`, `4533a515`, `28555d41`, `1fb577c1`, `a8bd21a4`, `d0e7237a`, `cf59b966`, `585db442`). The November 25 sync added `antigravity`, `reel`, `screen-recorder`, `ui`, and `video` (`76280bf9`, `3abdf324`, `9538d3e2`, `bd5246de`, `604927c2`). The November 18 sync added `diagrams`, `entries`, `projects`, and `read-aloud` (`c23dd36a`, `4601a36c`, `f5e963f1`, `e78fefa8`). The November 11 sync added `inbox` (`995c52d4`). The November 9 sync added `attachments`, `push`, `share`, and `wire` (`80016496`, `ff44988c`, `9b8f1866`). [history.md](history.md#eras) lists the main removals by era.
+Output: `17`. The redraws extension came and went in the November 25 sync, on 2026-11-22 (`d4a349a9`, `b4de946d`). Eight folder names are new in this sync: `acp`, `dictation`, `limits`, `manager`, `page-agent`, `presence`, `tester`, and `viewers` (`fe1c9caa`, `4533a515`, `28555d41`, `1fb577c1`, `a8bd21a4`, `d0e7237a`, `cf59b966`, `585db442`). The November 25 sync added `antigravity`, `reel`, `screen-recorder`, `ui`, and `video` (`76280bf9`, `3abdf324`, `9538d3e2`, `bd5246de`, `604927c2`). The November 18 sync added `diagrams`, `entries`, `projects`, and `read-aloud` (`c23dd36a`, `4601a36c`, `f5e963f1`, `e78fefa8`). The November 11 sync added `inbox` (`995c52d4`). The November 9 sync added `attachments`, `push`, `share`, and `wire` (`80016496`, `ff44988c`, `9b8f1866`). [history.md](history.md#eras) lists the main removals by era.
 
 ### Areas that change together
 
