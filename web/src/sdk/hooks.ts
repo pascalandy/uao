@@ -28,8 +28,8 @@ import type { ActionRef, DocRef } from '../../../shared/extension-api.ts'
 import { docRef } from '../../../shared/extension-api.ts'
 import { EVENT_FEED } from '../../../shared/events.ts'
 import type { EventData, EventRecord, EventToken } from '../../../shared/events.ts'
-import { deadline, every } from '../../../lib/timers.ts'
-import type { Cancel } from '../../../lib/timers.ts'
+import { deadline, every } from '../../../lib/timers.shared.ts'
+import type { Cancel } from '../../../lib/timers.shared.ts'
 import { actions, allCommands, regionKeys, regionOpenOn, shellKeys } from './actions.ts'
 import type { Region } from './actions.ts'
 import type { CommandItem, ExtensionRecord } from './registry.ts'
@@ -91,6 +91,14 @@ export {
   shortenPath,
 } from './format.ts'
 export { chordOf, formatKeys, isMac } from './keys.ts'
+export {
+  holdEscape,
+  listShortcuts,
+  onShortcutsChanged,
+  registerShortcut,
+  sameKeys,
+  useShortcut,
+} from './shortcuts.ts'
 /** Whether the device types on a touch keyboard, which focusing an input would slide up over the page. */
 export { touchKeyboard } from './viewport.ts'
 /** The installed link, inline-code and code-block renderers of Markdown, in discovery order (`useExtensions()` records). */
@@ -123,6 +131,8 @@ export type {
   UltimateContext,
   WebExtension,
   ComposerTarget,
+  DictationSink,
+  DictationTake,
   PromptBoxProps,
   PromptInput,
   UploadSource,
@@ -134,12 +144,15 @@ export type {
 } from './types.ts'
 /**
  * The points the core reads: a run's start, the parked runs, a message's reference, the upload target, the empty
- * transcript, the composer's placeholder, a conversation's kind and where an error card sends its report.
+ * transcript, the transcript's marks, the composer's placeholder and talk shortcut, a conversation's kind, a final answer's speaker and where
+ * an error card sends its report.
  */
 export {
+  AnswerSpeaker,
   ComposerPlaceholder,
   ConversationKind,
   Dictation,
+  DictationShortcut,
   EmptyTranscript,
   ErrorReport,
   FileUpload,
@@ -147,6 +160,8 @@ export {
   ParkedRuns,
   PromptRecorder,
   RunStart,
+  TranscriptMark,
+  TranscriptMarks,
 } from './types.ts'
 /** Whether `region` overlays the page on `viewport` (a phone's sidebar, a phone's or tablet's panel) instead of docking. */
 export { overlays } from './viewport.ts'
@@ -154,7 +169,7 @@ export { overlays } from './viewport.ts'
 export { covered } from './resume.ts'
 /** A transcript's shared frame: its entries and scroll elements, for the contributions it renders. */
 export { createTranscriptFrame } from './transcript-frame.ts'
-export { keepLast } from '../../../lib/errors.ts'
+export { keepLast } from '../../../lib/errors.shared.ts'
 export { cn } from 'cn'
 /** The transcript's and composer's reading column classes, for a card that sits in that column. */
 export { column } from '../app/layout.ts'
@@ -325,6 +340,15 @@ export function useExtensionUiState<T extends JsonValue>(key: string, initial: T
 }
 
 /**
+ * Keeps each UI state key apart per person, like the shell's navigation: state of a view one person moves (a dock
+ * opened, a row selected) that must not move another person's screen. Call it once at module level, before any
+ * component reads the keys; `useUiState` then reads and writes the person's own copy.
+ */
+export function perViewerUiState(...keys: string[]) {
+  for (const key of keys) uiState.perViewer(key)
+}
+
+/**
  * Options of `useAction`: `on` is an accessor that triggers another call when its value changes (compared as JSON), and
  * `conversation` the one to call it on instead of the scoped or shown one, such as `ROOT` for state that lives there.
  * `every` polls in ms: a number, or a function of the latest answer returning one (undefined stops polling).
@@ -339,20 +363,28 @@ export type UseActionOptions<T = unknown> = {
 
 /**
  * Calls the server action `ref` with `args`, sharing the result across readers of the same action, args and
- * conversation. Refetches on mount, when `on()` changes, at the `every` interval, on focus with `focus`, and after a
+ * conversation. `args` may be an accessor: the read follows its value. Refetches on mount, when `on()` changes, at the `every` interval, on focus with `focus`, and after a
  * restart. Read `data`, `error` and `loading` through their accessors, or call `refetch()` directly.
  */
 export function useAction<Args, T>(
   ref: ActionRef<Args, T>,
-  ...[args, options = {}]: ActionArgs<Args, UseActionOptions<T>>
+  ...[args, options = {}]: ActionArgs<Args | Accessor<Args>, UseActionOptions<T>>
 ) {
   const { state } = shared()
   const scope = useContext(ConversationScope)
   const scoped = options.conversation ?? scope
   const read = createMemo(() => {
-    const { view, requested } = state()
-    const conversation = scoped ?? view?.conversation.id ?? requested ?? ROOT
-    return reads.get(ref.extension, ref.name, args, conversation)
+    let conversation = scoped
+    if (conversation == null) {
+      const { view, requested } = state()
+      conversation = view?.conversation.id ?? requested ?? ROOT
+    }
+    return reads.get(
+      ref.extension,
+      ref.name,
+      typeof args === 'function' ? (args as Accessor<Args>)() : args,
+      conversation,
+    )
   })
   const [current, setCurrent] = createSignal<ReadState>(() => read().get())
   const interval = createMemo(() =>
@@ -416,6 +448,8 @@ const selected =
 export function useStore<T>(select: (state: State) => T): Accessor<T> {
   return selected(select)()
 }
+export const dismissMissingConversation = (id: ConversationId) =>
+  store.dismissMissingConversation(id)
 /** Stream state: connecting, open, or reconnecting. */
 export const useConnection = selected((state) => state.connection)
 /** Build identity, machine, process, persistence, code, extensions, skills, context files. */
@@ -424,6 +458,12 @@ export const useSystem = selected((state) => state.system)
 export const useConversations = selected((state) => state.conversations)
 /** The live task graph of every conversation. */
 export const useTasks = selected((state) => state.tasks)
+/**
+ * The pages people have open on this server now, this one included, each with whose view it shows (absent for the
+ * shared view) and whether its tab is visible. Pages an agent drives never count. Where a view is lives in its `shell.*`
+ * keys of the raw UI document (`useStore((state) => state.shared)`), `viewer:<viewer>:shell.*` for a named viewer.
+ */
+export const usePages = selected((state) => state.pages)
 
 const eventFeed = docRef<{ events: EventRecord[] }>(EVENT_FEED)
 
@@ -457,6 +497,12 @@ export const useExtensions = once((): Accessor<readonly ExtensionRecord[]> => {
   registry.subscribe(() => setRecords(registry.getSnapshot()))
   return records
 })
+
+/** Whether extension `name` is on in this page: what an extension that `wants` another shows only while it is. */
+export function useEnabled(name: string): Accessor<boolean> {
+  const records = useExtensions()
+  return () => records().some((record) => record.name === name)
+}
 
 /**
  * Page extension readiness: `ready`, `timedOut`, and the names that `failed` or are still `pending`.

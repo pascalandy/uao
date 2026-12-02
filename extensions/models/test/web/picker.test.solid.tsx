@@ -1,10 +1,10 @@
 import { createAgent } from '@ui-sdk/solid/agent'
-import { flush } from 'solid-js'
+import { createSignal, flush } from 'solid-js'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { expectDistinctAgentNames } from '../../../../test/web/agent-names.ts'
 import { FakeSource, fakeSubscriptions } from '../../../../test/web/fake-source.ts'
 import { renderSolid } from '../../../../test/web/solid-dom-setup.ts'
-import { parseConversationId } from '../../../../lib/ids.ts'
+import { parseConversationId } from '../../../../lib/ids.shared.ts'
 import type { ModelsResponse, StreamedView } from '../../../../shared/protocol.ts'
 
 const harness = vi.hoisted(() => ({
@@ -38,10 +38,11 @@ vi.mock('../../../../web/src/sdk/client.ts', async () => {
 import { actions, currentContext } from '../../../../web/src/sdk/actions.ts'
 import { store } from '../../../../web/src/sdk/client.ts'
 import { ConversationScope } from '../../../../web/src/sdk/solid.ts'
+import { writerNow } from '../../../../web/src/sdk/writer.ts'
 import { LoginDialog } from '../../login.solid.tsx'
 import { ModelPicker } from '../../picker.solid.tsx'
-import { ModelControl } from '../../toolbar.solid.tsx'
-import { openLogin } from '../../state.ts'
+import { ModelControl, PickControl } from '../../toolbar.solid.tsx'
+import { openLogin } from '../../state.web.ts'
 import models from '../../web.solid.tsx'
 
 const agent = createAgent()
@@ -286,6 +287,50 @@ it('targets the side chat from thinking controls and the picker, including after
   } finally {
     release()
   }
+})
+
+it('a pick kept outside any conversation offers only families and writes through pickFamily', async () => {
+  const picked: object[] = []
+  const [ref, setRef] = createSignal({ provider: 'faux', modelId: 'orion' })
+  const [family, setFamily] = createSignal<string>()
+  let refuse = true
+  const pick = {
+    name: 'Next',
+    ref,
+    thinking: () => 'low' as const,
+    family,
+    pickFamily: async (name: string) => {
+      picked.push({ name, by: writerNow() })
+      if (refuse) throw new Error('save refused')
+      setFamily(name)
+      setRef({ provider: 'faux', modelId: 'atlas' })
+    },
+  }
+  const container = renderSolid(() => (
+    <>
+      <ModelControl />
+      <PickControl pick={pick} />
+      <ModelPicker />
+    </>
+  ))
+  await sync()
+  const chip = () => container.querySelector('[aria-label="Next model"]')
+  expect(chip()?.textContent).toContain('orion·low')
+  expect(await act('Next model', 'setOpen', true)).toMatchObject({ ok: true })
+  await expectDistinctAgentNames(agent)
+  expect(container.querySelector('[aria-label="Pick another model"]')).toBeNull()
+  expect(container.querySelector('[aria-label="Thinking level"]')).toBeNull()
+  expect(await act('Review family', 'press')).toMatchObject({ ok: true })
+  expect(container.textContent).toContain('save refused')
+  expect(chip()?.textContent).toContain('orion·low')
+  refuse = false
+  expect(await act('Review family', 'press')).toMatchObject({ ok: true })
+  expect(picked).toEqual([
+    { name: 'Review', by: 'agent' },
+    { name: 'Review', by: 'agent' },
+  ])
+  expect(writes()).toEqual([])
+  expect(chip()?.textContent).toContain('Review·low')
 })
 
 it('lets an agent start a provider login and answer a streamed secret prompt without reading it', async ({

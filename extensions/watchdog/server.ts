@@ -1,4 +1,4 @@
-import { parseEntryId, offsetEntryId } from '../../lib/ids.ts'
+import { parseEntryId, offsetEntryId } from '../../lib/ids.shared.ts'
 import type {
   ConversationId,
   Cursor,
@@ -23,12 +23,13 @@ import type { ExtensionHost } from '../../server/extensions.ts'
 import { rateLimited } from '../../lib/rate-limit.ts'
 import { Messages } from '../messages/api.ts'
 import type { Message } from '../messages/api.ts'
-import { ChildFailures, Standing, SubagentsApi } from '../subagents/api.ts'
+import { ChildFailures, Standing } from '../subagents/api.ts'
 import { Roots, Tally } from '../lineage/api.ts'
 import { WatchdogApi } from './api.ts'
 import type { ReportedFailure } from './api.ts'
 import type { Failure } from './refs.ts'
-import { FailureEntry, StandingFailureEntry } from './entries.ts'
+import { FailureEntry, StandingFailureEntry } from './entries.shared.ts'
+import { checkpointEvery } from '../../shared/checkpoint.ts'
 
 async function isTally(tx: Tx, id: ConversationId) {
   if (!(await tx.doc(Roots, ROOT_CONVERSATION_ID)).roots.includes(id)) return false
@@ -52,7 +53,7 @@ const Reported = defineDoc<{ failures: ReportedFailure[] }>({
   scope: 'conversation',
   history: 'latest',
   fork: 'initial',
-  checkpointWhen: () => false,
+  checkpointWhen: checkpointEvery(100),
   initial: () => ({ failures: [] }),
 })
 
@@ -62,7 +63,7 @@ const Receipts = defineDoc<{ highWater?: number; tasks: Record<string, true> }>(
   scope: 'conversation',
   history: 'latest',
   fork: 'initial',
-  checkpointWhen: () => false,
+  checkpointWhen: checkpointEvery(100),
   initial: () => ({ tasks: {} }),
 })
 const terminal = { status: 'terminal', outcome: { status: 'completed', result: null } } as const
@@ -134,6 +135,12 @@ export function diagnose(error: string, assistant?: AssistantMessage) {
       hint: `${missing[1] ?? missing[2]} has no login here. Log in again (⌘K → Log in to a provider), or message the conversation: its next run switches to a model that has one`,
       temporary: false,
     }
+  // Pi upstream: @earendil-works/pi-claude-code@0.1.0 src/claude-cli.ts (patched) names a failed replay rewrite.
+  if (error.startsWith('Claude Code request rewrite failed: '))
+    return {
+      hint: 'This history does not map onto Claude Code’s request, so every retry fails the same way; switch this conversation to another model or hand its work to a fresh branch, and report the mismatch',
+      temporary: false,
+    }
   const provider = /OAuth refresh failed for ([\w-]+)/i.exec(error)?.[1] ?? assistant?.provider
   if (/OAuth refresh failed|invalid_grant/i.test(error))
     return {
@@ -172,11 +179,20 @@ async function retriesBefore(tx: Tx, recipient: ConversationId, runInputs: Submi
 type Generation = TaskRecord<JsonValue, JsonValue, JsonValue>
 const sharedOrderTaskEntryBoundary = (id: Generation['id']) => parseEntryId(Number(id))
 
-function advanceCompletedPrefixWatermark(receipts: { highWater?: number }, tasks: Generation[]) {
+type ReceiptsDocState = { highWater?: number; tasks: Record<string, true> }
+
+function pruneReceipts(receipts: ReceiptsDocState) {
+  if (receipts.highWater === undefined) return
+  for (const id of Object.keys(receipts.tasks))
+    if (Number(id) <= receipts.highWater) delete receipts.tasks[id]
+}
+
+function advanceCompletedPrefixWatermark(receipts: ReceiptsDocState, tasks: Generation[]) {
   for (const task of tasks) {
     if (task.state.status !== 'terminal') break
     receipts.highWater = task.id
   }
+  pruneReceipts(receipts)
 }
 
 async function details(tx: Tx, metadata: ExtensionHost['metadata'], task: Generation) {
@@ -234,7 +250,6 @@ type WatchdogInput = Failure & {
 }
 
 export default function watchdog(host: ExtensionHost) {
-  const subagents = host.need(SubagentsApi)
   const Watchdog = defineTask<
     WatchdogInput,
     { phase: 'wait' } | { phase: 'retry' } | { phase: 'report' },
@@ -325,7 +340,6 @@ export default function watchdog(host: ExtensionHost) {
           })
           reported.failures.sort((a, b) => b.at - a.at)
           reported.failures.splice(FAILURE_LIMIT)
-          await subagents.giveUp(tx, recipient, conversation)
           return terminal
         }, ctx)
       },
@@ -406,7 +420,11 @@ export default function watchdog(host: ExtensionHost) {
         runInputs.some((input) => {
           const match = /^board:(\d+)$/.exec(input.requestId ?? '')
           return (
-            match && messages.some((message) => message.id === Number(match[1]) && message.reply)
+            match &&
+            messages.some(
+              (message) =>
+                message.id === Number(match[1]) && message.reply && message.from !== 'user',
+            )
           )
         })
       )
@@ -510,6 +528,7 @@ export default function watchdog(host: ExtensionHost) {
         } while (cursor)
         receipts.highWater =
           oldestUnfinishedTaskId === Infinity ? newest : oldestUnfinishedTaskId - 1
+        pruneReceipts(receipts)
         return []
       }
       const all = []

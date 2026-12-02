@@ -1,9 +1,9 @@
-import { parseConversationId } from '../../../lib/ids.ts'
+import { parseConversationId } from '../../../lib/ids.shared.ts'
 import type { ConversationId } from '@earendil-works/pi-durable'
 import { ActionError, actionMessage, createApi } from './api.ts'
 import { createReads } from './reads.ts'
 import { errorMessage } from './format.ts'
-import { deadline } from '../../../lib/timers.ts'
+import { deadline } from '../../../lib/timers.shared.ts'
 import { linkedConversation } from './link.ts'
 import { HOME, createRegistry } from './registry.ts'
 import { createStore } from './store.ts'
@@ -62,6 +62,12 @@ export const uiState = createUiState(followsSharedUiState ? api.updateUi : undef
   ...tabOnly,
 })
 
+if (followsSharedUiState && !driven) {
+  const present = () => store.present(document.visibilityState === 'visible')
+  present()
+  addEventListener('visibilitychange', present)
+}
+
 export const uiAgent = createUiAgent()
 
 export const registry = createRegistry()
@@ -117,19 +123,20 @@ function resetRevisionsBeforeUiSnapshot(process: string | undefined, shared: unk
   }
 }
 
+let appliedTheme: string | undefined
+
 store.subscribe(() => {
-  const { shared, ui, system } = store.getState()
+  const { shared, ui, system, viewer } = store.getState()
+  uiState.view(viewer)
   if (system && !registry.getReady().ready) registry.receiveSystem()
 
-  if (system?.web.id && bundle && system.web.id !== bundle) {
-    if (switching) return
+  if (!switching && system?.web.id && bundle && system.web.id !== bundle) {
     switching = true
     sessionStorage.setItem(
       switchKey,
       JSON.stringify({ at: Date.now(), changed: system.web.changed }),
     )
     deadline(reloadNoticeMs, reloadUnlessHeld)
-    return
   }
 
   const process = system && `${system.process.pid}:${system.process.generation}`
@@ -159,12 +166,14 @@ store.subscribe(() => {
     replaceSelection = false
   }
 
-  localStorage.setItem('ultimate.theme', ui.theme)
-  document.documentElement.classList.toggle('dark', ui.theme === 'dark')
-
-  document
-    .querySelector('meta[name=theme-color]')
-    ?.setAttribute('content', ui.theme === 'dark' ? '#111112' : '#f9fafb')
+  if (ui.theme !== appliedTheme) {
+    appliedTheme = ui.theme
+    localStorage.setItem('ultimate.theme', ui.theme)
+    document.documentElement.classList.toggle('dark', ui.theme === 'dark')
+    document
+      .querySelector('meta[name=theme-color]')
+      ?.setAttribute('content', ui.theme === 'dark' ? '#0e0e10' : '#f2f3f5')
+  }
 })
 
 const compactFailures = new Set<string>()
