@@ -18,7 +18,9 @@ Automations joined the core tier. The new core extension `entries` holds the ent
 
 Web facets are Solid files, `web.solid.tsx`, and they import the web SDK as `@/sdk/solid` ([D046](../decisions/D046-solid-interface.md)). A leftover `web.tsx` loads as an error card that asks for the move (`256f9cee`). The UI kit wraps the controls of `@ui-sdk/solid`, so agents see each control by its name ([B05](B05-agent-tools.md), `ae61fc9c`). Lint requires the kit's Button in a Solid file (`3ef4bcc4`). Markdown has its own streaming Solid renderer (`5d8adac1`). The user drags an edge to resize the sidebar or the right panel (`0a9d0d60`).
 
-Lint now enforces more rules on extension code: no comments except contract documentation ([D045](../decisions/D045-code-explains-itself.md)), timers only through `lib/timers.ts` (`b4f0474f`), and a case for each member of a union in a switch (`5d652bb5`). The rules and their checks are in a table in `AGENTS.md` (`b4f0474f`).
+Browser-only TypeScript files use `.web.ts`. Files that run on both sides use `.shared.ts` (`e1ac9209`, `2fd30102`).
+
+Lint now enforces more rules on extension code: no comments except contract documentation ([D045](../decisions/D045-code-explains-itself.md)), timers only through `lib/timers.shared.ts` (`b4f0474f`), and a case for each member of a union in a switch (`5d652bb5`). The rules and their checks are in a table in `AGENTS.md` (`b4f0474f`).
 
 ## Where it lives
 

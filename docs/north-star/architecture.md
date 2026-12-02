@@ -54,7 +54,7 @@ Three folders sit beside the layers. `lib/` holds helpers that extensions share 
   - `project.json` and `conversations.json`: the manifest that other projects read (`docs/durability.md`)
   - `chapters.json`, `chapters/`, and `pending-chapter.json`: the other chapters and a pending switch (`lib/chapters.ts`)
   - `lander/` and `worktrees/`: integration and conversation checkouts, unless project settings choose another path (`2affc7ad`, `extensions/workspaces/README.md`)
-  - `web/`: the built web bundles (`47c08a50`), `attachments/`: uploaded files for 30 days (`80016496`), `wire/`: raw model calls when Wire is on (`9b8f1866`), `voice/`: the recordings of a voice session (`extensions/voice-live/README.md`), and `videos/`: uploaded videos (`extensions/video/README.md`)
+  - `web/`: the built web bundles (`47c08a50`), `attachments/`: uploaded files for 30 days (`80016496`), `side-chat/`: recordings for a Side chat (`extensions/side-chat/README.md`), and `videos/`: uploaded videos (`extensions/video/README.md`)
 - **The user layer**, `~/.ultimate/`: `settings.json`, `trust.json`, `secrets.json`, `health.json`, `AGENTS.md`, `skills/`, `agents/`, `extensions/`, and `automations/`, which holds user script triggers and the state of all script triggers (`docs/settings.md`, `extensions/automations/README.md`, `extensions/secrets/README.md`, `extensions/health/README.md`). `model-families.json` holds project family choices and recent choices (`741ec0da`, `lib/families-settings.ts`)
 - **Pi**, `~/.pi/agent/`: logins, models, and settings that Ultimate shares with Pi. Each machine logs in separately (`README.md`)
 - **The project**, `.ultimate/` in the repository: committed settings, extensions, agents, and skills (`docs/settings.md`). Project script triggers live in `<project>/.ultimate/automations/<slug>/` (`extensions/automations/README.md`)
@@ -78,7 +78,7 @@ These flows connect the parts at the snapshot. The linked files hold the mechani
 - **A hands-off goal.** The user's start action commits the goal and its delivery task (`extensions/goal/server.ts`). Each input reads the current goal into a note before @ultimate runs (`extensions/goal/server.ts`). @ultimate records goal decisions and ends with a goal report ([B12](bricks/B12-human-in-the-loop.md)). A queued start after the goal ends grants nothing (`65a251f`)
 - **A dream.** @ultimate starts an ordinary branch and weighs in on its proposals ([D040](decisions/D040-dream-as-ordinary-work.md)). The dream branch asks the user (`e34af09d`). @ultimate can prepare a chapter, and the user authorizes the switch (`extensions/dream/server.ts`)
 - **Another instance.** Codemode reads and `tools.tell` share `lib/remote.ts`. Discovery tries local instances, user remotes, then the optional cloud register (`2a6d9e51`, `197a3e3f`)
-- **Voice mode.** The page records a turn and sends it to the server, which transcribes it in a durable task. A fork of @ultimate answers, and the page speaks the answer. The fork hands an agreed outcome to @ultimate or to the branch on screen (`1401d351`, `extensions/voice-live/README.md`)
+- **Side chat.** A user can type or talk in a temporary fork of a standing agent or branch. The fork can read and run checks, but cannot edit files. A handoff sends a brief to its source, a branch on screen, or another standing agent. If needed, Side chat returns a summary card without waking its source (`4ac2d928`, `extensions/side-chat/README.md`)
 - **An MCP call.** One tool lists or calls an external server's tools. Trusted settings select servers, and secrets substitute named placeholders (`5eae312d`, `90fa141d`). A transport failure reconnects without resending the call (`16a71d81`)
 
 ## Code map
@@ -97,9 +97,9 @@ These flows connect the parts at the snapshot. The linked files hold the mechani
 | `shared/extension-api.ts`  | Extension API tokens, the core-tier reader, and `defaultOff`                   | [Contracts](../extensions/contracts.md)                            |
 | `lib/`                     | Shared helpers: exec, git, JSON files, settings, secrets, and chapters         | `AGENTS.md`                                                        |
 | `lib/agents.ts`            | Agent definitions, overlay saves, and deferred tools                           | [Subagents](../subagents.md)                                       |
-| `lib/format.ts`            | The time and duration formatters that server code and the web SDK share        | `cac7fcda`                                                         |
+| `lib/format.shared.ts`     | The time and duration formatters that server code and the web SDK share        | `cac7fcda`                                                         |
 | `lib/effect.ts`            | Durable effect tasks for effects outside the store                             | [Durability](../durability.md)                                     |
-| `lib/timers.ts`            | The named timer helpers that lint requires                                     | `b4f0474f`                                                         |
+| `lib/timers.shared.ts`     | The named timer helpers that lint requires                                     | `b4f0474f`                                                         |
 | `web/src/`                 | The app shell, the surface host, and the extension registry                    | [Writing extensions](../../extensions/README.md)                   |
 | `web/src/sdk/`             | The SDK that web facets import as `@/sdk/solid`, including `Card`              | [SDK](../extensions/sdk.md)                                        |
 | `web/src/components/ui/`   | The UI kit over `@ui-sdk/solid`, whose controls agents operate by name         | `skills/solid-ui/SKILL.md`                                         |
@@ -108,20 +108,20 @@ These flows connect the parts at the snapshot. The linked files hold the mechani
 | `skills/`                  | Built-in skills for setup, walkthroughs, extensions, and UI checks             | [Discovery and settings](../settings.md)                           |
 | `server/skills.ts`         | Skill discovery, scopes, diagnostics, and `/skill:name` expansion              | [Discovery and settings](../settings.md)                           |
 | `extensions/messages/`     | Message admission, delivery, state-based reports, replies, and the branch tool | [Messages](../../extensions/messages/README.md#files)              |
-| `lib/families.ts`          | Family defaults, model pins, and assignment rules                              | [Model families](../../extensions/models/README.md#model-families) |
+| `lib/families.shared.ts`   | Family defaults, model pins, and assignment rules                              | [Model families](../../extensions/models/README.md#model-families) |
 | `lib/families-settings.ts` | Family storage and trusted project settings                                    | [Model families](../../extensions/models/README.md#model-families) |
 | `extensions/mcp/`          | External tool servers and configured secret declarations                       | [MCP](../../extensions/mcp/README.md)                              |
 | `extensions/sounds/`       | Notification tones, activity music, and narration                              | [Sounds](../../extensions/sounds/README.md)                        |
 | `extensions/push/`         | Web Push notifications for questions, landings, and failed runs                | [Push](../../extensions/push/README.md)                            |
-| `extensions/wire/`         | Raw model requests and responses, off by default                               | [Wire](../../extensions/wire/README.md)                            |
 | `extensions/plan/`         | Durable epics, plan tasks, and the Plan panel                                  | [Plan](../../extensions/plan/README.md)                            |
 | `extensions/goal/`         | Hands-off goals, goal decisions, and goal reports                              | [Goals](../../extensions/goal/README.md)                           |
 | `extensions/dream/`        | Dream instructions, context triggers, and user-only chapter changes            | [Dreams](../../extensions/dream/README.md)                         |
 | `extensions/keep-warm/`    | Idle cache pings from a sleeping `keep-warm.ping` task                         | [Keep warm](../../extensions/keep-warm/README.md)                  |
-| `extensions/voice-live/`   | Voice mode: a push-to-talk fork of @ultimate and its handoffs                  | [Voice mode](../../extensions/voice-live/README.md)                |
+| `extensions/side-chat/`    | A typed or spoken fork of a standing agent or branch                           | [Side chat](../../extensions/side-chat/README.md)                  |
 | `extensions/status/`       | Read-only instance summary for dashboards                                      | [Status](../../extensions/status/README.md)                        |
 | `extensions/entries/`      | Entry kinds that core extensions on both sides of a dependency read            | [Entries](../../extensions/entries/README.md)                      |
 | `extensions/projects/`     | The projects rail for each Ultimate on this machine                            | [Projects](../../extensions/projects/README.md)                    |
+| `extensions/viewers/`      | Separate navigation for each viewer of a shared instance                       | [Viewers](../../extensions/viewers/README.md)                      |
 | `extensions/read-aloud/`   | Spoken agent answers                                                           | [Read aloud](../../extensions/read-aloud/README.md)                |
 | `extensions/antigravity/`  | Models of the Antigravity CLI login                                            | [Antigravity](../../extensions/antigravity/README.md)              |
 | `extensions/video/`        | Video uploads and `video_ask`                                                  | [Video](../../extensions/video/README.md)                          |

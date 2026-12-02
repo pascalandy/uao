@@ -12,6 +12,8 @@ A landing no longer writes project memory. Memory comes only from judgment: @ult
 
 The Plan panel shows an epic without plan tasks by its status and acceptance criteria (`34624b5d`). Plan text preserves literal tags and line breaks (`34624b5d`). A criterion is confirmed when the coordinator lists it as met, or when the epic is done. Phase estimates the progress of the other criteria. The plan pill shows the confirmed criteria and the criteria that look done, such as `E1 · 3✓ 5/8` (`53e54861`, `extensions/plan/README.md`).
 
+A changed plan sends a compact note before the next run. The system prompt stays unchanged. A new branch starts with an empty plan (`5e0f1cce`, `e68883da`, `extensions/plan/README.md`).
+
 A hover on a branch row in the sidebar shows the branch's summary history (`870a0217`). A steer refreshes the title, summary, and tag of a conversation (`37580ddf`). The overlap note names each overlapping commit with its trailer and paths, and the number of commits that an isolate is behind (`607dd8ca`). It counts untracked files and skips the branch's own commits (`9f79d8da`, `f4b43a67`). Since `9a79b7f9`, each landing merge carries the trailer that the note shows. Before `607dd8ca`, the catch-up also told a branch what its siblings did (`29b5223d`). @ultimate has no workspace, so it gets no commit note (`cbc96a2c`). The sidebar header shows the project's name and its GitHub repository (`45cdaf28`).
 
 ## Where it lives

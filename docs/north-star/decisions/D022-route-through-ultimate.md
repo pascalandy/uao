@@ -8,4 +8,4 @@ Only @ultimate could message the user (`4d3605e`). [D044](D044-branches-ask-the-
 
 **Rejected.** The Board surface, a feed with an inbox for all agents (`eeae136`). Manual creation of roots and branches (`1d2f700`).
 
-**Evidence.** `4d3605e`, `eeae136`, `cf96f4a`, and `f0d80a3`. [The work model](../../../AGENTS.md#how-work-is-organised-a-forest-of-conversation-trees) holds the rule.
+**Evidence.** `4d3605e`, `eeae136`, `cf96f4a`, and `f0d80a3`. [The work model](../../../AGENTS.md#how-work-is-organised) holds the rule.

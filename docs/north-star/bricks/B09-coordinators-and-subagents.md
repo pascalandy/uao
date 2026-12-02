@@ -8,11 +8,15 @@ A coordinator continues unfinished work unless it is blocked or a child, the lan
 
 A temporary provider failure gets up to four automatic continuations, over about 50 minutes, before the watchdog reports it (`0d0516d0`, [Subagents](../../../docs/subagents.md)). A run that a restart cut off gets a card and no retry, because its last step may have partly run (`e600a47f`). A coordinator asks the user directly when the user talks to it (`a7719a89`). A note before an input lists the running children, not a prompt section ([D026](../decisions/D026-stable-system-prompt.md), `a2215282`).
 
+Each subagent run delivers one report to its caller, including a failed or stopped run. The parent's own `subagent stop` returns its tool result instead (`25a4bec6`, `extensions/subagents/README.md`).
+
 In this repository, when a reviewer blocks, the review lead starts an adversarial reviewer. It checks each blocking finding against the code and argues against nitpicks (`2fcc3bfe`, [Subagents](../../../docs/subagents.md)). It runs on the project family `adversarial` (`f145e979`, `.ultimate/settings.json`).
 
 An overlay can give a coordinator deferred tools, even when its base inherits every tool (`lib/agents.ts`, `extensions/messages/branch.ts`).
 
 Shipped agent definitions name model families instead of pinned models (`741ec0da`, `06399140`). The branch tool can set the coordinator's family (`0c176481`). A parent can start a subagent from a label, a family or a model, and instructions, with no definition file (`6b0fb859`). A branch sends decisions to @ultimate before it asks the user ([D044](../decisions/D044-branches-ask-the-user.md)).
+
+In a new chapter, a standing subagent can continue its prior conversation with a recap (`08394017`, `extensions/subagents/README.md`).
 
 ## Where it lives
 

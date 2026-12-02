@@ -4,6 +4,8 @@ Status: shipped, at the snapshot. Source: upstream.
 
 The agent has Pi's default coding tools: read, write, edit, and bash. Codemode lets it run one script that composes tools and reads Ultimate's state. A browser tool lets the agent view and control web pages, including Ultimate's own UI.
 
+The `antigravity` tool runs the unmodified `agy -p` CLI as another agent. It delivers the result as the caller's next input (`cada8bb7`, `extensions/antigravity/README.md`). The `test` tool runs one test command as durable background work and delivers its result as the caller's next input (`cf59b966`, `extensions/tester/README.md`).
+
 The browser can send input and wait for Ultimate's state through `window.ultimate` (`c2a86cad`, `555ed54e`). Driven pages use the same SDK reads and actions as the app (`web/src/sdk/test-hook.ts`). Each page has one agent bridge, where the controls of the UI kit list their names and states. A UI step of the browser tool operates a control by its name, not by a selector or a screenshot (`fa9a3b6e`, `0fd21054`). The browser tool detaches a page that it opens at the host's own origin, so that page saves no shared UI state (`extensions/browser/server.ts`). On other pages that an agent drives, a change that the UI change log records names the agent as its writer (`134703fb`, [B14](B14-everything-on-record.md)). A UI step on a control marked `data-agent-confirm` fails with "Needs a person" (`extensions/browser/README.md`).
 
 Codemode runs on Pi Durable's code mode tool ([D005](../decisions/D005-codemode-sandbox.md)). Reads stay `ultimate.*` globals. The script-only tools `tools.action` and `tools.tell` call extension actions and other projects. A script can also call Pi's `models.*`, such as `models.classify` (`3603c530`, `extensions/codemode/README.md`).
@@ -30,6 +32,8 @@ When the service runs with a delegated cgroup, `bash`, previews, lander checks, 
 - `web/src/sdk/test-hook.ts`: state-based waits for driven pages
 - `extensions/mcp/`: MCP connections, secret declarations, and the single tool
 - `extensions/video/`: video uploads and `video_ask`
+- `extensions/antigravity/`: the external Antigravity agent tool
+- `extensions/tester/`: durable test runs and their results
 
 ## Decisions
 

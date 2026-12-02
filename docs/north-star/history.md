@@ -2,19 +2,19 @@
 
 This file says how upstream reached the [snapshot](upstream.md#snapshot): its eras, the life of a change unit, and how the rules and the team changed. [upstream.md](upstream.md#differences) records uao's additions since the fork. The [bricks](bricks/README.md) say what each part does, and the [decisions](decisions/README.md) say why.
 
-Each date is an author date, as `git log --date=short` shows it. Each count is for upstream at `e8abe7f1`.
+Each date is an author date, as `git log --date=short` shows it. Each count is for upstream at `d872c7e0`.
 
 ## Summary
 
-- Upstream has 3,927 commits from 2026-10-01 to 2026-11-25 (`git rev-list --count e8abe7f1`). Of these commits, 951 are merges (`git rev-list --count --merges e8abe7f1`). The other 2,976 are work commits (`git rev-list --count --no-merges e8abe7f1`)
-- Daniel Griesser authored 3,709 commits, James Groat 21, Juan 21, Tobi Lütke 17, Juliano Julio Costa 16, Maros 13, Yasuhito Takamiya 13, manueldarveau 13, and the agent identity `Ultimate` 12 (`git shortlog -sne e8abe7f1`)
-- 36 other author names have one to nine commits each. They include the agent identity `CI` (1) (`git shortlog -sne e8abe7f1`)
-- 2,575 work commits carry Ultimate's conversation trailer (`git log --no-merges --grep='^Ultimate-Conversation:' --oneline e8abe7f1 | wc -l`). Thus, Ultimate's agents made most of the work (inferred)
-- A change unit is the work of one conversation. The trailers name 1,096 change units, and 669 have one commit (`git log --no-merges --format='%(trailers:key=Ultimate-Conversation,valueonly)' e8abe7f1 | sed '/^$/d' | sort | uniq -c`)
+- Upstream has 4,763 commits from 2026-10-01 to 2026-12-01 (`git rev-list --count d872c7e0`). Of these commits, 1,164 are merges (`git rev-list --count --merges d872c7e0`). The other 3,599 are work commits (`git rev-list --count --no-merges d872c7e0`)
+- The 57 author names include Daniel Griesser (4,464 commits), Maros (31), Juan (27), James Groat (22), Juliano Julio Costa (21), Tobi Lütke (17), TyronXBL (15), Yasuhito Takamiya (14), manueldarveau (13), `Ultimate` (12), and lucian (10) (`git shortlog -sne d872c7e0`)
+- The other 46 author names have one to nine commits each. They include the agent identity `CI` (1) (`git shortlog -sne d872c7e0`)
+- 3,158 work commits carry Ultimate's conversation trailer (`git log --no-merges --format='%(trailers:key=Ultimate-Conversation,valueonly)' d872c7e0 | rg -c .`). Thus, Ultimate's agents made most of the work (inferred)
+- A change unit is the work of one conversation. The trailers name 1,329 change units, and 783 have one commit (`git log --no-merges --format='%(trailers:key=Ultimate-Conversation,valueonly)' d872c7e0 | sed '/^$/d' | sort | uniq -c`)
 
 ## Eras
 
-Upstream went through twelve eras. An era is a span of days with one main theme. `git log --format=%ad --date=short e8abe7f1 | sort | uniq -c` gives the commits of each day. A landing merge puts a change unit on `main` ([Life of a change unit](#life-of-a-change-unit)). A change unit counts in the era of its first work commit. `git log --no-merges --format='%ad %(trailers:key=Ultimate-Conversation,valueonly)' --date=short e8abe7f1` gives each unit and its dates. Commits before 2026-10-14 have no trailer, so the table counts no change unit for them. `git log --merges --format='%ad %s' --date=short e8abe7f1` gives the dates of the landing shapes defined below.
+Upstream went through thirteen eras. An era is a span of days with one main theme. `git log --format=%ad --date=short d872c7e0 | sort | uniq -c` gives the commits of each day. A landing merge puts a change unit on `main` ([Life of a change unit](#life-of-a-change-unit)). A change unit counts in the era of its first work commit. `git log --no-merges --format='%ad %(trailers:key=Ultimate-Conversation,valueonly)' --date=short d872c7e0` gives each unit and its dates. Commits before 2026-10-14 have no trailer, so the table counts no change unit for them. `git log --merges --format='%ad %s' --date=short d872c7e0` gives the dates of the landing shapes defined below.
 
 | Era                      | Dates (2026)   | Commits | Landing merges | Change units | Decisions              |
 | ------------------------ | -------------- | ------: | -------------: | -----------: | ---------------------- |
@@ -29,7 +29,8 @@ Upstream went through twelve eras. An era is a span of days with one main theme.
 | 9 Ordinary work          | 10-25 to 11-01 |     465 |             77 |          184 | D038 to D044           |
 | 10 Outside contributions | 11-02 to 11-13 |     417 |             83 |          174 | none                   |
 | 11 Enforced rules        | 11-14 to 11-18 |     366 |             42 |           92 | D045                   |
-| 12 Solid interface       | 11-19 to 11-25 |   1,094 |             90 |          222 | D046                   |
+| 12 Solid interface       | 11-19 to 11-27 |   1,441 |            127 |          326 | D046                   |
+| 13 One-way messages      | 11-28 to 12-01 |     489 |             82 |          129 | D031, D041 revised     |
 
 The sync of 2026-11-09 adds 177 work commits and 105 merges (`git rev-list --count --no-merges d0a2e17b..32e45c95`, `git rev-list --count --merges d0a2e17b..32e45c95`). Its commits dated up to 2026-11-01 go to era 9. Some author dates precede the old snapshot date because those commits reached upstream later (`8db6c877`, `01d0a9ed`, `db1d8d12`). Era 10 starts on 2026-11-02, when outside pull requests began to land in large numbers ([Outside contributions in the November 9 sync](#outside-contributions-in-the-november-9-sync)).
 
@@ -38,6 +39,8 @@ The sync of 2026-11-11 adds 32 work commits and 17 merges (`git rev-list --count
 The sync of 2026-11-18 adds 270 work commits and 156 merges (`git rev-list --count --no-merges 11c89136..6b6d88b6`, `git rev-list --count --merges 11c89136..6b6d88b6`). Its commits dated up to 2026-11-13 go to era 10, and the later ones start era 11 (`git log --format=%ad --date=short 11c89136..6b6d88b6 | sort | uniq -c`). Four of them have author dates of 2026-11-10 or earlier, because their pull requests landed later (`1ccebc60`, `bc938b06`, `e4a143e3`, `e59a9873`). Era 11 starts on 2026-11-14, when upstream put its rules for code into lint and a rule table ([Era 11](#era-11-enforced-rules)).
 
 The sync of 2026-11-25 adds 936 work commits and 225 merges (`git rev-list --count --no-merges 6b6d88b6..e8abe7f1`, `git rev-list --count --merges 6b6d88b6..e8abe7f1`). Its 67 commits dated 2026-11-16 to 2026-11-18 go to era 11, and the later ones start era 12 (`git log --format=%ad --date=short 6b6d88b6..e8abe7f1 | sort | uniq -c`). Era 12 starts on 2026-11-19, when upstream began to move its interface from React to Solid ([Era 12](#era-12-solid-interface)).
+
+The sync of 2026-12-02 adds 623 work commits and 213 merges (`git rev-list --count --no-merges e8abe7f1..d872c7e0`, `git rev-list --count --merges e8abe7f1..d872c7e0`). Its 347 commits dated 2026-11-24 to 2026-11-27 continue era 12. The other 489 commits, dated 2026-11-28 to 2026-12-01, start era 13 (`git log --format=%ad --date=short e8abe7f1..d872c7e0 | sort | uniq -c`). Era 13 starts with the one-way message model (`e8fc99c6`, [D041](decisions/D041-state-based-waking.md)).
 
 ### Era 1: Foundation
 
@@ -569,6 +572,20 @@ Upstream moves its whole interface from React to Solid in four days ([D046](deci
   - the Voice standing agent and its GPT-Live relay (`1401d351`, [D019](decisions/D019-standing-agents.md))
   - the redraws extension and the dashboard of the migration (`b4de946d`, `2d387ede`)
 
+### Era 13: One-way messages
+
+Agent messages have no reply path. A subagent reports once to its parent. A branch report wakes its starter only when no work remains under way (`e8fc99c6`, `25a4bec6`, `b47f302e`, [D041](decisions/D041-state-based-waking.md)). An open plan reaches the model as a note before each run (`5e0f1cce`). Each viewer has separate navigation, and the instance shows who else is present (`585db442`, `d0e7237a`, [B12](bricks/B12-human-in-the-loop.md)).
+
+- Added:
+  - durable test runs that return their result as an input (`cf59b966`, [B13](bricks/B13-background-work.md))
+  - separate navigation for each viewer (`585db442`, [B12](bricks/B12-human-in-the-loop.md))
+- Reworked:
+  - messages from one agent to another (`e8cf5ec3`, `25a4bec6`, [B11](bricks/B11-notes-and-messages.md), [D041](decisions/D041-state-based-waking.md))
+  - plans arrive as notes before a run, instead of system sections (`5e0f1cce`, [B11](bricks/B11-notes-and-messages.md))
+  - Dream's prepare step lists open work and what the handoff leaves out (`43bbf1bc`, [B15](bricks/B15-dreams-and-chapters.md))
+- Removed:
+  - waits between agents (`53ffb84e`, [B11](bricks/B11-notes-and-messages.md))
+
 ### Outside contributions in the November 25 sync
 
 `git log --merges --format='%h %s' 6b6d88b6..e8abe7f1` lists the merges. Most land through a `Merge branch 'pr-<n>'` merge into a coordinator's Git branch, or through a `Merge PR #<n>` merge. A follow-up commit names the pull request when a coordinator changed it, such as `55743512` for #267:
@@ -626,6 +643,73 @@ Upstream moves its whole interface from React to Solid in four days ([D046](deci
 
 Other numbers from #230 to #364 have no merge in this sync's history.
 
+### Outside contributions in the December 2 sync
+
+`git log --merges --format='%h %s' e8abe7f1..d872c7e0` lists the sync's merges. Sixty outside pull requests appear in merge subjects that name `PR #<n>`, `pull request #<n>`, or `pr-<n>`. Each row gives the source commit and the merge that brought it into upstream history.
+
+| PR                                                 | Change                                                          | Work commit and merge  |
+| -------------------------------------------------- | --------------------------------------------------------------- | ---------------------- |
+| [#365](https://github.com/HazAT/ultimate/pull/365) | Prevent false failure notices for a completed branch            | `6ad14aca`, `25923ea8` |
+| [#367](https://github.com/HazAT/ultimate/pull/367) | Name a project in its project setting                           | `5e6e7971`, `dba5661d` |
+| [#373](https://github.com/HazAT/ultimate/pull/373) | Show the Inbox count on the app icon                            | `2cdc8b6e`, `3a959065` |
+| [#374](https://github.com/HazAT/ultimate/pull/374) | Keep the reading position, caret, and keys on web reload        | `ed87f0ca`, `3e258b8d` |
+| [#379](https://github.com/HazAT/ultimate/pull/379) | Stop asking what children are waiting for while they run        | `bad785b3`, `9a28b685` |
+| [#380](https://github.com/HazAT/ultimate/pull/380) | Strip Markdown fences before parsing summary JSON               | `b16a4185`, `c4bfb7b7` |
+| [#382](https://github.com/HazAT/ultimate/pull/382) | Keep old resource fields on reload and fill new fields          | `9fa15c68`, `c499bbab` |
+| [#385](https://github.com/HazAT/ultimate/pull/385) | Send a result to a closed asker as a note                       | `ce99160b`, `d11f4f83` |
+| [#386](https://github.com/HazAT/ultimate/pull/386) | Name the extension when its beforeTool hook blocks a call       | `d5d2d0e4`, `06308509` |
+| [#387](https://github.com/HazAT/ultimate/pull/387) | Merge only the user's queued inputs during composer steering    | `c1fb8f2a`, `001b773a` |
+| [#390](https://github.com/HazAT/ultimate/pull/390) | Clean schedule text for a promptless automation                 | `6853414c`, `e10427fa` |
+| [#391](https://github.com/HazAT/ultimate/pull/391) | Add an action to update to-dos                                  | `be2e59c0`, `a15db6ed` |
+| [#392](https://github.com/HazAT/ultimate/pull/392) | Merge the Vite config for source copies                         | `e5c063cc`, `492eae8c` |
+| [#394](https://github.com/HazAT/ultimate/pull/394) | Link to a relative path in Markdown                             | `f082bea6`, `3bbcc006` |
+| [#395](https://github.com/HazAT/ultimate/pull/395) | Show group previews on foldable screens                         | `8a5faed9`, `f7094c95` |
+| [#397](https://github.com/HazAT/ultimate/pull/397) | Keep the context meter visible on phones                        | `bbc2ea44`, `20a78c33` |
+| [#398](https://github.com/HazAT/ultimate/pull/398) | Reject dictation shorter than the spoken minimum                | `25a593b3`, `559cbdc1` |
+| [#399](https://github.com/HazAT/ultimate/pull/399) | Keep focus after a send-menu choice                             | `005b4e5f`, `989bdbd1` |
+| [#406](https://github.com/HazAT/ultimate/pull/406) | List large MCP servers by tool name and match their schemas     | `b9ccff9f`, `b8b3ac1b` |
+| [#411](https://github.com/HazAT/ultimate/pull/411) | Match release replies to the swap request                       | `9e850750`, `8dc1c147` |
+| [#413](https://github.com/HazAT/ultimate/pull/413) | Skip e2e preparation when ffmpeg has no libx264                 | `39f51448`, `4ae31e9e` |
+| [#415](https://github.com/HazAT/ultimate/pull/415) | Fix queued Dream starts, patch docs, and test hygiene           | `cfaf81e5`, `b0e55a3e` |
+| [#419](https://github.com/HazAT/ultimate/pull/419) | Return focus to the editor after a file attach                  | `e37a4624`, `6fec70ba` |
+| [#421](https://github.com/HazAT/ultimate/pull/421) | Kill a browser if its close call hangs                          | `7b58d845`, `7c79d934` |
+| [#422](https://github.com/HazAT/ultimate/pull/422) | Stop helper process groups when the host dies                   | `f74c73b2`, `54191e80` |
+| [#423](https://github.com/HazAT/ultimate/pull/423) | Rebuild the web UI after a failed first build                   | `9a126f44`, `b878a878` |
+| [#426](https://github.com/HazAT/ultimate/pull/426) | Serve the last web bundle while a new one rebuilds              | `0c437642`, `89e42cae` |
+| [#427](https://github.com/HazAT/ultimate/pull/427) | Block service workers so the question test sees answer requests | `25c8cd4c`, `05c9db3e` |
+| [#434](https://github.com/HazAT/ultimate/pull/434) | Keep the main process error when cleanup also fails             | `5d564f89`, `34bb41a9` |
+| [#436](https://github.com/HazAT/ultimate/pull/436) | Fetch model families again when a newer revision arrives        | `a0c5e9ef`, `860bf680` |
+| [#438](https://github.com/HazAT/ultimate/pull/438) | Ignore old refresh results                                      | `0a368706`, `000a21ce` |
+| [#439](https://github.com/HazAT/ultimate/pull/439) | Limit watchdog receipts and process environments by directory   | `d549ce3b`, `0e80015d` |
+| [#440](https://github.com/HazAT/ultimate/pull/440) | Fix flaky supervisor teardown and extension watcher races       | `d42a3639`, `2f7a5274` |
+| [#441](https://github.com/HazAT/ultimate/pull/441) | Show an actionable error for an unknown extension action        | `2fb817d4`, `fe3de4bb` |
+| [#443](https://github.com/HazAT/ultimate/pull/443) | Keep a landed branch open while background commands run         | `93f48edb`, `b3639e0d` |
+| [#444](https://github.com/HazAT/ultimate/pull/444) | Link extension folders by name when the check runs              | `f21a21c7`, `c5c74060` |
+| [#446](https://github.com/HazAT/ultimate/pull/446) | Read branch, commit, and dirty state with one Git status call   | `3ace1911`, `e1e0ca74` |
+| [#447](https://github.com/HazAT/ultimate/pull/447) | Keep a running automation when history reaches 50 runs          | `c1bb9691`, `c9bbf6e8` |
+| [#448](https://github.com/HazAT/ultimate/pull/448) | Wait for the intent summary before the main model call          | `c02aec0c`, `0b665004` |
+| [#449](https://github.com/HazAT/ultimate/pull/449) | Load the Vite config without writing to the install             | `20062f00`, `dab9485e` |
+| [#450](https://github.com/HazAT/ultimate/pull/450) | Send Pi telemetry through the configured pi-otel                | `7e38e938`, `a6ee56d6` |
+| [#451](https://github.com/HazAT/ultimate/pull/451) | Mark an unanswered read as unread                               | `0b2c66fb`, `3bd8c166` |
+| [#453](https://github.com/HazAT/ultimate/pull/453) | Keep automation state reset in its durable delivery task        | `48a0099f`, `c76e51ae` |
+| [#455](https://github.com/HazAT/ultimate/pull/455) | Forward images when a parent starts or messages a child         | `7be684b5`, `a2e10059` |
+| [#457](https://github.com/HazAT/ultimate/pull/457) | Find a GitHub remote behind an SSH host alias                   | `be045d48`, `30a4ba1b` |
+| [#458](https://github.com/HazAT/ultimate/pull/458) | Let a parent steer a busy child                                 | `d2dbc24c`, `1f3bc574` |
+| [#462](https://github.com/HazAT/ultimate/pull/462) | Keep task links when a Plan worker changes                      | `2776545e`, `56cb3117` |
+| [#468](https://github.com/HazAT/ultimate/pull/468) | Skip node_modules and .git when copying a linked preview        | `2f1086cb`, `25f1ed76` |
+| [#470](https://github.com/HazAT/ultimate/pull/470) | Send an open plan as a note before each model run               | `5e0f1cce`, `223510b8` |
+| [#471](https://github.com/HazAT/ultimate/pull/471) | Wait for the first branch answer before reading its run         | `21248512`, `ced3b06d` |
+| [#474](https://github.com/HazAT/ultimate/pull/474) | Save agent forms to the last overlay                            | `2e64175d`, `13d4ff2b` |
+| [#478](https://github.com/HazAT/ultimate/pull/478) | Conclude a watcher when its script ends                         | `cce35d06`, `56522c44` |
+| [#481](https://github.com/HazAT/ultimate/pull/481) | Keep test servers out of the model cache                        | `39db84e1`, `4f9dd97e` |
+| [#483](https://github.com/HazAT/ultimate/pull/483) | Dismiss an extension error card until its error changes         | `2048e415`, `e9b94125` |
+| [#484](https://github.com/HazAT/ultimate/pull/484) | Link card and message numbers in transcripts                    | `0023597c`, `e82e25d1` |
+| [#486](https://github.com/HazAT/ultimate/pull/486) | Wait for the watcher before removing a landed file              | `7b062e22`, `5c653d70` |
+| [#488](https://github.com/HazAT/ultimate/pull/488) | Save the operation and its length when a message is too long    | `292726fc`, `cbd24a32` |
+| [#489](https://github.com/HazAT/ultimate/pull/489) | List open work and missing handoff items in Dream prepare       | `43bbf1bc`, `1ea4b0c9` |
+| [#490](https://github.com/HazAT/ultimate/pull/490) | Group Dream failures by the calling entry                       | `916218f7`, `8cfa91ec` |
+| [#491](https://github.com/HazAT/ultimate/pull/491) | Change the theme only when it changes                           | `73dfc2c0`, `04a08f25` |
+
 ## Life of a change unit
 
 At the snapshot, a change unit reaches `main` in these steps:
@@ -641,31 +725,31 @@ At the snapshot, a change unit reaches `main` in these steps:
 
 The landing queue uses `git merge` defaults (`extensions/workspaces/lander.ts`). Git makes a landing merge only if it cannot fast-forward. Its message is `Merge <sha> from #<n> into main` (`extensions/workspaces/lander.ts`). Since `9a79b7f9`, the message also carries the trailer `Ultimate-Conversation: <n>`, so the overlap note of a resumed branch can name its conversation (`607dd8ca`).
 
-The 405 landing merges with `#<n>` name 396 conversations (`git log --merges --format=%s e8abe7f1`). Of these conversations, 316 appear in the work trailers, and the other 80 do not (`git log --no-merges --format='%(trailers:key=Ultimate-Conversation,valueonly)' e8abe7f1`). Their landings contain work from other conversations, as `0eb16c0` shows below. The other units reached `main` by a fast-forward or through another unit, given those merge subjects and trailers (inferred).
+The 524 landing merges with `#<n>` name 514 conversations (`git log --merges --format=%s d872c7e0`). Of these conversations, 408 appear in the work trailers, and the other 106 do not (`git log --no-merges --format='%(trailers:key=Ultimate-Conversation,valueonly)' d872c7e0`). Their landings contain work from other conversations, as `0eb16c0` shows below. The other units reached `main` by a fast-forward or through another unit, given those merge subjects and trailers (inferred).
 
 Landings and their commit trailers can name different conversations. `0eb16c0` names `#209732`. Its commit `8c44921` has trailer `216060`.
 
 ### Commit shapes
 
-`git log --merges --format=%s e8abe7f1` shows 951 merges in six shapes:
+`git log --merges --format=%s d872c7e0` shows 1,164 merges in six shapes:
 
 | Shape                         | Subject                                       | Merges |
 | ----------------------------- | --------------------------------------------- | -----: |
-| Landing merge                 | `Merge <sha> from #<n> into main`             |    405 |
+| Landing merge                 | `Merge <sha> from #<n> into main`             |    524 |
 | Landing merge, old name       | `Merge <sha> from W<n> into main`             |     15 |
-| Merge of `main` into a branch | `Merge branch 'main' into ultimate/...`       |    169 |
+| Merge of `main` into a branch | `Merge branch 'main' into ultimate/...`       |    198 |
 | Merge of a child              | `Merge branch 'ultimate/<hash>-<m>' into ...` |    104 |
 | Merge by hand                 | `chore(integration): ...`                     |     24 |
-| Other                         | Free text                                     |    234 |
+| Other                         | Free text                                     |    299 |
 
-The row for merges of `main` also counts subjects that start with `Merge main`, and remote-tracking merges of `origin/main` or `coord/main`. Of the 420 landing merges of both shapes, 226 have no trailer (`git log --merges --format='%s %(trailers:key=Ultimate-Conversation,valueonly)' e8abe7f1`). The other 194 carry trailers. Five name conversation 30726, including conflict repair in `23f26ba` (inferred from its body). Two name conversation 377718. The 187 landing merges after `9a79b7f9` name their own conversation. The Other row includes pull request merges and merges of `pr-*` or satellite branches. Its share of all merges grew most in the November 9 sync, from 11.8 to 17.7 percent (53 of 448, then 98 of 553), because outside pull requests land through such merges ([Era 10](#era-10-outside-contributions)). At `11c89136`, the share was 17.9 percent (102 of 570). At `6b6d88b6`, it was 23.6 percent (171 of 726), because the November 18 sync landed 60 outside pull requests. At `e8abe7f1`, it is 24.6 percent (234 of 951). The November 25 sync lands 48 outside pull requests ([table](#outside-contributions-in-the-november-25-sync)). The six shapes partition all merges, as the command below checks.
+The row for merges of `main` also counts subjects that start with `Merge main`, and remote-tracking merges of `origin/main` or `coord/main`. Of the 539 landing merges of both shapes, 226 have no trailer and 313 carry trailers (`git log --merges --format='%s %(trailers:key=Ultimate-Conversation,valueonly)' d872c7e0`). Five name conversation 30726, including conflict repair in `23f26ba` (inferred from its body). Two name conversation 377718. The 306 landing merges after `9a79b7f9` name their own conversation. The Other row includes pull request merges and merges of `pr-*` or satellite branches. Its share of all merges grew most in the November 9 sync, from 11.8 to 17.7 percent (53 of 448, then 98 of 553), because outside pull requests land through such merges ([Era 10](#era-10-outside-contributions)). At `11c89136`, the share was 17.9 percent (102 of 570). At `6b6d88b6`, it was 23.6 percent (171 of 726), because the November 18 sync landed 60 outside pull requests. At `e8abe7f1`, it was 24.6 percent (234 of 951). At `d872c7e0`, it is 25.7 percent (299 of 1,164). The December 2 sync lands 60 outside pull requests ([table](#outside-contributions-in-the-december-2-sync)). The six shapes partition all merges, as the command below checks.
 
 ### Reproduce the merge shapes
 
 These patterns are disjoint. The remaining subjects are Other:
 
 ```sh
-git log --merges --format=%s e8abe7f1 | awk '
+git log --merges --format=%s d872c7e0 | awk '
 	/^Merge [0-9a-f]+ from #[0-9]+ into main$/ { landing++; next }
 	/^Merge [0-9a-f]+ from W[0-9]+ into main$/ { old++; next }
 	/^Merge branch '\''main'\''/ || /^Merge main/ ||
@@ -677,14 +761,14 @@ git log --merges --format=%s e8abe7f1 | awk '
 '
 ```
 
-Output: `405 15 169 104 24 234`.
+Output: `524 15 198 104 24 299`.
 
 ### How the process changed
 
 - Eras 1 and 2: each commit went to `main` directly. No merge predates 2026-10-12
 - Era 3: on 2026-10-12, 20 `chore(integration)` merges, such as `d37887a`, put work on `main`. Git does not show which agent made them. The landing queue began on 2026-10-13 (`5c36dcd`). `1d94cbc6` is the first landing merge, and it names `W25966`
 - Era 4: `2166faa` is the first work commit with a trailer, on 2026-10-14. `19f960d` changed the label `W<n>` to `#<n>`, and `930d33e` is the first `#<n>` landing merge. 32 work commits on 2026-10-14 and 2026-10-15 have no trailer
-- Eras 5 to 12: 86 work commits have no trailer (`git log --no-merges --format='%ad %h %(trailers:key=Ultimate-Conversation,valueonly)' --date=short e8abe7f1`). The exceptions to 2026-11-01 are `ce2d46ab`, `d3c39fd`, `d0afb3e1`, `61b25245`, `2affc7ad`, `61a3f990`, `73d018f4`, `7849a479`, `b2b46f1c`, `741ec0da`, `81a29ea1`, `5edd9810`, `fc77dee5`, `5b4de93a`, and `751b5e44`. The November 9 sync adds `dbe9bb50`, `c21f2d6d`, `c99fc625`, `526412e5`, `29b5223d`, `f46c0050`, and `baeece3d`. All of them come from outside pull requests (inferred from the [table](#outside-contributions-in-the-november-9-sync)). The November 18 sync adds 20 more, all from outside pull requests: `e4a143e3`, `e59a9873`, `23d2f511`, `46bdb0dd`, `865d214b`, `8030aac9`, `5015bf60`, `c4b6f915`, `3b6fb3f2`, `439487f2`, `051cf3cb`, `ef16ed0c`, `934c0817`, `debca6f4`, `7b2c18d8`, `8a951c93`, `e8035d0e`, `06bec5e5`, `569ccc43`, and `ceeaae56` ([table](#outside-contributions-in-the-november-18-sync)). The November 25 sync adds 44 more. All 44 have outside authors, from 18 author names (`git log --no-merges --format='%h %an %(trailers:key=Ultimate-Conversation,valueonly)' 6b6d88b6..e8abe7f1`). @ultimate starts branches (`c685a27`)
+- Eras 5 to 13: 126 work commits have no trailer (`git log --no-merges --format='%ad %h %(trailers:key=Ultimate-Conversation,valueonly)' --date=short d872c7e0 | awk '$1 >= "2026-10-17" && NF == 2' | wc -l`). The exceptions to 2026-11-01 are `ce2d46ab`, `d3c39fd`, `d0afb3e1`, `61b25245`, `2affc7ad`, `61a3f990`, `73d018f4`, `7849a479`, `b2b46f1c`, `741ec0da`, `81a29ea1`, `5edd9810`, `fc77dee5`, `5b4de93a`, and `751b5e44`. The November 9 sync adds `dbe9bb50`, `c21f2d6d`, `c99fc625`, `526412e5`, `29b5223d`, `f46c0050`, and `baeece3d`. All of them come from outside pull requests (inferred from the [table](#outside-contributions-in-the-november-9-sync)). The November 18 sync adds 20 more, all from outside pull requests: `e4a143e3`, `e59a9873`, `23d2f511`, `46bdb0dd`, `865d214b`, `8030aac9`, `5015bf60`, `c4b6f915`, `3b6fb3f2`, `439487f2`, `051cf3cb`, `ef16ed0c`, `934c0817`, `debca6f4`, `7b2c18d8`, `8a951c93`, `e8035d0e`, `06bec5e5`, `569ccc43`, and `ceeaae56` ([table](#outside-contributions-in-the-november-18-sync)). The November 25 sync adds 44 more. All 44 have outside authors, from 18 author names (`git log --no-merges --format='%h %an %(trailers:key=Ultimate-Conversation,valueonly)' 6b6d88b6..e8abe7f1`). @ultimate starts branches (`c685a27`). The December 2 sync adds 40 untrailed work commits: `73dfc2c0`, `43bbf1bc`, `7b062e22`, `39db84e1`, `916218f7`, `292726fc`, `2e64175d`, `2776545e`, `7be684b5`, `648575c3`, `be045d48`, `0b2c66fb`, `7e38e938`, `20062f00`, `f21a21c7`, `3ace1911`, `c1bb9691`, `c02aec0c`, `2fb817d4`, `d549ce3b`, `0a368706`, `a0c5e9ef`, `d42a3639`, `cf61ac79`, `5d564f89`, `7b58d845`, `9a126f44`, `f74c73b2`, `9e850750`, `b9ccff9f`, `f082bea6`, `e7b91a2f`, `e5c063cc`, `d5d2d0e4`, `ce99160b`, `9fa15c68`, `ed87f0ca`, `2cdc8b6e`, `5e6e7971`, and `6ad14aca` (`git log --no-merges --format='%h %(trailers:key=Ultimate-Conversation,valueonly)' e8abe7f1..d872c7e0 | awk 'NF == 1' | wc -l`)
 - Era 10: since `9a79b7f9` on 2026-11-07, each landing merge carries the trailer of its conversation. Outside pull requests reach a coordinator's Git branch through `Merge branch 'pr-<n>'` or `Merge PR #<n>`, and then land through the queue (inferred from `fcf7585d` and `9d77dced`)
 - Era 12: since `1e9f8a23` on 2026-11-22, the lander runs `pnpm test:affected` instead of both whole suites. The commit says that the two suites took about 3.2 minutes of each landing ([B10](bricks/B10-isolates-previews-lander.md))
 
@@ -701,12 +785,12 @@ Change unit 59981 has both landing shapes. Landing merge `a03d554` put its first
 
 ## How the rules and the team changed
 
-Up to era 5, most rule changes went to `AGENTS.md`. After era 5, most went to the agent definitions. `git log --no-merges --format=%ad --date=short e8abe7f1 -- <path>` gives these counts:
+Up to era 5, most rule changes went to `AGENTS.md`. After era 5, most went to the agent definitions. `git log --no-merges --format=%ad --date=short d872c7e0 -- <path>` gives these counts:
 
-| Path                              |   1 |   2 |   3 |   4 |   5 |   6 |   7 |   8 |   9 |  10 |  11 |  12 |
-| --------------------------------- | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: |
-| `AGENTS.md`                       |  21 |  12 |  21 |  29 |  23 |   4 |   7 |   9 |  13 |   5 |   6 |   3 |
-| `agents/` and `.ultimate/agents/` |   3 |   0 |   7 |   9 |  22 |  12 |  21 |  38 |  32 |  14 |  15 |  18 |
+| Path                              |   1 |   2 |   3 |   4 |   5 |   6 |   7 |   8 |   9 |  10 |  11 |  12 |  13 |
+| --------------------------------- | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: |
+| `AGENTS.md`                       |  21 |  12 |  21 |  29 |  23 |   4 |   7 |   9 |  13 |   5 |   6 |   8 |  12 |
+| `agents/` and `.ultimate/agents/` |   3 |   0 |   7 |   9 |  22 |  12 |  21 |  38 |  32 |  14 |  15 |  26 |  32 |
 
 Behavior rules live in prompts ([Principle 11](principles.md), `6b8477d`). These are the main changes:
 
@@ -723,5 +807,6 @@ Behavior rules live in prompts ([Principle 11](principles.md), `6b8477d`). These
 - Era 10: `924a0b0c` requires a comment that names the origin of workaround code. `c387c88b` puts each extension's tests in its own folder. `47c08a50` changes the layer table for the production web bundle. `729f493c` splits the extension guide into topic files. `995c52d4` tells @ultimate that open questions wait in the user's Inbox
 - Era 11: `b4f0474f` replaces the origin comment of `924a0b0c` with a reason in the commit message and a regression test, and adds the rule table ([D045](decisions/D045-code-explains-itself.md)). `85b68619` and `3f1ca441` give definitions a skills list. `cd77dc1e` tells @ultimate to remember only what a branch would get wrong without it. `af4f768e`, `07399ebb`, and `739cfda7` keep the facts of outside pull requests and drop their new rules, because prompts carry facts, not rules for failures that did not occur
 - Era 12: `3aed7ab8` lets any conversation except a subagent message the user, and `52054fd9` sends a branch's question pointer to the standing agent that started the branch ([D044](decisions/D044-branches-ask-the-user.md)). `a7719a89` tells a coordinator to ask the user directly when the user talks to it. `161901f2` adds a Jev judge that decides whether a branch's final answer wakes its starter ([D041](decisions/D041-state-based-waking.md)). `2fcc3bfe` adds an adversarial reviewer for this repository, which checks blocking review findings against the code. `f145e979` puts it on a project family. `1401d351` replaces the Voice standing agent with a voice fork of @ultimate ([D019](decisions/D019-standing-agents.md))
+- Era 13: `e8cf5ec3` makes agent messages one-way, and `25a4bec6` gives each subagent run one report. `b47f302e` removes the report judge and makes work status decide whether a branch report wakes its starter ([D041](decisions/D041-state-based-waking.md)). `5e0f1cce` sends an open plan as a note before each run. `585db442` gives each viewer separate navigation.
 
 [Subagents](../subagents.md) describes the team at the snapshot. Families select agent and feature models ([D043](decisions/D043-model-families.md)). New conversations can keep a configured default without a login ([D038](decisions/D038-models-follow-logins.md)). [D036](decisions/D036-previews-on-instance-model.md) records the preview override.
