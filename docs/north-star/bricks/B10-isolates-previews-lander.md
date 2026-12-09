@@ -6,7 +6,7 @@ Each branch works in its own isolate, so several features can change the same co
 
 Only `workspace submit` reaches the project's target branch ([D042](../decisions/D042-model-free-landing.md)). The model-free lander checks and lands the submission (`cfd0e93b`). It wakes the starter only when the landing concludes the branch (`extensions/workspaces/lander.ts`). Failures wake the submitter to fix and submit again (`cfd0e93b`).
 
-The lander refuses a submission that would bypass its project's checks or push setting (`3ffeb666`, `7c4deead`).
+When the project's lander runs checks or pushes, `subagent land` refuses to integrate a child directly into the project checkout (`3ffeb666`, `7c4deead`, `extensions/workspaces/workspaces.ts`).
 
 A project can configure checkout paths and creation and removal commands (`2affc7ad`, `3b71cca5`). Clean checkouts can be released while their unlanded commits stay on their Git branches (`cfd0e93b`). The [workspace mechanics](../../../extensions/workspaces/README.md) describe safe recreation and cleanup.
 

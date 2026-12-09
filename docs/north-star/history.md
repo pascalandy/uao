@@ -7,8 +7,8 @@ Each date is an author date, as `git log --date=short` shows it. Each count is f
 ## Summary
 
 - Upstream has 5,076 commits from 2026-10-01 to 2026-12-09 (`git rev-list --count 0634e2ec`). Of these commits, 1,251 are merges (`git rev-list --count --merges 0634e2ec`). The other 3,825 are work commits (`git rev-list --count --no-merges 0634e2ec`)
-- The 74 author names include Daniel Griesser (4,723 commits), Maros (32), Juan (27), Juliano Julio Costa (24), James Groat (22), TyronXBL (18), Tobi Lütke (17), Yasuhito Takamiya (14), manueldarveau (13), `Ultimate` (12), and lucian (10) (`git shortlog -sne 0634e2ec`)
-- The other 63 author names have one to nine commits each. They include the agent identity `CI` (1) (`git shortlog -sne 0634e2ec`)
+- The 74 author identities include Daniel Griesser (4,723 commits), Maros (32), Juan (27), Juliano Julio Costa (24), James Groat (22), TyronXBL (18), Tobi Lütke (17), Yasuhito Takamiya (14), manueldarveau (13), `Ultimate` (12), and lucian (10) (`git shortlog -sne 0634e2ec`)
+- The other 63 author identities have one to nine commits each. They include the agent identity `CI` (1) (`git shortlog -sne 0634e2ec`)
 - 3,350 work commits carry Ultimate's conversation trailer (`git log --no-merges --format='%(trailers:key=Ultimate-Conversation,valueonly)' 0634e2ec | rg -c .`). Thus, Ultimate's agents made most of the work (inferred)
 - A change unit is the work of one conversation. The trailers name 1,399 change units, and 820 have one commit (`git log --no-merges --format='%(trailers:key=Ultimate-Conversation,valueonly)' 0634e2ec | sed '/^$/d' | sort | uniq -c`)
 
