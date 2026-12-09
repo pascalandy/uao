@@ -10,7 +10,11 @@ A temporary provider failure gets up to four automatic continuations, over about
 
 Each subagent run delivers one report to its caller, including a failed or stopped run. The parent's own `subagent stop` returns its tool result instead (`25a4bec6`, `extensions/subagents/README.md`).
 
-In this repository, when a reviewer blocks, the review lead starts an adversarial reviewer. It checks each blocking finding against the code and argues against nitpicks (`2fcc3bfe`, [Subagents](../../../docs/subagents.md)). It runs on the project family `adversarial` (`f145e979`, `.ultimate/settings.json`).
+Recovery sends each new child answer as one report. A stop withdraws only reports captured by that call (`40f9593b`, `a4b6b7fc`, `cca265e7`).
+
+ACP runs appear under their caller as in-flight work (`9a58e0d8`, `extensions/acp/README.md`).
+
+In this repository, the reviewer delegates a read-only review to Antigravity on its default model, then relays the verdict verbatim (`ba72adfa`, `0116377c`, `.ultimate/agents/reviewer.md`).
 
 An overlay can give a coordinator deferred tools, even when its base inherits every tool (`lib/agents.ts`, `extensions/messages/branch.ts`).
 
@@ -27,7 +31,7 @@ In a new chapter, a standing agent can continue its prior conversation with a re
 - `extensions/messages/branch.ts`: the branch tool and the coordinator's model
 - `lib/agents.ts`: tool inheritance and deferred tools
 - `extensions/watchdog/`: failure reports and continuations
-- `.ultimate/agents/adversarial-reviewer.md`: the adversarial reviewer of this repository
+- `.ultimate/agents/reviewer.md`: the review instructions for this repository
 
 ## Decisions
 
@@ -56,3 +60,4 @@ In a new chapter, a standing agent can continue its prior conversation with a re
 - `6b0fb859` makes subagents on the fly
 - `0c176481` adds an optional family to the branch tool
 - `b5818c41` removes the idle-branch note of the watchdog
+- `ba72adfa` delegates this repository's review to Antigravity, and `0116377c` relays its verdict verbatim

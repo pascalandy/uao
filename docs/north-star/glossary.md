@@ -135,6 +135,8 @@ This file defines the names in uao. Each thing has one name, and each name has o
 - **Read aloud**: a speaker button on agent messages that plays the whole answer and marks the part being spoken (`e78fefa8`, `d59c025a`, `extensions/read-aloud/README.md`). Not: the narrator
 - **Viewer**: a Tailscale login with a separate navigation view in a shared instance. Conversation state stays shared (`extensions/viewers/README.md`)
 - **Presence**: the optional view of other people who have the instance open and where they are (`extensions/presence/README.md`)
+- **Sender**: the extension that adds the writer's details to model input (`extensions/sender/README.md`)
+- **ShowMe**: the extension that records and replays a question walkthrough on a preview (`extensions/showme/README.md`)
 - **Wait label**: the label that shows when a conversation has work in progress, an open user question, or a subscribed timer (`900c96cc`, `lib/waits.web.ts`, `extensions/messages/README.md`)
 - **Narrator**: optional speech for questions, failures, landings, and new branches. It uses OpenAI audio when a key is present, or browser speech otherwise (`451ac392`)
 - **Push notification**: a Web Push message from the optional `push` extension for a question, a landing, or a failed run of @ultimate. A question's notification can carry Reply and Approve (`ff44988c`, `extensions/push/README.md`)

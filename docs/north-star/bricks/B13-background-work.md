@@ -14,6 +14,8 @@ Watchers start in the project root, not in the worktree of the branch that creat
 
 A finished one-shot script or a recurring script that exits with `DONE` concludes its watcher (`cce35d06`, `extensions/automations/README.md`).
 
+A project automation manifest can set a run profile that continues across chapter switches (`69d989af`, `extensions/automations/README.md`).
+
 ## Where it lives
 
 - `extensions/automations/`: triggers, actions, the ledger, and the UI

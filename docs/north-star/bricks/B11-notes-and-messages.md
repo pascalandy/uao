@@ -12,6 +12,8 @@ One project's @ultimate can tell another project's @ultimate what changed (`exte
 
 A helper's final answer reaches its caller. The primary agent uses a message to steer a branch; its final answer reaches no branch (`extensions/messages/README.md`). A routed answer folds into the transcript's update stretch (`f2d39af7`).
 
+A stopped branch report with contiguous text also appears as a card in that branch's transcript (`30bc5d2a`, `5aaa6df8`).
+
 Branches can ask the user directly after @ultimate weighs in ([D044](../decisions/D044-branches-ask-the-user.md)). Question pointers keep their summaries and outcomes outside the bounded message log (`ae0d4fc2`, `extensions/messages/send.ts`). When the message log trims to 300 messages, it keeps each open message (`cfccc89c`). A pointer shows an open question that scrolled out of the view of the transcript (`cbac5781`). A fork ignores the question pointers that it inherits (`9ce056f4`).
 
 The sidebar derives each conversation's wait from work in progress, an open user question, or a subscribed timer (`900c96cc`, `lib/waits.web.ts`, `extensions/messages/README.md`). A remote `tell` is one-way. The other project can answer with its own `tell` (`e8cf5ec3`, `extensions/messages/README.md`). `tell` is a script-only tool, `tools.tell` (`3603c530`). It posts from a durable effect task. A crash no longer leaves a message `sent` with no post (`4dfe1142`), and Stop cancels a `tell` that has not finished (`424101e3`).

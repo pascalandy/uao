@@ -18,6 +18,8 @@ A 402 response is a billing limit, not a broken login, and old provider failures
 
 The Antigravity model provider ended when the extension became an agent tool that runs the unmodified CLI ([B05](B05-agent-tools.md), `cada8bb7`). A model call ends after the request timeout of silence (`34e001bd`). The watchdog treats that stall as a temporary failure and continues the run up to four times ([B09](B09-coordinators-and-subagents.md), `0d0516d0`). A refused request (400) never marks its provider as failing (`6b81df67`). An invalid `modelFamilies` layer stays empty and shows a warning in setup (`b17a405f`, `77c60f97`). The composer toolbar has one chip for the model and the thinking level (`0296a5a8`).
 
+When a provider removes a model, the user can switch to an available model from that conversation's family with one click (`e7ffc7c7`, `264fcf0a`, `extensions/models/README.md`).
+
 Keep warm renews idle @ultimate's existing Claude Code cache, without transcript entries (`f9d91e85`). The user controls these billable pings (`extensions/keep-warm/README.md`).
 
 ## Where it lives

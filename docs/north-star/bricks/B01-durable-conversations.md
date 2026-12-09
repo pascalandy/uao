@@ -8,7 +8,7 @@ A top-level conversation can request self-compaction when its definition names t
 
 An effect outside the store, such as a post to another Ultimate or a push notification, is a durable effect task. The commit that decides the effect also creates the task. The task runs at least once, so the effect must accept a second run with the same key (`4dfe1142`, `47cfa17c`, [Durability](../../../docs/durability.md)). The lint rule `ultimate/no-unowned-work` refuses server work that a crash would lose. An exception must give its reason in code with `rebuiltOnOpen` or `inProcess` (`24717b86`, `lib/errors.shared.ts`). A replay-safe tool also gives its reason in code (`e427cb99`, `lib/replay.ts`).
 
-When a server closes, the cleanups that the extensions put on their `onOpen` stacks run first (`8cbec42f`). Then the Harness closes before the extensions go, so work that runs at shutdown stays pending and continues at the next open (`4f2845dc`, `90d062f3`). Ultimate runs on Pi 1.7.0 (`9ffe8565`).
+When a server closes, the cleanups that the extensions put on their `onOpen` stacks run first (`8cbec42f`). Then the Harness closes before the extensions go, so work that runs at shutdown stays pending and continues at the next open (`4f2845dc`, `90d062f3`). Ultimate runs on Pi 1.8.0 and reads chapter data across the v3 schema (`c8f8b5c5`, `lib/chapters.ts`).
 
 A submission enters its target conversation in the commit that decides it. Thus, six tasks that only submitted after a commit are gone (`96414844`). A codemode script that a restart interrupts runs again from its recorded results ([D005](../decisions/D005-codemode-sandbox.md)).
 
@@ -35,6 +35,7 @@ A submission enters its target conversation in the commit that decides it. Thus,
 - `669df90a` and `0baa03e4` move Ultimate to Pi 1.5.0 and port the local Pi Durable patches
 - `3d922572` chooses the compaction profile from the model's context window, not from the model name
 - `3f11fcc2` moves Ultimate to Pi 1.5.2, `2f6ef78f` to Pi 1.6.0, and `9ffe8565` to Pi 1.7.0
+- `c8f8b5c5` moves Ultimate to Pi 1.8.0 and reads chapter data across the v3 schema
 - `4dfe1142` adds durable effect tasks, and `24717b86` adds the lint rule `ultimate/no-unowned-work`
 - `4f2845dc` and `90d062f3` close the Harness before the extensions at shutdown
 - `96414844` admits a submission in the commit that decides it

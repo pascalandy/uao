@@ -8,6 +8,12 @@ The Inbox lists each item that waits on the user, oldest first, and shows the an
 
 The cards render the structured questions of a message without a model (`extensions/questions/README.md`). A card offers choices, multiple choices, confirmation, text, or a scale, plus a separate comment field (`extensions/questions/README.md`). Branches ask in their own conversation after @ultimate weighs in ([D044](../decisions/D044-branches-ask-the-user.md)). @ultimate can settle those questions from the user's words in its chat (`7b09649d`).
 
+ShowMe records and replays a narrated walkthrough in a branch preview for a question that expects a reply (`773cdf7a`, `1094e5bd`, `extensions/showme/README.md`).
+
+Sender adds a person's login, device, and local time to model input for each message that person writes (`7d5affb3`, `extensions/sender/README.md`).
+
+The `shortcuts` extension lets the user change, disable, or reset command keys for every project on the machine (`3a30e891`, `extensions/shortcuts/README.md`).
+
 The user can start one hands-off goal and let @ultimate make goal decisions and give preview approvals ([D037](../decisions/D037-goals-delegate-approvals.md)). @ultimate records criteria and goal decisions, then leaves a goal report (`extensions/goal/README.md`). The user can end the goal early (`extensions/goal/README.md`).
 
 **Play by itself** releases a rate-limit pause after a delay, 30 minutes by default. Only the user can change it or turn it off (`87d81283`, `extensions/pause/README.md`). A pause that the user starts always waits for Play (`extensions/pause/server.ts`).
@@ -49,6 +55,9 @@ The narrator is off by default (`extensions/sounds/web.solid.tsx`). When enabled
 - `extensions/sounds/`: sound cues
 - `extensions/dictation/`: dictated drafts
 - `extensions/acp/`: direct Antigravity conversations
+- `extensions/showme/`: question walkthroughs on previews
+- `extensions/sender/`: writer details in model input
+- `extensions/shortcuts/`: command shortcuts
 - `extensions/presence/` and `extensions/viewers/`: people and per-login navigation
 - `extensions/video/` and `extensions/screen-recorder/`: videos in the prompt box and screen recordings
 - `extensions/reel/`: the reel of a branch's screenshots

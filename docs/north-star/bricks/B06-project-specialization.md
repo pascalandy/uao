@@ -14,6 +14,8 @@ An agent definition can name a model family ([D043](../decisions/D043-model-fami
 
 A definition that lists `message` also gets `ask`; `denyTools: [ask]` removes it (`8794f933`, `extensions/subagents/README.md`).
 
+Each standing agent reads its edited definition at its next input (`cad9aa80`, `extensions/prompt/server.ts`). If parsing fails, the agent keeps its last valid instructions (`5f7fc291`, `extensions/prompt/server.ts`).
+
 Extensions declare their required secrets for setup and the Secrets panel (`457c5a53`, `40b17d20`). A named provider's login can satisfy a declared secret (`07172eed`). An OpenAI API key login can supply the `OPENAI_API_KEY` of voice. An OAuth login cannot (`fa24927a`).
 
 An agent definition can list the skills that its agent sees in `skills:`. An empty list gives no skills, and no list gives all skills. The Agent card shows the listed skills as pills (`85b68619`, [Discovery and settings](../../../docs/settings.md)). The shipped scout, dream-pass, watcher, and reviewer definitions have empty lists (`3f1ca441`).
