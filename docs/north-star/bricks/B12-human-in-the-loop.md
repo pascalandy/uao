@@ -2,7 +2,7 @@
 
 Status: shipped, at the snapshot. Source: upstream.
 
-The user stays in control with no need to watch each conversation. Questions stay open until the user answers or dismisses them, or @ultimate settles them from the user's words (`extensions/questions/README.md`). Each non-standing conversation keeps one open card, and its next `ask` closes it with `closed: { replacedBy }`, while dismissal is final (`f0d322ec`, `30e49298`). The user can review a diff before it lands, pause the whole host, stop one bash call, and explore a tangent in a side chat.
+The user stays in control with no need to watch each conversation. Questions stay open until the user answers or dismisses them, or @ultimate settles them from the user's words (`extensions/questions/README.md`). Each non-standing conversation keeps one open card. Its next `ask` closes it with `closed: { replacedBy }` (`f0d322ec`). After a dismissal, the asker's note says that the dismissal is final (`30e49298`). The user can review a diff before it lands, pause the whole host, stop one bash call, and explore a tangent in a side chat.
 
 The Inbox lists each item that waits on the user, oldest first, and shows the answer card of the selected item (`995c52d4`, `extensions/inbox/README.md`). A row under @ultimate's sidebar row counts the items (`extensions/inbox/README.md`). An open question to the user ranks above work in progress on sidebar rows and on the phone button (`59136892`, `8bce83ea`). Other extensions can add items to the Inbox through `inbox.items` (`c497f99f`). The Inbox shows its count after its title (`7b2c18d8`). An answer card keeps its picks when the user leaves the surface and comes back (`63b8aaa7`).
 
