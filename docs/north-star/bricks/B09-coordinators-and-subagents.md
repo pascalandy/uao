@@ -26,7 +26,7 @@ In a new chapter, a standing agent can continue its prior conversation with a re
 
 - `agents/coordinator.md`: the coordinator
 - `agents/worker.md`, `agents/scout.md`, and `agents/designer.md`: bounded roles
-- `agents/reviewer.md` and `.ultimate/agents/`: the review lead and the review team of this repository
+- `agents/reviewer.md` and `.ultimate/agents/`: the reviewer definition and this repository's reviewer overlay
 - `extensions/subagents/`: delegation
 - `extensions/messages/branch.ts`: the branch tool and the coordinator's model
 - `lib/agents.ts`: tool inheritance and deferred tools

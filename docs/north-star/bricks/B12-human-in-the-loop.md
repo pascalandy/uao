@@ -2,7 +2,7 @@
 
 Status: shipped, at the snapshot. Source: upstream.
 
-The user stays in control with no need to watch each conversation. Questions wait as answer cards until the user answers or dismisses them. The user can review a diff before it lands, pause the whole host, stop one bash call, and explore a tangent in a side chat.
+The user stays in control with no need to watch each conversation. Questions stay open until the user answers or dismisses them, or @ultimate settles them from the user's words (`extensions/questions/README.md`). Each non-standing conversation keeps one open card, and its next `ask` closes it with `closed: { replacedBy }`, while dismissal is final (`f0d322ec`, `30e49298`). The user can review a diff before it lands, pause the whole host, stop one bash call, and explore a tangent in a side chat.
 
 The Inbox lists each item that waits on the user, oldest first, and shows the answer card of the selected item (`995c52d4`, `extensions/inbox/README.md`). A row under @ultimate's sidebar row counts the items (`extensions/inbox/README.md`). An open question to the user ranks above work in progress on sidebar rows and on the phone button (`59136892`, `8bce83ea`). Other extensions can add items to the Inbox through `inbox.items` (`c497f99f`). The Inbox shows its count after its title (`7b2c18d8`). An answer card keeps its picks when the user leaves the surface and comes back (`63b8aaa7`).
 
@@ -24,7 +24,7 @@ Side chat forks any standing agent or branch for a typed or spoken conversation.
 
 For per-login navigation in a shared instance, see [remote access](B16-remote-backup-update.md) (`585db442`). Presence shows other people who have the instance open and where they are (`d0e7237a`, `extensions/presence/README.md`).
 
-The optional `acp` extension opens a direct Antigravity conversation. Ultimate sends only the user's prompt and never approves Antigravity's permission requests (`fe1c9caa`, `extensions/acp/README.md`).
+Composer chats show Antigravity's own permission options. Delegated sessions run with `--dangerously-skip-permissions` (`extensions/acp/README.md`).
 
 Read aloud puts a speaker button on agent messages. It plays the whole answer, which the summary model rewrites lightly for listening (`e78fefa8`, `extensions/read-aloud/README.md`). It marks the part that is speaking, and a click on another part starts playback there (`d59c025a`, `extensions/read-aloud/highlight.web.ts`). It uses OpenAI or Gemini speech when configured, or browser speech without a provider key (`extensions/read-aloud/README.md`). It is on by default (`e78fefa8`, `shared/extension-api.ts`). The narrator can use a local command for speech (`e8de47a0`).
 

@@ -113,17 +113,17 @@ Two limits apply. Lander checks, the push target, and the preview family assignm
 
 These areas changed on 2026-12-06, 2026-12-07, and 2026-12-08, the last three full days of work at the snapshot. Upstream made 34 work commits in those days (`git log --no-merges --format=%ad --date=short 0634e2ec | rg '2026-12-06|2026-12-07|2026-12-08' | wc -l`). Each row uses the same command with `-- <path>`.
 
-| Area        | Path                      | Commits | Change and evidence                                                                   |
-| ----------- | ------------------------- | ------: | ------------------------------------------------------------------------------------- |
-| Tests       | `test/`                   |      10 | Covers ACP, watchdog recovery, and image viewing (`6147e423`, `962de1b5`, `ff5636c0`) |
-| Core server | `server/`                 |       6 | Pi 1.8.0 reads chapters across the v3 schema (`c8f8b5c5`)                             |
-| Automations | `extensions/automations/` |       5 | Run profiles persist in project manifests (`69d989af`)                                |
-| ACP         | `extensions/acp/`         |       5 | Delegated runs appear under their callers (`9a58e0d8`)                                |
-| Prompt      | `extensions/prompt/`      |       5 | Standing agents read changed definitions on input (`cad9aa80`)                        |
-| Project     | `.ultimate/`              |       5 | Review routing delegates through Antigravity (`ba72adfa`, `0116377c`)                 |
-| Web         | `web/src/components/`     |       4 | The image viewer supports zoom, pan, and full screen (`ff5636c0`)                     |
-| Watchdog    | `extensions/watchdog/`    |       4 | Watchdog waits through host sleep (`962de1b5`)                                        |
-| Docs        | `docs/`                   |       4 | Pi 1.8.0 and telemetry changes update the docs (`c8f8b5c5`, `c2995674`)               |
+| Area        | Path                      | Commits | Change and evidence                                                                                 |
+| ----------- | ------------------------- | ------: | --------------------------------------------------------------------------------------------------- |
+| Tests       | `test/`                   |      10 | Covers agent-definition reloads and image viewing (`cad9aa80`, `5f7fc291`, `ff5636c0`)              |
+| Core server | `server/`                 |       6 | Pi 1.8.0 reads chapters across the v3 schema (`c8f8b5c5`)                                           |
+| Automations | `extensions/automations/` |       5 | Fire caps include fires that wake no agents, and the tool explains the cap (`f9ca2543`, `ef2c2f9b`) |
+| ACP         | `extensions/acp/`         |       5 | Delegated runs appear under their callers (`9a58e0d8`)                                              |
+| Prompt      | `extensions/prompt/`      |       5 | Standing agents read changed definitions on input (`cad9aa80`)                                      |
+| Project     | `.ultimate/`              |       5 | Review routing delegates through Antigravity (`ba72adfa`, `0116377c`)                               |
+| Web         | `web/src/components/`     |       4 | The image viewer supports zoom, pan, and full screen (`ff5636c0`)                                   |
+| Watchdog    | `extensions/watchdog/`    |       4 | Watchdog waits through host sleep (`962de1b5`)                                                      |
+| Docs        | `docs/`                   |       4 | Pi 1.8.0 and telemetry changes update the docs (`c8f8b5c5`, `c2995674`)                             |
 
 The move to Solid touches most folders from 2026-11-19 to 2026-11-22, before these three days ([D046](decisions/D046-solid-interface.md)). This table counts author dates, including contributions merged later.
 
