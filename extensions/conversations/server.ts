@@ -35,7 +35,7 @@ import { activityBehavior } from './activity.ts'
 import { activityStats } from './activity-stats.ts'
 import { compactionEvents } from './compactions.ts'
 import { contextBehavior } from './context.ts'
-import { concludedIn } from './projection.ts'
+import { concludedIn, concludedOnceIn } from './projection.ts'
 import { SubmitAfter, submitAfter } from './submit.ts'
 import {
   ContextUsageDoc,
@@ -351,6 +351,7 @@ export default (host: ExtensionHost) => {
     subject: (id, caller) => subject(host, id, caller),
     concludeIn: (tx, ids, by) => concludeIn(host, tx, ids, by),
     concludedIn,
+    concludedOnceIn,
     summaryModel: () => summaryModel(host),
     summaryModelStatus: () => summaryModelStatus(host),
     requestSummary: (tx, id, request, model) => requestSummary(tx, host, id, request, model),
@@ -382,7 +383,7 @@ export default (host: ExtensionHost) => {
     tasks: [...summaries.tasks, SubmitAfter],
     hooks: [
       ...summaries.hooks,
-      // Pi upstream: @earendil-works/pi-durable@1.7.0 — patched transactional beforeInput hook. Drop when Pi ships input-placement hooks.
+      // Pi upstream: @earendil-works/pi-durable@1.8.0 — patched transactional beforeInput hook. Drop when Pi ships input-placement hooks.
       hook(GenerationTask, {
         beforeInput: async (_input, api) => {
           await resumeWithAncestorsIn(api.tx, [api.conversationId])
