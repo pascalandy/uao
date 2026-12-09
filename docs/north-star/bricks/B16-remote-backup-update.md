@@ -16,7 +16,7 @@ An owed restart stays visible when core files changed since process start ([B02]
 
 The projects rail at the left edge of the window lists each Ultimate that runs on this machine, so the user can switch projects with one click (`f5e963f1`, `extensions/projects/README.md`). The rail shows only while two or more projects run. Each project has its own color (`55da7426`, `extensions/projects/README.md`). On a page opened over the tailnet, the rail links use the Tailscale port (`5015bf60`). When Update fails, the status answers without the clone (`72bb1a1b`). A macOS machine keeps its name when the network changes (`d9ff45c8`).
 
-Only the UI itself and loopback pages can frame it: the server sends a `Content-Security-Policy` header with a `frame-ancestors` directive (`751b5e44`, `dcd6d4b8`, `server/main.ts`). Tailscale reads the owner's login again while its status lacks it (`b8deef07`). `SECURITY.md` gives a security policy, with Tailscale, project trust, and prompt injection in its scope (`c21f2d6d`, `29f3db4e`).
+The server sends a `Content-Security-Policy` header with `frame-ancestors` for the UI itself, loopback pages, and registered HTTPS hostnames on any port (`d0d086f2`, `server/main.ts`). Tailscale reads the owner's login again while its status lacks it (`b8deef07`). `SECURITY.md` gives a security policy, with Tailscale, project trust, and prompt injection in its scope (`c21f2d6d`, `29f3db4e`).
 
 ## Where it lives
 

@@ -6,10 +6,10 @@ This file says how uao relates to `HazAT/ultimate`: the snapshot, the fork point
 
 Each status in the north-star is true at the snapshot:
 
-- Upstream: `HazAT/ultimate` at `d872c7e0`, 2026-12-01 (author date)
-- Fork: `pascalandy/uao` at `34b987e8`, 2026-12-02, the merge of this snapshot
+- Upstream: `HazAT/ultimate` at `0634e2ec`, 2026-12-09 (author date)
+- Fork: `pascalandy/uao` at `81c6fe3b`, 2026-12-09, the merge of this snapshot
 
-`git log --oneline d872c7e0..$(git merge-base HEAD upstream/main)` lists the upstream commits that the map does not cover. No output means the map is current. The command needs the `upstream` remote.
+`git log --oneline 0634e2ec..$(git merge-base HEAD upstream/main)` lists the upstream commits that the map does not cover. No output means the map is current. The command needs the `upstream` remote.
 
 The [changelog review](changelog.md) compares the public entries with this snapshot and records later upstream changes. Read that review when you assess a sync. Later upstream entries do not change a brick's status until their code reaches uao.
 
@@ -24,6 +24,7 @@ The [changelog review](changelog.md) compares the public entries with this snaps
 - 2026-11-18: upstream `6b6d88b6` (2026-11-18), merged into uao by `09b162a4`, the second Wednesday run of the job `uao-sync`
 - 2026-11-25: upstream `e8abe7f1` (2026-11-25), merged into uao by `6059a4c6`, the third Wednesday run of the job `uao-sync`. The sync has 936 work commits and 225 merges, the largest sync so far
 - 2026-12-02: upstream `d872c7e0` (2026-12-01), merged into uao by `34b987e8`, the fourth Wednesday run of the job `uao-sync`. The sync has 623 work commits and 213 merges
+- 2026-12-09: upstream `0634e2ec` (2026-12-09), merged into uao by `81c6fe3b`, the fifth Wednesday run of the job `uao-sync`. The sync has 226 work commits and 87 merges
 
 ## Fork point
 
@@ -72,6 +73,7 @@ These upstream texts disagree with the code at the snapshot. uao records these d
 - `extensions/instance/README.md` gives one fixed default preview model. The preview uses its assigned family when no model pin is set (`741ec0da`, `extensions/instance/server.ts`)
 - `docs/subagents.md` lists `voice` among the shipped definitions on the `tiny` family. `1401d351` removed that definition with the Voice agent
 - `docs/settings.md` says Update checks hourly. The timer compares every five minutes; only fetches have an hourly gate (`extensions/update/server.ts`, `extensions/update/README.md`)
+- `docs/settings.md` omits `showme` from the built-ins that ship off by default, but `defaultOff` includes it (`773cdf7a`, `shared/extension-api.ts`)
 - The forked `README.md` calls a project a forest, says that each project has one root, and says that roots run no turns (`README.md`, `0f9ca7a9`). The lineage guide says that the first branch makes an empty root a tally, and the code refuses input only after `lineage.tally.since` is set (`extensions/lineage/README.md`, `extensions/lineage/server.ts`). An empty root can take turns before its first branch (inferred from `extensions/lineage/server.ts`).
 
 The old list of seven default-off built-ins in `extensions/onboarding/README.md` is gone. The README now names the choices that `extensions/onboarding/choices.web.ts` offers (`5b561d69`). The old pinned-model list is fixed in `docs/subagents.md`. Shipped definitions now name families (`741ec0da`, `b2f7043f`). The event-history description in [Events](../extensions/events.md) does not claim exclusivity, so event triggers do not contradict it (`a7f32b5`). The README now says that some built-ins start off, so it agrees with [D031](decisions/D031-resource-built-ins-off.md) (`464697b3`).

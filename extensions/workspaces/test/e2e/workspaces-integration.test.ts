@@ -33,7 +33,7 @@ import {
   concludeIn,
   subject,
 } from '../../../conversations/server.ts'
-import { concludedIn } from '../../../conversations/projection.ts'
+import { concludedIn, concludedOnceIn } from '../../../conversations/projection.ts'
 import { ConversationsApi } from '../../../conversations/api.ts'
 import type { ConversationsService } from '../../../conversations/api.ts'
 import { setAutomaticSummaries, Summaries } from '../../../conversations/summary.ts'
@@ -1100,6 +1100,7 @@ async function concluding() {
       subject: async () => ({}),
       concludeIn: (tx, ids, by) => concludeIn(f.host, tx, ids, by),
       concludedIn,
+      concludedOnceIn,
     }),
   )
   f.prepared.registry.install(lineage(f.host))
@@ -1830,8 +1831,7 @@ it.concurrent('resumes a landing interrupted before its push: pushes and reports
   // The target advances past the landing before its push.
   const later = (await f.service.get(other, context))!.path
   await git(later, 'merge', '-q', landed)
-  await commit(later, 'later.txt')
-  expect((await f.service.land(other, context)).landed).not.toBe(landed)
+  await git(f.projectRoot, 'merge', '-q', '--ff-only', await commit(later, 'later.txt'))
   // Opening starts a lander for the queue left behind, without a new submit.
   await f.reopen()
   const [report] = await submitted(f, id)
@@ -2015,6 +2015,23 @@ it.concurrent('lands only the commit every check ran on, never one added to its 
   await held.release()
   const [report] = await submitted(f, id)
   expect(report).toContain('was not landed: the integration checkout changed during checks')
+  expect(await git(f.projectRoot, 'rev-parse', 'HEAD')).toBe(head)
+})
+
+it.concurrent('reports a merge that fails without conflicts by its error, not as a conflict', async () => {
+  const f = await fixture()
+  const id = await f.create()
+  await f.service.ready(id, context)
+  const tip = await commit((await f.service.get(id, context))!.path)
+  const head = await git(f.projectRoot, 'rev-parse', 'HEAD')
+  const merge = await holdGit(f.projectRoot, 'merge', true)
+  await f.service.submit(id, 'None', context)
+  await merge.started()
+  await merge.release()
+  const [report] = await submitted(f, id)
+  expect(report).toContain(`was not landed: merging ${tip.slice(0, 7)} failed:`)
+  expect(report).toContain('update aborted by the reference-transaction hook')
+  expect(report).not.toContain('conflicts')
   expect(await git(f.projectRoot, 'rev-parse', 'HEAD')).toBe(head)
 })
 
@@ -2467,6 +2484,28 @@ async function nestedFixture() {
   const childWorkspace = (await f.service.get(child, context))!
   return { f, parent, child, parentWorkspace, childWorkspace }
 }
+it.concurrent('subagent land refuses the project checkout when its lander checks or pushes, and still lands into a coordinator worktree', async () => {
+  const { f, parent, child, parentWorkspace, childWorkspace } = await nestedFixture()
+  f.host.projectSettings = async () => ({ lander: { checks: ['true'] } })
+  const tip = await commit(childWorkspace.path)
+  const landed = await f.call(parent, 'subagent', { action: 'land', id: child })
+  expect(JSON.stringify(landed)).toContain('Landed commits')
+  expect(await git(parentWorkspace.path, 'rev-parse', 'HEAD')).toBe(tip)
+  const main = await git(f.projectRoot, 'rev-parse', 'main')
+  await f.call(f.opened.root.id, 'subagent', {
+    action: 'start',
+    agent: 'worker',
+    task: 'finish',
+    isolate: 'worktree',
+  })
+  const direct = Object.values(
+    (await f.opened.harness.snapshot(Subagents, f.opened.root.id, context))!.agents,
+  )[0].conversationId
+  await commit((await f.service.get(direct, context))!.path, 'direct.txt')
+  const refused = await f.call(f.opened.root.id, 'subagent', { action: 'land', id: direct })
+  expect(JSON.stringify(refused)).toContain('workspace submit')
+  expect(await git(f.projectRoot, 'rev-parse', 'main')).toBe(main)
+})
 it.concurrent('nested isolates release child before its source parent and can recreate both', async () => {
   const { f, parent, child, parentWorkspace, childWorkspace } = await nestedFixture()
   expect(childWorkspace.source).toBe(parentWorkspace.path)

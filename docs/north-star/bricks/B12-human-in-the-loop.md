@@ -2,11 +2,17 @@
 
 Status: shipped, at the snapshot. Source: upstream.
 
-The user stays in control with no need to watch each conversation. Questions wait as answer cards until the user answers or dismisses them. The user can review a diff before it lands, pause the whole host, stop one bash call, and explore a tangent in a side chat.
+The user stays in control with no need to watch each conversation. Questions stay open until the user answers or dismisses them, or @ultimate settles them from the user's words (`extensions/questions/README.md`). Each non-standing conversation keeps one open card. Its next `ask` closes it with `closed: { replacedBy }` (`f0d322ec`). After a dismissal, the asker's note says that the dismissal is final (`30e49298`). The user can review a diff before it lands, pause the whole host, stop one bash call, and explore a tangent in a side chat.
 
 The Inbox lists each item that waits on the user, oldest first, and shows the answer card of the selected item (`995c52d4`, `extensions/inbox/README.md`). A row under @ultimate's sidebar row counts the items (`extensions/inbox/README.md`). An open question to the user ranks above work in progress on sidebar rows and on the phone button (`59136892`, `8bce83ea`). Other extensions can add items to the Inbox through `inbox.items` (`c497f99f`). The Inbox shows its count after its title (`7b2c18d8`). An answer card keeps its picks when the user leaves the surface and comes back (`63b8aaa7`).
 
 The cards render the structured questions of a message without a model (`extensions/questions/README.md`). A card offers choices, multiple choices, confirmation, text, or a scale, plus a separate comment field (`extensions/questions/README.md`). Branches ask in their own conversation after @ultimate weighs in ([D044](../decisions/D044-branches-ask-the-user.md)). @ultimate can settle those questions from the user's words in its chat (`7b09649d`).
+
+ShowMe records and replays a narrated walkthrough in a branch preview for a question that expects a reply (`773cdf7a`, `1094e5bd`, `extensions/showme/README.md`).
+
+Sender adds a person's login, device, and local time to model input for each message that person writes (`7d5affb3`, `extensions/sender/README.md`).
+
+The `shortcuts` extension lets the user change, disable, or reset command keys for every project on the machine (`3a30e891`, `extensions/shortcuts/README.md`).
 
 The user can start one hands-off goal and let @ultimate make goal decisions and give preview approvals ([D037](../decisions/D037-goals-delegate-approvals.md)). @ultimate records criteria and goal decisions, then leaves a goal report (`extensions/goal/README.md`). The user can end the goal early (`extensions/goal/README.md`).
 
@@ -18,7 +24,7 @@ Side chat forks any standing agent or branch for a typed or spoken conversation.
 
 For per-login navigation in a shared instance, see [remote access](B16-remote-backup-update.md) (`585db442`). Presence shows other people who have the instance open and where they are (`d0e7237a`, `extensions/presence/README.md`).
 
-The optional `acp` extension opens a direct Antigravity conversation. Ultimate sends only the user's prompt and never approves Antigravity's permission requests (`fe1c9caa`, `extensions/acp/README.md`).
+Composer chats show Antigravity's own permission options. Delegated sessions run with `--dangerously-skip-permissions` (`extensions/acp/README.md`).
 
 Read aloud puts a speaker button on agent messages. It plays the whole answer, which the summary model rewrites lightly for listening (`e78fefa8`, `extensions/read-aloud/README.md`). It marks the part that is speaking, and a click on another part starts playback there (`d59c025a`, `extensions/read-aloud/highlight.web.ts`). It uses OpenAI or Gemini speech when configured, or browser speech without a provider key (`extensions/read-aloud/README.md`). It is on by default (`e78fefa8`, `shared/extension-api.ts`). The narrator can use a local command for speech (`e8de47a0`).
 
@@ -49,6 +55,9 @@ The narrator is off by default (`extensions/sounds/web.solid.tsx`). When enabled
 - `extensions/sounds/`: sound cues
 - `extensions/dictation/`: dictated drafts
 - `extensions/acp/`: direct Antigravity conversations
+- `extensions/showme/`: question walkthroughs on previews
+- `extensions/sender/`: writer details in model input
+- `extensions/shortcuts/`: command shortcuts
 - `extensions/presence/` and `extensions/viewers/`: people and per-login navigation
 - `extensions/video/` and `extensions/screen-recorder/`: videos in the prompt box and screen recordings
 - `extensions/reel/`: the reel of a branch's screenshots

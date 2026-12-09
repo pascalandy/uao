@@ -19,8 +19,8 @@ This file defines the names in uao. Each thing has one name, and each name has o
 - **Pi Durable**: the library `@earendil-works/pi-durable`. It stores each conversation and its tasks, and it resumes them after a crash (`docs/durability.md`)
 - **Model family**: a named model role with a model, a thinking level, and a color. Agent definitions and features use families (`741ec0da`, `lib/families.shared.ts`). Not: a group of related models from a provider
 - **Model pin**: a model set directly in an agent definition or a feature setting. A model pin takes precedence over a family (`lib/agents.ts`, `extensions/conversations/summary-model.ts`)
-- **Antigravity**: Google's coding agent. Ultimate can call the unmodified `agy -p` CLI as an external agent (`extensions/antigravity/README.md`)
-- **Agent Client Protocol (ACP)**: the protocol for direct Antigravity conversations. Ultimate sends user text only and does not approve permissions (`extensions/acp/README.md`)
+- **Antigravity**: Google's coding agent. Ultimate can use it in the composer and through the `antigravity` tool (`extensions/acp/README.md`, `extensions/antigravity/README.md`)
+- **Agent Client Protocol (ACP)**: the protocol that connects Antigravity to Ultimate's composer and the `antigravity` tool (`extensions/acp/README.md`)
 - **Jev**: the TypeSafe model that gives typed judgments, through the optional `classify` extension (`extensions/classify/`)
 
 ## Work model
@@ -61,8 +61,8 @@ This file defines the names in uao. Each thing has one name, and each name has o
 - **Scout**: a read-only subagent for one code question (`agents/scout.md`)
 - **Designer**: a subagent for front-end work (`agents/designer.md`)
 - **Watcher**: the agent that owns one automation with a script trigger, and writes and repairs its script (`agents/watcher.md`)
-- **Reviewer**: a read-only subagent that reviews one fixed commit range. Here, it leads three specialist reviewers (`.ultimate/README.md`)
-- **Adversarial reviewer**: in this repository, a reviewer that the review lead starts when a reviewer blocks. It checks each blocking finding against the code (`2fcc3bfe`)
+- **Reviewer**: a read-only subagent that reviews one fixed commit range. Here, the reviewer overlay delegates reviews to Antigravity (`docs/subagents.md`, `.ultimate/agents/reviewer.md`)
+- **Adversarial reviewer**: this repository no longer has one (`ba72adfa`)
 - **Landing queue**: the durable queue of submissions. Its code lands them one at a time, in order ([D042](decisions/D042-model-free-landing.md))
 - **Lander**: the code that processes the landing queue. Its conversation records the log, refuses input, and runs no model (`cfd0e93b`). UI: @lander
 
@@ -135,6 +135,8 @@ This file defines the names in uao. Each thing has one name, and each name has o
 - **Read aloud**: a speaker button on agent messages that plays the whole answer and marks the part being spoken (`e78fefa8`, `d59c025a`, `extensions/read-aloud/README.md`). Not: the narrator
 - **Viewer**: a Tailscale login with a separate navigation view in a shared instance. Conversation state stays shared (`extensions/viewers/README.md`)
 - **Presence**: the optional view of other people who have the instance open and where they are (`extensions/presence/README.md`)
+- **Sender**: the extension that adds the writer's details to model input (`extensions/sender/README.md`)
+- **ShowMe**: the extension that records and replays a question walkthrough on a preview (`extensions/showme/README.md`)
 - **Wait label**: the label that shows when a conversation has work in progress, an open user question, or a subscribed timer (`900c96cc`, `lib/waits.web.ts`, `extensions/messages/README.md`)
 - **Narrator**: optional speech for questions, failures, landings, and new branches. It uses OpenAI audio when a key is present, or browser speech otherwise (`451ac392`)
 - **Push notification**: a Web Push message from the optional `push` extension for a question, a landing, or a failed run of @ultimate. A question's notification can carry Reply and Approve (`ff44988c`, `extensions/push/README.md`)

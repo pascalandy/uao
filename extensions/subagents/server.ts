@@ -19,6 +19,7 @@ import type {
 import { settledSubmission, submitAndSleep } from '../../lib/settled.ts'
 import { existsSync } from 'node:fs'
 import { onCommit } from '../../lib/commits.ts'
+import { isolatable } from '../../lib/git.ts'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { BACKGROUND_CONTEXT, withCancel } from '@earendil-works/chord/context'
@@ -70,6 +71,7 @@ import { MessageEntry } from '../entries/api.ts'
 import { ConversationsApi, Marks } from '../conversations/api.ts'
 import type { ConversationsService } from '../conversations/api.ts'
 import type { AgentMarkStyle } from '../conversations/refs.ts'
+import type { SubagentCallDetails } from './types.ts'
 import { Pin } from '../models/api.ts'
 import { ChildFailures, Profile, Runs, Standing, Subagents, SubagentsApi } from './api.ts'
 import type { ChildFailuresService, SubagentsService } from './api.ts'
@@ -143,7 +145,10 @@ const Anchor = defineTask<null, { phase: 'done' }, null>({
   abort: (_task, runtime, context) =>
     runtime.commit(() => ({ status: 'terminal', outcome: { status: 'aborted' } }), context),
 })
-const Recovered = defineDoc<{ highWater?: number }>({
+export const Recovered = defineDoc<{
+  highWater?: number
+  answersSince?: { input: number; open: number[] }
+}>({
   kind: 'ultimate.subagents-recovered',
   version: 1,
   scope: 'conversation',
@@ -267,10 +272,13 @@ async function settleLegacyReported(tx: Tx) {
     delete agent.reported
   }
 }
-const replyText = (id: ConversationId, message: AssistantMessage | undefined) =>
+const answerOf = (id: ConversationId, message: AssistantMessage | undefined) =>
   hasCompletedTextAnswer(message)
-    ? answerText(message)
-    : `Subagent ${id} ${unanswered(message)}. Message it to continue.`
+    ? { text: answerText(message), outcome: 'answered' as const }
+    : {
+        text: `Subagent ${id} ${unanswered(message)}. Message it to continue.`,
+        outcome: 'unanswered' as const,
+      }
 type ReporterInput = {
   conversationId: ConversationId
   text: string
@@ -511,13 +519,13 @@ const YIELDED =
 const details = (
   conversationId: ConversationId,
   background: boolean,
-  delivery?: { yielded?: true; answerId?: EntryId },
-) => ({
+  delivery?: Omit<SubagentCallDetails, 'conversationId' | 'background'>,
+): SubagentCallDetails => ({
   conversationId,
-  ...(background ? { background } : {}),
+  ...(background ? { background: true as const } : {}),
   ...delivery,
 })
-const reply = (text: string, info?: ReturnType<typeof details>) => ({
+const reply = (text: string, info?: SubagentCallDetails) => ({
   output: [{ type: 'text' as const, text }],
   ...(info === undefined ? {} : { details: info }),
 })
@@ -1029,24 +1037,23 @@ export default function subagents(
       const agent = state.agents[String(submission.conversationId)]
       if (
         !agent ||
+        state.actions[reportRequestForAnswer(submission.answer)] ||
         (await tx.submissionByRequest(parent, reportRequestForAnswer(submission.answer)))
       )
         return undefined
       const childActions = Object.values(state.actions).filter(
         (candidate) => candidate.conversationId === submission.conversationId,
       )
-      const input = await tx.entry(submission.entry)
-      let parentMessageNeedsReporter = MessageEntry.is(input) && input.data.from === parent
       for (const action of childActions) {
-        if (!parentMessageNeedsReporter || action.status !== undefined) continue
-        const sibling = await tx.submissionByRequest(
+        const call = await tx.submissionByRequest(
           submission.conversationId,
           `subagent:${action.reporter}`,
         )
-        if (sibling?.status === 'done' && sibling.answer === submission.answer)
-          parentMessageNeedsReporter = false
+        if (call?.status === 'done' && call.answer === submission.answer) return undefined
       }
-      if (!parentMessageNeedsReporter && !failures()?.continues(submission)) {
+      const input = await tx.entry(submission.entry)
+      const parentMessage = MessageEntry.is(input) && input.data.from === parent
+      if (!parentMessage && !failures()?.continues(submission)) {
         const earlierActions = []
         for (const action of childActions) {
           const instruction = await tx.submissionByRequest(
@@ -1064,20 +1071,6 @@ export default function subagents(
             : childActions.find(({ reporter }) => reporter === settledReporter)
         if (action?.status === undefined)
           return settledReporter === undefined ? action?.reporter : undefined
-        const interrupted = action.status === 'interrupted'
-        if (!['unanswered', 'failed', 'given-up'].includes(action.status) && !interrupted)
-          return undefined
-        const failed = await tx.submissionByRequest(
-          submission.conversationId,
-          `subagent:${action.reporter}`,
-        )
-        const invalidContinuation =
-          failed?.status !== 'unanswered' ||
-          (failed.reason === 'aborted') !== interrupted ||
-          (failed.entry === undefined && !interrupted)
-        if (invalidContinuation) return undefined
-        const notNewerThanFailure = submission.entry <= (failed.entry ?? failed.id)
-        if (notNewerThanFailure) return undefined
       }
       const answer = (await tx.entry(AssistantEntry, submission.answer))?.model?.[0] as
         | AssistantMessage
@@ -1092,7 +1085,7 @@ export default function subagents(
         },
         { conversationId: parent, ownership: { kind: 'conversation' }, background: true },
       )
-      state.actions[`subagent-answer:${submission.answer}`] = {
+      state.actions[reportRequestForAnswer(submission.answer)] = {
         conversationId: submission.conversationId,
         reporter,
         answer: submission.answer,
@@ -1146,8 +1139,9 @@ export default function subagents(
           .catch((error: unknown) => host.notice(`Standing agent @${name}: ${String(error)}`))
     }
     const pending = new Map<TaskId, Map<SubmissionRecord['id'], SubmissionRecord>>()
-    const recover = async (submission: SubmissionRecord) => {
+    const recover = async (submission: SubmissionRecord, news = true) => {
       await reportFailedRun(submission)
+      if (!news) return false
       const reporter = await recoverUnreportedAnswer(submission)
       if (reporter === undefined) return false
       const submissions = pending.get(reporter) ?? new Map()
@@ -1157,9 +1151,10 @@ export default function subagents(
     }
     let recovery = Promise.resolve().then(async () => {
       await host.harness().commit(settleLegacyReported, BACKGROUND_CONTEXT)
-      const recovered =
-        (await host.harness().snapshot(Recovered, ROOT_CONVERSATION_ID, BACKGROUND_CONTEXT))
-          ?.highWater ?? 0
+      const marks = await host
+        .harness()
+        .snapshot(Recovered, ROOT_CONVERSATION_ID, BACKGROUND_CONTEXT)
+      const recovered = marks?.highWater ?? 0
       const unseen: SubmissionRecord[] = []
       let cursor: Cursor | undefined
       do {
@@ -1172,9 +1167,22 @@ export default function subagents(
         unseen.push(...page.items.filter((submission) => submission.id > recovered))
         cursor = (page.items.at(-1)?.id ?? 0) > recovered ? page.next : undefined
       } while (cursor)
+      const cutoff = await host.harness().commit(async (tx) => {
+        const doc = await tx.doc(Recovered, ROOT_CONVERSATION_ID)
+        doc.answersSince ??= {
+          input: unseen[0]?.id ?? recovered,
+          open: unseen.flatMap((submission) =>
+            submission.status === 'queued' || submission.status === 'placed' ? [submission.id] : [],
+          ),
+        }
+        return { input: doc.answersSince.input, open: new Set(doc.answersSince.open) }
+      }, BACKGROUND_CONTEXT)
       let unsettled: SubmissionRecord | undefined
       for (const submission of unseen.toReversed()) {
-        const waitingForReporter = await recover(submission)
+        const waitingForReporter = await recover(
+          submission,
+          submission.id > cutoff.input || cutoff.open.has(submission.id),
+        )
         if (submission.status === 'queued' || submission.status === 'placed' || waitingForReporter)
           unsettled ??= submission
       }
@@ -1261,7 +1269,7 @@ export default function subagents(
             }
           }, context)
         },
-        // Pi upstream: @earendil-works/pi-durable@1.7.0 — patched transactional beforeInput hook.
+        // Pi upstream: @earendil-works/pi-durable@1.8.0 — patched transactional beforeInput hook.
         prepareInput: async () => {
           await agentDefinitions(host)
         },
@@ -1375,7 +1383,7 @@ export default function subagents(
         execute: async (args, api, context) => {
           const cached = await api.memo<ReturnType<typeof reply>>('result', context)
           if (cached) return cached
-          const finish = (text: string, info?: ReturnType<typeof details>) =>
+          const finish = (text: string, info?: SubagentCallDetails) =>
             api.memo('result', reply(text, info), context)
           const index = (await api.snapshot(Subagents, api.conversationId, context)) ?? {
             agents: {},
@@ -1445,12 +1453,15 @@ export default function subagents(
             const label = definition && (args.agent ? (args.label ?? definition.name) : args.label!)
             const isolated =
               definition && (args.isolate ?? definition.isolate ?? 'none') === 'worktree'
+            const checkout = isolated && (await isolatable(parent.cwd ?? host.projectRoot))
+            if (checkout && 'reason' in checkout)
+              throw new Error(`${checkout.reason}: pick a repo, or start with \`isolate: none\``)
             const warning =
               isolated &&
               (await workspaces.git(parent.cwd ?? host.projectRoot, 'status', '--porcelain'))
                 ? '\nWarning: parent has uncommitted changes; they are not in the worktree.'
                 : ''
-            // Pi upstream: @earendil-works/pi-durable@1.7.0 src/harness/tool.ts — internal ToolTaskInput.assistant locates the calling assistant; a nested call (codemode) has it on its model-issued ancestor. Drop when ToolExecutionApi exposes the calling assistant entry ID.
+            // Pi upstream: @earendil-works/pi-durable@1.8.0 src/harness/tool.ts — internal ToolTaskInput.assistant locates the calling assistant; a nested call (codemode) has it on its model-issued ancestor. Drop when ToolExecutionApi exposes the calling assistant entry ID.
             let input = (await api.getTask(api.taskId, context))?.input as ToolTaskInput | undefined
             while (input?.kind === 'nested')
               input = (await api.getTask(input.parent, context))?.input as ToolTaskInput | undefined
@@ -1512,9 +1523,10 @@ export default function subagents(
                 conversationId = child.id
                 await started(host, tx, child, label!, 'child')
                 const runs = await tx.doc(Runs, ROOT_CONVERSATION_ID)
-                const { model: ran } = await tx.doc(AgentDoc, child.id)
+                const { model: ran, thinkingLevel } = await tx.doc(AgentDoc, child.id)
                 runs[String(child.id)] = {
-                  ...(ran ? { model: ran.modelId } : {}),
+                  ...(ran ? { model: ran.modelId, provider: ran.provider } : {}),
+                  ...(thinkingLevel ? { thinking: thinkingLevel } : {}),
                   ...(args.agent ? { agent: definition.name } : { adhoc: true as const }),
                 }
                 state.agents[String(child.id)] = {
@@ -1565,12 +1577,11 @@ export default function subagents(
             const background =
               args.background === true ||
               (index.agents[String(action.conversationId)]?.background ?? false)
-            const info = details(action.conversationId, background)
-            await api.details(info, context)
+            await api.details(details(action.conversationId, background), context)
             if (background)
               return finish(
                 `${args.action === 'message' ? 'Sent message to subagent' : 'Started subagent'} ${action.conversationId}. Its report wakes you when it answers; no need to call notify.${isolateInfo}`,
-                info,
+                details(action.conversationId, background),
               )
             if (
               !(await waitForChildLocally(
@@ -1592,18 +1603,18 @@ export default function subagents(
               settled.answer === undefined
                 ? undefined
                 : await api.commit((tx) => tx.entry(AssistantEntry, settled.answer!), context)
+            const result = answer
+              ? answerOf(action.conversationId, answer.model?.[0] as AssistantMessage | undefined)
+              : {
+                  text: `Subagent ${action.conversationId}: ${settled.status}`,
+                  outcome: 'unanswered' as const,
+                }
             return finish(
-              (answer
-                ? replyText(
-                    action.conversationId,
-                    answer.model?.[0] as AssistantMessage | undefined,
-                  )
-                : `Subagent ${action.conversationId}: ${settled.status}`) + isolateInfo,
-              details(
-                action.conversationId,
-                background,
-                settled.answer === undefined ? undefined : { answerId: settled.answer },
-              ),
+              result.text + isolateInfo,
+              details(action.conversationId, background, {
+                ...(settled.answer === undefined ? {} : { answerId: settled.answer }),
+                outcome: result.outcome,
+              }),
             )
           }
           const id = parseConversationId(args.id!)
@@ -1650,6 +1661,21 @@ export default function subagents(
                 ].map((request) => tx.submissionByRequest(id, request)),
               )
             }, context)
+            const queuedReports = await api.commit(async (tx) => {
+              const childActions = Object.values(
+                (await tx.doc(Subagents, api.conversationId)).actions,
+              ).filter((action) => capturedStopTarget.reporters.includes(action.reporter))
+              const reports = await Promise.all(
+                childActions.flatMap(({ answer }) =>
+                  answer === undefined
+                    ? []
+                    : [tx.submissionByRequest(api.conversationId, reportRequestForAnswer(answer))],
+                ),
+              )
+              return reports.flatMap((report) => (report?.status === 'queued' ? [report.id] : []))
+            }, context)
+            for (const report of queuedReports)
+              await host.harness().abortSubmission(report, context, api.conversationId)
             for (const submission of submissions)
               if (submission?.status === 'queued')
                 await host.harness().abortSubmission(submission.id, context, id)
@@ -1711,13 +1737,13 @@ export default function subagents(
             } while (!latest && cursor !== undefined)
             return latest
           }, context)
+          const result = answerOf(id, answer?.model?.[0] as AssistantMessage | undefined)
           return finish(
-            replyText(id, answer?.model?.[0] as AssistantMessage | undefined),
-            details(
-              id,
-              index.agents[String(id)].background,
-              answer === undefined ? undefined : { answerId: answer.id },
-            ),
+            result.text,
+            details(id, index.agents[String(id)].background, {
+              ...(answer === undefined ? {} : { answerId: answer.id }),
+              outcome: result.outcome,
+            }),
           )
         },
       }),

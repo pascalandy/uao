@@ -6,11 +6,15 @@ Conversations exchange information without the user (`extensions/messages/README
 
 One-way messages from a subagent to its parent or a branch to its starter become notes (`136d9c01`). A branch's final answer wakes its starter only when no work remains under way. Otherwise it is a note ([D041](../decisions/D041-state-based-waking.md), `b47f302e`).
 
+When the user reopens a concluded branch, its answers to the user go as notes, but other inputs still report to the starter (`092e1ae6`, `extensions/messages/README.md`).
+
 One project's @ultimate can tell another project's @ultimate what changed (`extensions/messages/remote.ts`). Remote reads and messages share instance discovery ([B16](B16-remote-backup-update.md), `lib/remote.ts`).
 
 @ultimate's messages to the user can include images (`5962e1f8`). Its next question can answer the user's preceding reply and keep a new answer card (`96cad25f`, `a4110c8a`).
 
 A helper's final answer reaches its caller. The primary agent uses a message to steer a branch; its final answer reaches no branch (`extensions/messages/README.md`). A routed answer folds into the transcript's update stretch (`f2d39af7`).
+
+A stopped branch report with contiguous text also appears as a card in that branch's transcript (`30bc5d2a`, `5aaa6df8`).
 
 Branches can ask the user directly after @ultimate weighs in ([D044](../decisions/D044-branches-ask-the-user.md)). Question pointers keep their summaries and outcomes outside the bounded message log (`ae0d4fc2`, `extensions/messages/send.ts`). When the message log trims to 300 messages, it keeps each open message (`cfccc89c`). A pointer shows an open question that scrolled out of the view of the transcript (`cbac5781`). A fork ignores the question pointers that it inherits (`9ce056f4`).
 

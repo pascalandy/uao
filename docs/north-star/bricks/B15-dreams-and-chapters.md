@@ -12,6 +12,8 @@ Approved proposals become ordinary branches or memory writes (`extensions/dream/
 
 Old chapters remain readable, and the user can switch back (`extensions/dream/README.md`). A seeded chapter starts its first backup when cloud backups are available (`ef1883dc`, `5704358d`). A new chapter keeps the conditions that the user edited on the built-in triggers (`34dcbea1`). Fall asleep also waits for busy branches (`7236a8a7`). The [chapter mechanics](../../../extensions/dream/README.md#chapters) own the checks and recovery rules.
 
+Dream preparation does not count active ACP sessions as open work (`db9aafde`, `extensions/dream/README.md`).
+
 ## Where it lives
 
 - `extensions/dream/DREAM.md`: instructions for @ultimate and the dream branch

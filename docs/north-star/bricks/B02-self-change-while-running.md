@@ -10,6 +10,8 @@ The browser runs a production bundle, not the Vite dev server (`47c08a50`). A ch
 
 A supervised core ignores SIGINT and SIGTERM and logs a warning, because only the supervisor stops it. Such a signal came from a stop of the whole service, or from an agent that killed a process by port or name (`4f2845dc`, `e402524f`, [Running the server](../../../docs/running.md)). Queued extension reloads stop when the server closes (`8030aac9`). On macOS, the supervisor opens the installed Chrome app of the origin, when there is one (`0cb60feb`). A crash within 60 seconds of `ready` counts as a failed boot. After three failures in a row, the supervisor shows its diagnostics page and does not restart again until a file changes (`8ca81954`, [Running the server](../../../docs/running.md)). A project registers only after it takes the storage lock (`aac6681b`).
 
+Before storage opens, the swapped-in core backs up the active chapter's database and the target of a pending chapter switch ([Running](../../running.md)).
+
 ## Where it lives
 
 - `bin/ultimate.ts`: the supervisor

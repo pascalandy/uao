@@ -127,7 +127,7 @@ These flows connect the parts at the snapshot. The linked files hold the mechani
 | `extensions/video/`        | Video uploads and `video_ask`                                                  | [Video](../../extensions/video/README.md)                          |
 | `extensions/ui/`           | The log of changes to stored UI state                                          | [UI](../../extensions/ui/README.md)                                |
 | `extensions/reel/`         | The reel of a branch's screenshots                                             | [Reel](../../extensions/reel/README.md)                            |
-| `.ultimate/`               | The project setup of this repository: checks, push target, review team         | [.ultimate/README.md](../../.ultimate/README.md)                   |
+| `.ultimate/`               | The project setup of this repository: checks, push target, reviewer overlay    | [.ultimate/README.md](../../.ultimate/README.md)                   |
 | `scripts/`                 | Dependency graph check, reset, restore, and machine setup                      | `package.json`                                                     |
 | `lint/`                    | Custom lint rules for boundaries, durability, timers, comments, and fast tests | [Review quality](../../AGENTS.md#review-quality)                   |
 | `test/`                    | Core tests, tests across extensions, and shared helpers                        | [Tests](../../extensions/README.md#tests)                          |
