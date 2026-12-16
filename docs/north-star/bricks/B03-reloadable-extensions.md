@@ -1,10 +1,29 @@
 # B03 Reloadable extensions and surfaces
 
-Status: shipped, at the snapshot. Source: upstream.
+Status: shipped, at the snapshot (`server/extensions.ts`, `extensions/settings/README.md`). Source: upstream.
 
-Each feature that is not core infrastructure is an extension folder, with a server facet for agent behavior and a web facet for UI (`README.md`). A user or a project adds, replaces, or disables a feature with no change to the core. A surface lets an extension be a full-screen app, with the agent one keystroke away.
+Each feature that is not core infrastructure is an extension folder with server or web facets (`extensions/README.md`). A user or a project adds, replaces, or disables a feature with no change to the core (`docs/settings.md`). A surface lets an extension provide a full-screen app with the agent one keystroke away (`docs/extensions/surfaces.md`).
 
-Web facets can register code-block renderers by language (`61b25245`). Linked user and project extensions keep their current code and Tailwind styles after a link changes (`4ddbece8`, `027057d3`).
+The v2 cut drops these extensions:
+
+- `acp` and `antigravity` (`0c6c0488`)
+- `debug`, `health`, `info`, and `phase` (`a4574f48`)
+- `dream` (`e0ff0b7f`)
+- `notices` and `todos` (`77bbc673`)
+- `questions` (`4095e3b3`)
+- `page-agent` (`26c61f12`)
+- `plan` (`c6b885b5`)
+- `presence`, `share`, and `viewers` (`3ddf9b8c`)
+- `reel`, `screen-recorder`, and `video` (`68e6a206`)
+- `review` and `sender` (`8baa7d25`)
+- `side-chat` (`f9e335ee`)
+- `splash` (`7ae0be64`)
+
+The v2 cut adds `compact-transcript`, `diff`, `launcher`, `settings`, and `threads` (`12baad5c`, `e8175b5c`, `b7f76f6c`, `6baf783f`, `f9e335ee`). This project adds `.ultimate/extensions/diff-scan/` (`.ultimate/extensions/diff-scan/README.md`, `ddc8739a`).
+
+`threads` replaces side-chat with exact forks of a conversation (`extensions/threads/README.md`). Questions, to-dos, notices, and failed runs now appear on the Inbox surface (`extensions/inbox/README.md`, `77bbc673`, `4095e3b3`).
+
+Web facets can register code-block renderers by language (`61b25245`, `docs/extensions/renderers.md`). Linked user and project extensions keep their current code and Tailwind styles after a link changes (`4ddbece8`, `027057d3`).
 
 Changes to imported files also reload a linked server facet (`c0c1197c`). Stable `data-ui` attributes let extensions style the app shell (`eb77a9aa`, `28eb9e9c`). Error cards can send an error report to @ultimate (`cf2315bf`).
 
@@ -14,7 +33,9 @@ Each extension keeps its tests in `extensions/<name>/test/`. That folder is not 
 
 With `Rendered`, an extension can draw a part of the UI of another extension again ([Contracts](../../../docs/extensions/contracts.md), `8d09848d`).
 
-Automations joined the core tier. The new core extension `entries` holds the entry kinds that extensions on the two sides of a dependency read, so a reader does not import the writer ([Core tier](../../../docs/extensions/core-tier.md), `4601a36c`, `0e27be80`). The Extensions panel shows core-tier extensions in an Always on section without a switch (`1fb18e43`). A surface can show a badge after its title (`7b2c18d8`). The web SDK adds `ComposerPlaceholder` and `EmptyTranscript` (`f2f72298`, `8504f1e2`). The `diagrams` extension draws `mermaid` code blocks as Unicode box diagrams (`c23dd36a`). A streamed update no longer makes the app and the sidebar draw everything again (`fa11fd0c`).
+Automations joined the core tier (`docs/extensions/core-tier.md`, `4601a36c`). The new core extension `entries` holds the entry kinds that extensions on both sides of a dependency read, so a reader does not import the writer ([Core tier](../../../docs/extensions/core-tier.md), `4601a36c`, `0e27be80`). The Settings page shows core-tier extensions in an Always on section without a switch (`1fb18e43`, `docs/settings.md`). A surface can show a badge after its title (`7b2c18d8`). The web SDK adds `ComposerPlaceholder` and `EmptyTranscript` (`f2f72298`, `8504f1e2`). The `diagrams` extension draws `mermaid` code blocks as Unicode box diagrams (`c23dd36a`). A streamed update no longer makes the app and the sidebar draw everything again (`fa11fd0c`).
+
+Settings is one full-screen surface where extensions add collapsible configuration sections (`extensions/settings/README.md`, `docs/settings.md`, `6baf783f`). Tasks, Activity, and Automations use right-panel tabs (`453f6ee8`). Shortcuts and Memory use Settings sections (`453f6ee8`). The Diff tab shows a branch's changes (`extensions/diff/README.md`, `e8175b5c`).
 
 Web facets are Solid files, `web.solid.tsx`, and they import the web SDK as `@/sdk/solid` ([D046](../decisions/D046-solid-interface.md)). A leftover `web.tsx` loads as an error card that asks for the move (`256f9cee`). The UI kit wraps the controls of `@ui-sdk/solid`, so agents see each control by its name ([B05](B05-agent-tools.md), `ae61fc9c`). Lint requires the kit's Button in a Solid file (`3ef4bcc4`). Markdown has its own streaming Solid renderer (`5d8adac1`). The user drags an edge to resize the sidebar or the right panel (`0a9d0d60`).
 
@@ -25,6 +46,12 @@ Lint now enforces more rules on extension code: no comments except contract docu
 ## Where it lives
 
 - `extensions/`: the built-ins, each with a README
+- `extensions/compact-transcript/README.md`: folds live work
+- `extensions/diff/README.md`: shows branch changes in the right panel
+- `extensions/launcher/README.md`: manages local and remote instances
+- `extensions/settings/README.md`: adds Settings sections
+- `extensions/threads/README.md`: adds conversation forks
+- `.ultimate/extensions/diff-scan/README.md`: this project's diff-scan extension
 - `shared/extension-api.ts`: API tokens, the core-tier reader, and `defaultOff`
 - `lib/discovery.ts` and `server/extensions.ts`: find and load server facets
 - `server/web.ts` and `server/web-build.ts`: build and serve the web bundle
@@ -34,6 +61,7 @@ Lint now enforces more rules on extension code: no comments except contract docu
 - `skills/solid-ui/SKILL.md`: the rules for Solid code
 - `lint/ultimate.ts` and `scripts/deps.ts`: enforce the boundaries
 - `extensions/entries/`: entry kinds that core extensions share
+- `extensions/settings/`: the Settings surface and its section API
 
 ## Decisions
 
@@ -67,3 +95,10 @@ Lint now enforces more rules on extension code: no comments except contract docu
 - `b4f0474f` adds the timer helpers, the lint rule `ultimate/no-raw-timer`, and the rule table
 - `1fb18e43` puts core-tier extensions in an Always on section
 - `f06ad003` adds the Solid toolchain, `0dea5af2` makes the shell Solid, and `256f9cee` removes React facets
+- `12baad5c` folds live work across conversations
+- `e8175b5c` adds the Diff tab to the right panel
+- `b7f76f6c` adds the launcher
+- `6baf783f` replaces configuration panels with the Settings page
+- `453f6ee8` moves live views into the right panel and Shortcuts and Memory into Settings
+- `f9e335ee` replaces side-chat with threads
+- `ddc8739a` adds this project's diff-scan extension

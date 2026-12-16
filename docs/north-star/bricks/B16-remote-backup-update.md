@@ -1,32 +1,43 @@
 # B16 Remote access, backups, and updates
 
-Status: shipped, at the snapshot. Source: upstream.
+Status: shipped, at the snapshot ([Launcher](../../../extensions/launcher/README.md), [Projects](../../../extensions/projects/README.md), [Update](../../../extensions/update/README.md)). Source: upstream.
 
-The user reaches a running Ultimate over Tailscale (`extensions/tailscale/README.md`). Remotes in user settings locate other machines' instances without cloud backups (`2a6d9e51`). Remote reads and `tell` can select a machine (`197a3e3f`, `extensions/codemode/README.md`).
+The user reaches a running Ultimate over Tailscale ([Tailscale](../../../extensions/tailscale/README.md)). Remotes in user settings locate other machines' instances without cloud backups (`lib/remote.ts`). Remote reads and one-way messages can select a machine ([Codemode](../../../extensions/codemode/README.md), [Messages](../../../extensions/messages/README.md)).
 
-With `viewers` on, each allowed Tailscale login gets its own navigation in a shared instance (`585db442`, `extensions/viewers/README.md`).
+The viewers and presence extensions are dropped. Shared instances no longer provide per-login navigation or Presence (`3ddf9b8c`). Tailscale access still follows the owner's access list ([Tailscale](../../../extensions/tailscale/README.md)).
 
-A project can back up to the user's backup Worker and restore on another machine ([D028](../decisions/D028-cloud-only-backs-up.md)). The Worker lives in its own repository and is deployed from there (`extensions/cloud/README.md`, `65b15d79`). A satellite refuses every backup, including forced backups, to protect the owner's history (`2bfc6b22`).
+A project can back up to the user's backup Worker and restore on another machine ([D028](../decisions/D028-cloud-only-backs-up.md), [Cloud](../../../extensions/cloud/README.md)). The Worker lives in its own repository and is deployed from there ([Cloud](../../../extensions/cloud/README.md)). A satellite refuses every backup, including forced backups, to protect the owner's history (`extensions/cloud/server.ts`).
 
-Update ships on by default and follows the clone's origin (`7f011b47`). Its direct update remains fast-forward only (`extensions/update/README.md`). When clone and project are the same repository, the user can ask @ultimate to merge a diverged origin through a coordinator branch (`7f011b47`, `extensions/update/README.md`).
+Update ships on by default and fast-forwards the clone from its active channel ([Update](../../../extensions/update/README.md)). The `stable` channel follows the newest CalVer release tag merged into the default branch. The `nightly` channel follows the default branch. CalVer uses `vYYYY.M.PATCH` tags. The snapshot version is `2026.12.1` (`extensions/update/README.md`, `601de180`). Update remains fast-forward only ([Update](../../../extensions/update/README.md)).
 
-Agents can start backups and clone updates through actions (`extensions/cloud/server.ts`, `extensions/update/server.ts`). The cloud join action remains user-only (`extensions/cloud/server.ts`).
+The user can choose the update channel in Settings or the update popover. Stable releases use CalVer tags, and nightly uses the branch head ([Update](../../../extensions/update/README.md)). The `pnpm release` script checks and tags a release. The GitHub workflow validates the CalVer tag and creates a GitHub Release ([Release script](../../../scripts/release.ts), [Release workflow](../../../.github/workflows/release.yml), `649b2448`). The standalone npm CLI installs the latest release and starts the clone ([CLI](../../../cli/README.md), `300ebed5`).
 
-An owed restart stays visible when core files changed since process start ([B02](B02-self-change-while-running.md), `fe5907cd`). The supervisor dashboard keeps the Tailscale URL above the local URL (`fc77dee5`).
+The Launcher can start, wake, stop, and restart Ultimate instances on this machine or on a configured remote. Its rail, picker, and New project dialog support existing, new, and cloned projects ([Launcher](../../../extensions/launcher/README.md), `b7f76f6c`, `9b965386`). Remote lifecycle actions require opt-in on the destination ([Launcher](../../../extensions/launcher/README.md)).
 
-The projects rail at the left edge of the window lists each Ultimate that runs on this machine, so the user can switch projects with one click (`f5e963f1`, `extensions/projects/README.md`). The rail shows only while two or more projects run. Each project has its own color (`55da7426`, `extensions/projects/README.md`). On a page opened over the tailnet, the rail links use the Tailscale port (`5015bf60`). When Update fails, the status answers without the clone (`72bb1a1b`). A macOS machine keeps its name when the network changes (`d9ff45c8`).
+The Projects rail lists running instances on this machine and on remote machines. It reads each remote machine's project list, not the cloud register ([Projects](../../../extensions/projects/README.md), `5e8abb3d`). When Launcher is enabled, it keeps the Projects rail visible with fewer than two running projects (`extensions/launcher/web.solid.tsx`, `extensions/projects/rail.solid.tsx`).
 
-The server sends a `Content-Security-Policy` header with `frame-ancestors` for the UI itself, loopback pages, and registered HTTPS hostnames on any port (`d0d086f2`, `server/main.ts`). Tailscale reads the owner's login again while its status lacks it (`b8deef07`). `SECURITY.md` gives a security policy, with Tailscale, project trust, and prompt injection in its scope (`c21f2d6d`, `29f3db4e`).
+An owed restart stays visible when core files changed since process start ([B02](B02-self-change-while-running.md), [Update](../../../extensions/update/README.md)). The supervisor dashboard keeps the Tailscale URL above the local URL (`fc77dee5`).
+
+A normal core restart drains active work. A forced restart can skip the drain (`server/drain.ts`). Automatic restart after an update is off by default. When enabled, it waits for a quiet window, then drains current work before the core swap ([Update](../../../extensions/update/README.md), `f2dbf674`, `973c1057`).
+
+The Update panel can read status from other configured machines and request a fast-forward update there. It does not approve a migration on the remote machine ([Update](../../../extensions/update/README.md), `f2dbf674`).
+
+When Update fails, the status answers without the clone (`72bb1a1b`). A macOS machine keeps its name when the network changes (`d9ff45c8`).
+
+The server sends a `Content-Security-Policy` header with `frame-ancestors` for the UI itself, loopback pages, and registered HTTPS hostnames on any port (`d0d086f2`, `server/main.ts`). Tailscale reads the owner's login again while its status lacks it (`b8deef07`). `SECURITY.md` gives a security policy with Tailscale, project trust, and prompt injection in its scope (`c21f2d6d`, `29f3db4e`).
 
 ## Where it lives
 
-- `extensions/tailscale/`: remote access
-- `extensions/cloud/`: backups
+- [Tailscale](../../../extensions/tailscale/README.md): remote access
+- [Cloud](../../../extensions/cloud/README.md): backups
 - `scripts/restore.ts`: the restore command
-- `extensions/update/`: updates
+- [Launcher](../../../extensions/launcher/README.md): local and remote instances
+- [Projects](../../../extensions/projects/README.md): the project rail and remote project lists
+- [Update](../../../extensions/update/README.md): update channels, releases, and peer updates
 - `lib/fast-forward.ts`: fetch and fast-forward
-- `lib/remote.ts`: local instances, user remotes, then the optional cloud register
-- `extensions/projects/`: the projects rail
+- `lib/remote.ts`: local instances and user remotes
+- `cli/`: npm bootstrapper
+- `scripts/release.ts` and `.github/workflows/release.yml`: release workflow
 
 ## Decisions
 
@@ -35,14 +46,24 @@ The server sends a `Content-Security-Policy` header with `frame-ancestors` for t
 
 ## Evidence
 
-- `a5adb0f` adds owner-only Tailscale access
-- `67caeb6` adds backups and `pnpm restore`
-- `a8fba5e` adds updates
-- `8ede22b` guards updates
-- `d3178ff` opens the backup and update actions to agents
+- `a5adb0fc` adds owner-only Tailscale access
+- `67caeb65` adds backups and `pnpm restore`
+- `a8fba5e3` adds updates
+- `8ede22bd` guards updates
+- `d3178ff9` opens the backup and update actions to agents
 - `68297d00` gives scratch servers separate Tailscale registrations and repairs a lost mapping
 - `5c83c82f` keeps Tailscale teardown alive during a systemd stop
 - `7849a479` prints the remote URL when Tailscale registers or removes it
 - `ec0f235d` restarts after a landing's install when facets still fail
 - `6187f056` leaves no `.part` file when a snapshot download fails at once
 - `f5e963f1` adds the projects rail
+- `3ddf9b8c` removes viewers and presence
+- `b7f76f6c` adds the Launcher
+- `9b965386` adds the launcher rail, picker, and New project dialog
+- `5e8abb3d` reads projects through each remote machine
+- `8c301069` switches updates to CalVer
+- `649b2448` adds the release script and GitHub Release workflow
+- `300ebed5` adds the npm CLI
+- `f2dbf674` adds idle restarts and peer updates
+- `973c1057` drains active work before restart
+- `601de180` releases version 2026.12.1

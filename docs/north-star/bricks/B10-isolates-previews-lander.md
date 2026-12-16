@@ -1,24 +1,28 @@
 # B10 Isolates, previews, and the lander
 
-Status: shipped, at the snapshot. Source: upstream.
+Status: shipped, at the snapshot (`extensions/workspaces/README.md`, `extensions/instance/README.md`). Source: upstream.
 
-Each branch works in its own isolate, so several features can change the same code (`extensions/workspaces/README.md`). An isolate separates files, not processes (`extensions/subagents/README.md`). A coordinator previews its work in a separate Ultimate instance (`extensions/instance/README.md`).
+Each branch works in its own isolate, so several features can change the same code (`extensions/workspaces/README.md`). An isolate separates files, not processes (`extensions/subagents/README.md`). A coordinator can preview its work in a separate Ultimate instance (`extensions/instance/README.md`).
 
-Only `workspace submit` reaches the project's target branch ([D042](../decisions/D042-model-free-landing.md)). The model-free lander checks and lands the submission (`cfd0e93b`). It wakes the starter only when the landing concludes the branch (`extensions/workspaces/lander.ts`). Failures wake the submitter to fix and submit again (`cfd0e93b`).
+Only `workspace submit` reaches the project's target branch ([D042](../decisions/D042-model-free-landing.md), `extensions/workspaces/README.md`). The model-free lander checks and lands the submission. It wakes the starter when the landing concludes the branch. A failed landing wakes the submitter to fix and submit again (`extensions/workspaces/README.md`).
 
-When the project's lander runs checks or pushes, `subagent land` refuses to integrate a child directly into the project checkout (`3ffeb666`, `7c4deead`, `extensions/workspaces/workspaces.ts`).
+When the project's lander runs checks or pushes, `subagent land` refuses to integrate a child directly into the project checkout (`extensions/workspaces/README.md`).
 
-A project can configure checkout paths and creation and removal commands (`2affc7ad`, `3b71cca5`). Clean checkouts can be released while their unlanded commits stay on their Git branches (`cfd0e93b`). The [workspace mechanics](../../../extensions/workspaces/README.md) describe safe recreation and cleanup.
+A project can configure checkout paths and creation and removal commands (`extensions/workspaces/README.md`). Clean checkouts can be released while unlanded commits stay on their Git branches (`extensions/workspaces/README.md`). The [workspace mechanics](../../../extensions/workspaces/README.md) describe recreation and cleanup.
 
-Previews copy user configuration into a private user home (`1efbcb19`). Since `4360a446`, that copy includes the user extensions, and only the Tailscale registry stays linked. A preview refuses a relative home and a reused home that still links live user extensions (`4360a446`, `18c24554`). A released checkout is recreated before the next tool call (`27f9d781`).
+A preview seeds a private copy of the user's Ultimate settings, agents, skills, and extensions. It copies Pi's model and settings files; its logins remain linked to the real home. The Tailscale registry stays linked (`extensions/instance/server.ts`). A preview uses its own home and Vite cache. It runs on its own branch and never pushes (`extensions/instance/README.md`).
 
-A preview's `HOME` is its own folder, with the other entries of the real home linked back, so writes to `~/.ultimate` stay private (`8f67613f`). A preview lands on its own branch and never pushes (`d1fe28fb`). The lander log shows the running step and the duration of each step (`a1825fcd`). Each step names the check that it runs (`e0b337a3`). A landing card shows the changed lines and the estimated tokens (`f7ba0607`). A temporary folder that is still being written no longer fails a landing (`c99fc625`).
+The lander log shows each step and its duration. The landing card shows changed lines and estimated tokens (`extensions/workspaces/README.md`). A failed check names the failure and keeps its output in the log (`extensions/workspaces/README.md`).
 
-A landing's weight now counts only its diff, and a repository too large to weigh never fails a landing (`e59a9873`, `e4a143e3`). The lander runs the tests with `TMPDIR` on tmpfs again, not in the host home (`412781c0`). The starter gets a one-line landing card that names the pushed commit, with the divergence (`cbc96a2c`, `9bd52084`). The landing card also shows the acceptance criteria that the branch met ([B07](B07-conversation-tree.md), `53e54861`).
+The lander can reuse a passing check when the tree, command, and Node version match, and the saved pass descends from the landing base (`b6528b56`, `extensions/workspaces/README.md`). A landed lockfile is installed in the running clone before the restart (`62871a8f`, `extensions/workspaces/README.md`). A core restart holds new work so tasks can finish their current step before the host swaps processes (`94c6526e`, `docs/running.md`).
 
-A crash no longer leaves preview servers running (`058c555e`). A preview with read-only copies or a deleted home still stops (`c65112fb`). `instance start` can take a model for one start, so a check does not edit the user settings (`06c356c2`). A sidebar row shows `reviewing`, `preview up`, or `preview awaits you` for a branch (`655ed511`, `extensions/sidebar/root.solid.tsx`).
+The lander runs the checks in `.ultimate/settings.json`. `scripts/test.ts` selects tests by changed path, extension, and importer (`.ultimate/settings.json`, `scripts/test.ts`). Lander checks and previews run in capped work cgroups when the service allows it ([B05](B05-agent-tools.md), `lib/cgroup.ts`).
 
-The lander runs `pnpm check`, then `pnpm test:affected` (`.ultimate/settings.json`). `scripts/test.ts` selects tests by changed path, extension and importer. A change to `server/`, `shared/`, `lib/`, `lint/`, `bin/`, `patches/`, `web/src/sdk/`, a config, or the lockfile runs both whole suites (`1e9f8a23`, [Conventions](../../../AGENTS.md#conventions)). Browser-only extension changes run the bundle test; README edits select no tests (`3bdf6e3d`, `2e823c99`). A run that reaches at least a quarter of a suite takes a machine-wide lock (`0de7e701`). Lander checks and previews run in cgroups under the capped `work/` cgroup when the service allows it ([B05](B05-agent-tools.md), `f00dd1b6`). A flaky check names what failed on its first run (`396e2705`). A checkout that Git cannot count no longer stops a release (`ee39e668`).
+A sidebar row shows `reviewing`, `preview up`, or `preview awaits you` for a branch (`extensions/sidebar/root.solid.tsx`). A preview can take a model for one start without changing the user's settings (`extensions/instance/README.md`).
+
+The right panel's Diff tab shows a branch's changes against its target. It lists changed files in the sidebar and shows unified diffs, including before and after images (`e8175b5c`, `extensions/diff/README.md`). A user can comment on lines and send the comments to the branch as a review (`22f8c816`, `extensions/diff/README.md`).
+
+ShowMe is an optional extension. It records a walkthrough for a reply-expected question on a preview-owning branch. **Show me** opens the walkthrough in a new tab. The tester can record a clip to check a reviewer finding (`181cbdd7`, `extensions/showme/README.md`).
 
 ## Where it lives
 
@@ -26,30 +30,22 @@ The lander runs `pnpm check`, then `pnpm test:affected` (`.ultimate/settings.jso
 - `extensions/workspaces/lander.ts`: the queue and its model-free log conversation
 - `.ultimate/settings.json`: the checks, the push target, and the preview family assignment
 - `extensions/instance/`: previews
+- `extensions/diff/`: the Diff tab and line reviews
+- `extensions/showme/`: preview walkthroughs and clip reviews
 
 ## Decisions
 
 - [D008](../decisions/D008-worktree-per-conversation.md) Give parallel work its own isolate
 - [D010](../decisions/D010-push-without-asking.md) Push landed work without asking again
-- [D042](../decisions/D042-model-free-landing.md) Use one model-free path to the target branch
 - [D036](../decisions/D036-previews-on-instance-model.md) Preview every agent on one model
 - [D037](../decisions/D037-goals-delegate-approvals.md) Let a user-granted goal delegate approvals
+- [D042](../decisions/D042-model-free-landing.md) Use one model-free path to the target branch
 
 ## Evidence
 
-- `1c10440` adds isolates
-- `a8acb1b` moves isolates into an extension
-- `5c36dcd` adds the landing queue
-- `b40b9c2` shares the folder until a project can have isolates
-- `4a6d393` previews other projects
-- `f23e291` runs previews on the configured models
-- `a4843af` makes `instance.model` control every agent in a preview ([D036](../decisions/D036-previews-on-instance-model.md))
-- `1a974c40` names failed tests on every failed check
-- `b7060d00` records the landing decision once and preserves safe checkout release
-- `903ce43e` keeps one wake-up per landed branch
-- `27f9d781` keeps source checkouts with live descendant worktrees. `1a0541ee` removes that PR's additional lander conclusion guard
-- `d1fe28fb` keeps previews from landing on the previewed branch and from pushing
-- `9a79b7f9` adds the `Ultimate-Conversation` trailer to each landing merge
-- `e59a9873` makes a landing's weight count only its diff
-- `058c555e` stops the preview servers that a crash left running
-- `cbc96a2c` gives the starter a one-line landing card
+- `b6528b56` reuses passing checks and moves automatic restart into workspaces
+- `62871a8f` installs a landed lockfile in the running clone
+- `94c6526e` drains work before a core restart
+- `e8175b5c` adds the branch Diff tab and changed-file rows
+- `22f8c816` adds line comments and sends them as a review
+- `181cbdd7` restores ShowMe as an extension in v2

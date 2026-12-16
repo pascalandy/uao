@@ -1,6 +1,6 @@
 # Evolution
 
-This file says where uao can change next, and the risk of each kind of change. [history.md](history.md) says how the code got here. Each count is for upstream at `0634e2ec`.
+This file says where uao can change next, and the risk of each kind of change. [history.md](history.md) says how the code got here. Each count is for upstream at `601de180`.
 
 ## Change map
 
@@ -10,8 +10,8 @@ Each row is one kind of change. The columns have these meanings:
 
 - **Layer**: a number from [Layers](architecture.md#layers). "Beside" means next to the layers. "None" means outside them
 - **Goes live**: short for the [layer table](../../AGENTS.md#layers-and-how-they-reload) and [Discovery and settings](../settings.md)
-- **Checks**: "Base" is `pnpm check` and the tests that cover the change ([Conventions](../../AGENTS.md#conventions)). After a submission, the landing queue runs the checks of `.ultimate/settings.json`: `pnpm check`, then `pnpm test:affected`, with timeouts of 120 and 600 seconds (`.ultimate/settings.json`, [B10](bricks/B10-isolates-previews-lander.md)). `pnpm check` covers only the repository (`extensions/README.md`)
-- **Merge risk**: upstream commits that touch the path, from `git log --no-merges --oneline 0634e2ec -- '<path>' | wc -l`. Quote a path that contains `*`. High is 100 or more, medium is 20 to 99, and low is 1 to 19. "None" means outside the repository. Frequent upstream edits to a path increase the risk of merge conflicts when uao also edits it (inferred)
+- **Checks**: "Base" is `pnpm check` and the tests that cover the change ([Conventions](../../AGENTS.md#conventions)). After a submission, the landing queue runs the checks of `.ultimate/settings.json`: `pnpm check`, then `pnpm test:affected`, with timeouts of 120 and 900 seconds (`.ultimate/settings.json`, [B10](bricks/B10-isolates-previews-lander.md)). `pnpm check` covers only the repository (`extensions/README.md`)
+- **Merge risk**: upstream commits that touch the path, from `git log --no-merges --oneline 601de180 -- '<path>' | wc -l`. Quote a path that contains `*`. High is 100 or more, medium is 20 to 99, and low is 1 to 19. "None" means outside the repository. Frequent upstream edits to a path increase the risk of merge conflicts when uao also edits it (inferred)
 
 For a facet count, use `extensions/*/server.ts` or `extensions/*/api.ts` as the quoted path. For web facets, pass both `extensions/*/web.tsx` and `extensions/*/web.solid.tsx`, because the move to Solid renamed each file ([D046](decisions/D046-solid-interface.md)). For a row with two paths, pass both paths to one `git log`, so a commit counts once.
 
@@ -19,23 +19,23 @@ The runtime risk follows the layer, not the count. A broken web facet shows an e
 
 | Change              | Place                             | Layer  | Goes live              | Checks                 | Merge risk         |
 | ------------------- | --------------------------------- | ------ | ---------------------- | ---------------------- | ------------------ |
-| Web facet           | `extensions/<name>/web.solid.tsx` | 4 or 5 | Rebuild, page switches | Base                   | High, 751          |
-| Server facet        | `extensions/<name>/server.ts`     | 4 or 5 | Reinstall on save      | Base                   | High, 1,351        |
-| Extension contract  | `extensions/<name>/api.ts`        | 4 or 5 | With its importers     | Base, `pnpm deps`      | High, 172          |
+| Web facet           | `extensions/<name>/web.solid.tsx` | 4 or 5 | Rebuild, page switches | Base                   | High, 823          |
+| Server facet        | `extensions/<name>/server.ts`     | 4 or 5 | Reinstall on save      | Base                   | High, 1,483        |
+| Extension contract  | `extensions/<name>/api.ts`        | 4 or 5 | With its importers     | Base, `pnpm deps`      | High, 206          |
 | New built-in        | A new folder in `extensions/`     | 5      | Like its facets        | Base                   | Low, note 1        |
-| Project extension   | `.ultimate/extensions/<name>/`    | 6      | Note 2                 | Base                   | Medium, 40         |
+| Project extension   | `.ultimate/extensions/<name>/`    | 6      | Note 2                 | Base                   | Medium, 43         |
 | Personal extension  | `~/.ultimate/extensions/<name>/`  | 6      | Like its facets        | None                   | None               |
-| Helper              | `lib/`                            | Beside | With its importers     | Base                   | High, 256          |
-| Web core            | `web/`                            | 3      | Rebuild, page switches | Base                   | High, 733          |
-| Core                | `server/`, `shared/`              | 2      | The `restart` tool     | Base                   | High, 331          |
-| Supervisor          | `bin/`                            | None   | `pnpm start` only      | Base                   | Medium, 45         |
-| Built-in definition | `agents/<name>.md`                | Beside | Note 3                 | Base                   | High, 193          |
+| Helper              | `lib/`                            | Beside | With its importers     | Base                   | High, 290          |
+| Web core            | `web/`                            | 3      | Rebuild, page switches | Base                   | High, 783          |
+| Core                | `server/`, `shared/`              | 2      | The `restart` tool     | Base                   | High, 368          |
+| Supervisor          | `bin/`                            | None   | `pnpm start` only      | Base                   | Medium, 46         |
+| Built-in definition | `agents/<name>.md`                | Beside | Note 3                 | Base                   | High, 220          |
 | Project definition  | A new file in `.ultimate/agents/` | Beside | At its next start      | Base                   | Low, note 4        |
-| Project setting     | `.ultimate/settings.json`         | Beside | Live, `port` at start  | Base                   | Medium, 38         |
+| Project setting     | `.ultimate/settings.json`         | Beside | Live, `port` at start  | Base                   | Medium, 43         |
 | Personal setting    | `~/.ultimate/settings.json`       | Beside | Live                   | None                   | None               |
-| Project skill       | `.ultimate/skills/<name>/`        | Beside | Note 3                 | Base                   | Medium, 74         |
-| Pi patch            | `patches/`, `pnpm-workspace.yaml` | 1      | Note 5                 | Base, note 5           | Medium, 80, note 5 |
-| Rule                | `AGENTS.md`                       | None   | Note 3                 | Base                   | High, 172          |
+| Project skill       | `.ultimate/skills/<name>/`        | Beside | Note 3                 | Base                   | Medium, 87         |
+| Pi patch            | `patches/`, `pnpm-workspace.yaml` | 1      | Note 5                 | Base, note 5           | Medium, 84, note 5 |
+| Rule                | `AGENTS.md`                       | None   | Note 3                 | Base                   | High, 177          |
 | North-star          | `docs/north-star/`                | None   | When an agent reads it | Base, `check_links.py` | None, 0            |
 
 Notes:
@@ -43,55 +43,55 @@ Notes:
 1. A new folder has no upstream history. Only a later upstream folder with the same name can conflict (inferred). A built-in that needs a resource ships off through `defaultOff` (`shared/extension-api.ts`, [D031](decisions/D031-resource-built-ins-off.md)). A user turns an extension on or off with the `enable` and `disable` lists of the settings ([Discovery and settings](../settings.md)). The guide requires a README (`extensions/README.md`). Browser-only TypeScript files use `.web.ts`; shared files use `.shared.ts` (`e1ac9209`).
 2. A project extension loads after the user trusts the project ([D009](decisions/D009-trust-before-project-setup.md)). Its code requires a coordinator branch ([D027](decisions/D027-project-code-through-branches.md)). Then it goes live like a built-in's facets (`extensions/README.md`)
 3. A new conversation reads the new text. At its next input, @ultimate gets a note that names changed definition and instruction files (`extensions/prompt/server.ts`). Running agents keep their instructions until their next input. Each standing agent reads its edited definition at that input (`cad9aa80`). An unparseable edit leaves its last valid instructions in place (`5f7fc291`). The system prompt lists skills (`extensions/prompt/server.ts`). A `/skill:name` command expands one skill into the user input (`server/skills.ts`)
-4. An overlay extends a built-in definition, not its copy ([Subagents](../subagents.md)). The **Agents tab** preserves that overlay ([B06](bricks/B06-project-specialization.md)). A new file has no upstream history. An edit to an upstream file in `.ultimate/agents/` meets 62 upstream commits (the command for merge risk)
-5. A Pi patch goes live after `pnpm install` and a restart (inferred from `8b87d6f`). After a landing, loads wait for that install (`1441b930`). `scripts/pi-upstream.ts` checks the list in [Borrowed from Pi](../pi-upstream.md) as part of `pnpm check` (`770b0243`). Upstream upgraded Pi nine times (`8d5dc26`, `e93d930`, `f7f0863`, `d7dd683`, `669df90a`, `3f11fcc2`, `2f6ef78f`, `9ffe8565`, `c8f8b5c5`). Each upgrade renamed the Pi Durable patch file with the new version
+4. An overlay extends a built-in definition, not its copy ([Subagents](../subagents.md)). The **Agents tab** preserves that overlay ([B06](bricks/B06-project-specialization.md)). A new file has no upstream history. An edit to an upstream file in `.ultimate/agents/` meets 69 upstream commits (the command for merge risk)
+5. A Pi patch goes live after `pnpm install` and a restart (inferred from `8b87d6f`). After a landing, loads wait for that install (`1441b930`). `scripts/pi-upstream.ts` checks the list in [Borrowed from Pi](../pi-upstream.md) as part of `pnpm check` (`770b0243`). Upstream upgraded Pi eleven times (`8d5dc26`, `e93d930`, `f7f0863`, `d7dd683`, `669df90a`, `3f11fcc2`, `2f6ef78f`, `9ffe8565`, `c8f8b5c5`, `46f3577d`, `a7b6688d`). Each upgrade renamed the Pi Durable patch file with the new version
 
 ## Stable parts and parts that change often
 
-The conversation lifecycle and the web app have many historical edits. Recent work changed ACP delegation, agent instructions, automations, tests, and image viewing (inferred from the table below and [Areas in motion at the snapshot](#areas-in-motion-at-the-snapshot)). Since `c387c88b`, each extension's tests live in its own folder, so the count of an extension folder includes its tests from that commit on. `git log --no-merges --format=%ad --date=short 0634e2ec -- <path>` gives each count. "Last 3 days" counts 2026-12-06 to 2026-12-08. Filter that output with `rg '2026-12-06|2026-12-07|2026-12-08' | wc -l` for the recent count.
+The conversation lifecycle and the web app have many historical edits. Recent work changed the work fold of the transcript, question cards, ShowMe, and the reviewer setup (inferred from the table below and [Areas in motion at the snapshot](#areas-in-motion-at-the-snapshot)). Since `c387c88b`, each extension's tests live in its own folder, so the count of an extension folder includes its tests from that commit on. `git log --no-merges --format=%ad --date=short 601de180 -- <path>` gives each count. "Last 3 days" counts 2026-12-12 to 2026-12-14. Filter that output with `rg '2026-12-12|2026-12-13|2026-12-14' | wc -l` for the recent count.
 
-| Path                            | Commits | Last 3 days | Reading                                   |
-| ------------------------------- | ------: | ----------: | ----------------------------------------- |
-| `test/`                         |   1,660 |          10 | Changes with most features                |
-| `web/src/sdk`                   |     429 |           1 | The Solid SDK and the stream of reads     |
-| `web/src/app`                   |     417 |           3 | The Solid shell and the prompt box        |
-| `extensions/messages`           |     338 |           1 | One-way agent messages and reports        |
-| `extensions/workspaces`         |     309 |           0 | Changes often                             |
-| `extensions/subagents`          |     317 |           2 | Changes often                             |
-| `extensions/lineage`            |     285 |           1 | Changes often                             |
-| `extensions/conversations`      |     266 |           1 | Changes often                             |
-| `lib/`                          |     256 |           3 | Formatters, secrets, and agent discovery  |
-| `extensions/automations`        |     242 |           5 | Watchers, subscribers, and sleeping tasks |
-| `agents/`                       |     193 |           0 | Agent tools and instructions              |
-| `AGENTS.md`                     |     172 |           1 | Project rules and test paths              |
-| `extensions/side-chat`          |     136 |           0 | Typed and spoken side chats               |
-| `extensions/self`               |      75 |           0 | Few recent changes                        |
-| `shared/protocol.ts`            |      69 |           0 | Few recent changes                        |
-| `bin/`                          |      45 |           1 | Few recent changes                        |
-| `shared/extension-api.ts`       |      22 |           0 | Twelve built-ins ship off by default      |
-| `server/supervisor-protocol.ts` |      15 |           0 | Few recent changes                        |
+| Path                            | Commits | Last 3 days | Reading                                  |
+| ------------------------------- | ------: | ----------: | ---------------------------------------- |
+| `test/`                         |   1,739 |           6 | Changes with most features               |
+| `web/src/sdk`                   |     454 |           2 | The Solid SDK and the stream of reads    |
+| `web/src/app`                   |     448 |          11 | The Solid shell and the work fold        |
+| `extensions/messages`           |     410 |          11 | Messages, reports, and question cards    |
+| `extensions/subagents`          |     348 |           3 | Changes often                            |
+| `extensions/workspaces`         |     337 |           1 | Changes often                            |
+| `extensions/lineage`            |     318 |           4 | Changes often                            |
+| `extensions/conversations`      |     294 |           3 | Changes often                            |
+| `lib/`                          |     290 |           5 | Formatters, secrets, and agent discovery |
+| `extensions/automations`        |     273 |           1 | Three triggers that only wake            |
+| `agents/`                       |     220 |           3 | Agent tools and instructions             |
+| `AGENTS.md`                     |     177 |           0 | Project rules and test paths             |
+| `extensions/self`               |      85 |           0 | Few recent changes                       |
+| `shared/protocol.ts`            |      73 |           0 | Few recent changes                       |
+| `bin/`                          |      46 |           0 | Few recent changes                       |
+| `extensions/threads`            |      41 |           1 | Note below                               |
+| `shared/extension-api.ts`       |      29 |           0 | Seven built-ins ship off by default      |
+| `server/supervisor-protocol.ts` |      15 |           0 | Few recent changes                       |
 
-A count covers 70 days. A low count can mean a new path rather than a stable one. For example, `extensions/side-chat` exists only since 2026-10-22 (`34c3633`). A rename starts a new count. Thus, `extensions/messages` has 338 commits (the command above). Before the rename, the Board extension's folder had 94 (`git log --no-merges --oneline 0634e2ec -- extensions/board | wc -l`, `28d657a`).
+A count covers 76 days. A low count can mean a new path rather than a stable one. A rename starts a new count, and a reused name joins two counts. `extensions/threads` holds 11 commits of the feature threads of 2026-10-29 and 2026-10-30, and 30 commits of the threads that replace side chat since 2026-12-09 (`050141d2`, `fe08571f`, `f9e335ee`). The side chat folder had 144 commits before `f9e335ee` removed it (`git log --no-merges --oneline 601de180 -- extensions/side-chat | wc -l`). `extensions/messages` has 410 commits (the command above). The command gives 102 for the Board folder. Before the rename to `extensions/messages`, the Board extension's folder had 94 of them (`28d657a`). The other 8 come from the v2 board of 2026-12-09, which `96059add` renamed to the Inbox (`git log --no-merges --oneline 601de180 -- extensions/board | wc -l`).
 
-Seventeen extension folders were absent from `extensions/` at snapshot `0634e2ec`. Thirteen folders were deleted, including the minimap, feature threads, Sketch, and the redraws extension (`6dfcf451`, `fe08571f`, `e6909945`, `b4de946d`). Four folders moved into other folders: the Board folder became `extensions/messages` (`28d657a`), the voice folder became `extensions/dictation` (`4533a515`), the live voice folder became `extensions/side-chat` (`d9d02fd3`), and the join files of the sync folder moved into `extensions/cloud` when `67caeb65` retired @sync. This command counts folders that appear in history but are absent at the snapshot:
+Thirty-eight extension folders are absent from `extensions/` at snapshot `601de180`. Seventeen were absent at `0634e2ec`. The name `threads` came back with `f9e335ee`, so sixteen of those are still absent. The December 16 sync removed twenty-two more: `acp`, `antigravity`, `debug`, `dream`, `health`, `info`, `notices`, `page-agent`, `phase`, `plan`, `presence`, `questions`, `reel`, `review`, `screen-recorder`, `sender`, `share`, `side-chat`, `splash`, `todos`, `video`, and `viewers` (`e0ff0b7f`, `68e6a206`, `3ddf9b8c`, `8baa7d25`, `a4574f48`, `7ae0be64`, `c6b885b5`, `77bbc673`, `4095e3b3`, `dd38a6d3`, `26c61f12`, `f9e335ee`, `0c6c0488`). `showme` also went and came back (`68e6a206`, `181cbdd7`). Before that sync, thirteen folders were deleted, including the minimap, feature threads, Sketch, and the redraws extension (`6dfcf451`, `fe08571f`, `e6909945`, `b4de946d`). Four folders moved into other folders: the Board folder became `extensions/messages` (`28d657a`), the voice folder became `extensions/dictation` (`4533a515`), the live voice folder became the side chat folder (`d9d02fd3`), and the join files of the sync folder moved into `extensions/cloud` when `67caeb65` retired @sync. This command counts folders that appear in history but are absent at the snapshot:
 
 ```sh
 comm -23 \
-	<(git log --format= --name-only 0634e2ec -- extensions | awk -F/ 'NF > 2 { print $2 }' | sort -u) \
-	<(git ls-tree -d --name-only 0634e2ec:extensions | sort) | wc -l
+	<(git log --format= --name-only 601de180 -- extensions | awk -F/ 'NF > 2 { print $2 }' | sort -u) \
+	<(git ls-tree -d --name-only 601de180:extensions | sort) | wc -l
 ```
 
-Output: `17`. The redraws extension came and went in the November 25 sync, on 2026-11-22 (`d4a349a9`, `b4de946d`). The December 9 sync added `sender`, `shortcuts`, and `showme` (`7d5affb3`, `3a30e891`, `773cdf7a`). The December 2 sync added `acp`, `dictation`, `limits`, `manager`, `page-agent`, `presence`, `tester`, and `viewers` (`fe1c9caa`, `4533a515`, `28555d41`, `1fb577c1`, `a8bd21a4`, `d0e7237a`, `cf59b966`, `585db442`). The November 25 sync added `antigravity`, `reel`, `screen-recorder`, `ui`, and `video` (`76280bf9`, `3abdf324`, `9538d3e2`, `bd5246de`, `604927c2`). The November 18 sync added `diagrams`, `entries`, `projects`, and `read-aloud` (`c23dd36a`, `4601a36c`, `f5e963f1`, `e78fefa8`). The November 11 sync added `inbox` (`995c52d4`). The November 9 sync added `attachments`, `push`, `share`, and `wire` (`80016496`, `ff44988c`, `9b8f1866`). [history.md](history.md#eras) lists the main removals by era.
+Output: `38`. The December 16 sync added `compact-transcript`, `diff`, `launcher`, `settings`, and `threads` (`12baad5c`, `e8175b5c`, `b7f76f6c`, `6baf783f`, `f9e335ee`). The redraws extension came and went in the November 25 sync, on 2026-11-22 (`d4a349a9`, `b4de946d`). The December 9 sync added `sender`, `shortcuts`, and `showme` (`7d5affb3`, `3a30e891`, `773cdf7a`). The December 2 sync added `acp`, `dictation`, `limits`, `manager`, `page-agent`, `presence`, `tester`, and `viewers` (`fe1c9caa`, `4533a515`, `28555d41`, `1fb577c1`, `a8bd21a4`, `d0e7237a`, `cf59b966`, `585db442`). The November 25 sync added `antigravity`, `reel`, `screen-recorder`, `ui`, and `video` (`76280bf9`, `3abdf324`, `9538d3e2`, `bd5246de`, `604927c2`). The November 18 sync added `diagrams`, `entries`, `projects`, and `read-aloud` (`c23dd36a`, `4601a36c`, `f5e963f1`, `e78fefa8`). The November 11 sync added `inbox` (`995c52d4`). The November 9 sync added `attachments`, `push`, `share`, and `wire` (`80016496`, `ff44988c`, `9b8f1866`). [history.md](history.md#eras) lists the main removals by era.
 
 ### Areas that change together
 
-Some paths change together. `comm -12 <(git log --no-merges --format=%h 0634e2ec -- <a> | sort) <(git log --no-merges --format=%h 0634e2ec -- <b> | sort) | wc -l` counts commits that touch both paths:
+Some paths change together. `comm -12 <(git log --no-merges --format=%h 601de180 -- <a> | sort) <(git log --no-merges --format=%h 601de180 -- <b> | sort) | wc -l` counts commits that touch both paths:
 
-- `web/src/app` and `web/src/sdk`: 205 commits. A change to the app often changes the SDK (inferred)
-- `extensions/conversations` paired with `extensions/workspaces`, `extensions/lineage`, or `extensions/subagents`: 90, 82, and 82 commits, respectively. Branches, isolates, and conversations change as one lifecycle (inferred)
-- `AGENTS.md` and `extensions/subagents`: 42 commits. A change to delegation changes the rules too (inferred)
-- `server/extensions.ts` and `shared/protocol.ts`: 33 commits
-- `package.json` and `pnpm-lock.yaml`: 50 commits
+- `web/src/app` and `web/src/sdk`: 217 commits. A change to the app often changes the SDK (inferred)
+- `extensions/conversations` paired with `extensions/workspaces`, `extensions/lineage`, or `extensions/subagents`: 102, 94, and 92 commits, respectively. Branches, isolates, and conversations change as one lifecycle (inferred)
+- `AGENTS.md` and `extensions/subagents`: 43 commits. A change to delegation changes the rules too (inferred)
+- `server/extensions.ts` and `shared/protocol.ts`: 35 commits
+- `package.json` and `pnpm-lock.yaml`: 54 commits
 
 ## Seams
 
@@ -101,30 +101,29 @@ A seam permits new behavior without edits to upstream files. Each seam below is 
 - **Extension APIs and points.** A new extension uses an upstream contract through `host.need` or `host.want`. Alternatively, it fills a core-tier point ([Contracts](../extensions/contracts.md), [Core tier](../extensions/core-tier.md))
 - **Durable events.** A reactor reads the events of upstream extensions in order, across crashes ([Durable events](../extensions/events.md#durable-events))
 - **Web contributions.** A web facet adds slots, panels, surfaces, renderers, and commands. It can also wrap the composer, put a badge on a panel tab, and draw a part of the UI of another extension again (`a99235ce`, `8d09848d`, [Contracts](../extensions/contracts.md), [Slots and panels](../extensions/slots.md), [Renderers](../extensions/renderers.md))
-- **Hooks.** A server facet adds a hook such as `beforeInput` (`extensions/lineage/server.ts`). The transactional form of `beforeInput` comes from a local Pi patch ([Borrowed from Pi](../pi-upstream.md))
-- **Agent definitions.** A new definition, an overlay, or a new `reviewer-<name>.md` in `.ultimate/agents/` or `~/.ultimate/agents/` ([Subagents](../subagents.md))
+- **Hooks.** A server facet adds a hook such as `beforeInput` (`extensions/messages/server.ts`). The transactional form of `beforeInput` comes from a local Pi patch ([Borrowed from Pi](../pi-upstream.md))
+- **Agent definitions.** A new definition or an overlay in `.ultimate/agents/` or `~/.ultimate/agents/` ([Subagents](../subagents.md))
 - **MCP servers.** `mcpServers` in user or trusted project settings adds external tools through one tool ([MCP](../../extensions/mcp/README.md))
 - **Personal setup** in `~/.ultimate/`: `settings.json`, `skills/`, and `AGENTS.md` ([Discovery and settings](../settings.md))
-- **Project automations** in `.ultimate/automations/<slug>/`. A script trigger loads stopped from its committed manifest (`e099781`, `extensions/automations/README.md`)
+- **Automations.** The `automation` tool adds a schedule, an event, or a context trigger that wakes a conversation. An automation lives in the session ledger, not in the repository. Script triggers and project manifests are gone (`4e4e4ed6`, `extensions/automations/README.md`)
 
 Two limits apply. Lander checks, the push target, and the preview family assignment live in upstream file `.ultimate/settings.json`. The project setting wins over the user setting. A change to those project choices requires an edit of that file (inferred from `d6f3657a`, [D036](decisions/D036-previews-on-instance-model.md)). Personal places are outside the repository, so uao cannot keep them under version control (inferred).
 
 ## Areas in motion at the snapshot
 
-These areas changed on 2026-12-06, 2026-12-07, and 2026-12-08, the last three full days of work at the snapshot. Upstream made 34 work commits in those days (`git log --no-merges --format=%ad --date=short 0634e2ec | rg '2026-12-06|2026-12-07|2026-12-08' | wc -l`). Each row uses the same command with `-- <path>`.
+These areas changed on 2026-12-12, 2026-12-13, and 2026-12-14, the last three full days of work at the snapshot. Upstream made 45 work commits in those days (`git log --no-merges --format=%ad --date=short 601de180 | rg '2026-12-12|2026-12-13|2026-12-14' | wc -l`). Each row uses the same command with `-- <path>`.
 
-| Area        | Path                      | Commits | Change and evidence                                                                                 |
-| ----------- | ------------------------- | ------: | --------------------------------------------------------------------------------------------------- |
-| Tests       | `test/`                   |      10 | Covers agent-definition reloads and image viewing (`cad9aa80`, `5f7fc291`, `ff5636c0`)              |
-| Core server | `server/`                 |       6 | Pi 1.8.0 reads chapters across the v3 schema (`c8f8b5c5`)                                           |
-| Automations | `extensions/automations/` |       5 | Fire caps include fires that wake no agents, and the tool explains the cap (`f9ca2543`, `ef2c2f9b`) |
-| ACP         | `extensions/acp/`         |       5 | Delegated runs appear under their callers (`9a58e0d8`)                                              |
-| Prompt      | `extensions/prompt/`      |       5 | Standing agents read changed definitions on input (`cad9aa80`)                                      |
-| Project     | `.ultimate/`              |       5 | Review routing delegates through Antigravity (`ba72adfa`, `0116377c`)                               |
-| Web         | `web/src/components/`     |       4 | The image viewer supports zoom, pan, and full screen (`ff5636c0`)                                   |
-| Watchdog    | `extensions/watchdog/`    |       4 | Watchdog waits through host sleep (`962de1b5`)                                                      |
-| Docs        | `docs/`                   |       4 | Pi 1.8.0 and telemetry changes update the docs (`c8f8b5c5`, `c2995674`)                             |
+| Area     | Path                   | Commits | Change and evidence                                                                                                                             |
+| -------- | ---------------------- | ------: | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Web app  | `web/src/app/`         |      11 | The work fold collapses from its bottom edge or its status line, and Fast mode follows a model or a family (`bc05b398`, `e12fc46e`, `cf36912d`) |
+| Messages | `extensions/messages/` |      11 | Question cards keep their replies, fold when dismissed, and can reopen; branch handoffs start collapsed (`e926a16d`, `d50d8e0b`, `f723b1ef`)    |
+| Project  | `.ultimate/`           |       7 | The reviewer follows the review family, and a release skill prepares each release (`1209cdc2`, `9ec3ed71`)                                      |
+| ShowMe   | `extensions/showme/`   |       6 | A tester proves a finding on video before a fix (`930a2c10`, `32bbf40c`, `03292484`)                                                            |
+| Tests    | `test/`                |       6 | Shared fixtures, one boot for default-off extensions, and reopened question cards (`85f722e6`, `44836a0d`, `e926a16d`)                          |
+| Lineage  | `extensions/lineage/`  |       4 | The branched row shows its feature tag at phone width (`61dd5b2a`, `9e4b2d9b`)                                                                  |
+| Models   | `extensions/models/`   |       4 | Fast mode is a choice with the model or the family (`cf36912d`)                                                                                 |
+| Docs     | `docs/`                |       3 | The v2 guide keeps Keep warm opt-outs, and dead code goes (`8b03e26f`, `750de979`)                                                              |
 
-The move to Solid touches most folders from 2026-11-19 to 2026-11-22, before these three days ([D046](decisions/D046-solid-interface.md)). This table counts author dates, including contributions merged later.
+The v2 cut touches most folders from 2026-12-08 to 2026-12-11, before these three days ([Era 15](history.md#era-15-distilled)). This table counts author dates, including contributions merged later.
 
 A uao edit in a frequently changed area has more opportunities to conflict at the next merge (inferred from the counts).

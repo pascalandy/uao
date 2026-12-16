@@ -1,27 +1,34 @@
 # B08 @ultimate and standing agents
 
-Status: shipped, at the snapshot. Source: upstream.
+Status: shipped, at the snapshot (`agents/ultimate.md`, `extensions/lineage/README.md`). Source: upstream.
 
-The user talks to one agent, @ultimate, which keeps its conversation between visits (`agents/ultimate.md`). @ultimate prepares the project, keeps the project memory and the project's to-dos, and starts and steers branches (`agents/ultimate.md`).
+The user talks to one standing agent, @ultimate. Its ongoing conversation keeps project memory and carries branch outcomes. The old separate roots, tally, and abstracts are gone (`extensions/lineage/README.md`, `89780b1b`). @ultimate starts and steers branches (`agents/ultimate.md`).
 
 @ultimate can also pursue a user-granted hands-off goal ([B12](B12-human-in-the-loop.md), `agents/ultimate.md`).
 
-The first-run walkthrough introduces Ultimate before project setup (`79107fdd`). It supports replay and skipping the remaining steps (`79107fdd`, `skills/how-ultimate-works/SKILL.md`). Start here stays in @ultimate's conversation until setup runs or the user dismisses it (`c5ec041a`, `08c63235`). An onboarding start whose run failed before an answer, for example because of an expired login, can start again (`b59483eb`, `e77a4a21`, `extensions/onboarding/README.md`).
+Onboarding keeps only Get ready. The old walkthrough, Start here, setup cards, splash, and three onboarding skills are dropped (`7ae0be64`, `extensions/onboarding/README.md`).
 
-The start screen shows what is still loading and accepts text. When the app is ready, it moves that text to the composer (`879689c6`, `extensions/splash/README.md`).
+The Voice standing agent is gone ([D019](../decisions/D019-standing-agents.md), `1401d351`). Side chat is dropped; threads provide exact conversation forks instead (`f9e335ee`, `extensions/threads/README.md`). The lander remains code with a log conversation ([D042](../decisions/D042-model-free-landing.md)).
 
-A standing agent can send a message to the user, as any conversation except a subagent can ([D044](../decisions/D044-branches-ask-the-user.md), `400f5758`, `3aed7ab8`). The Voice standing agent is gone ([D019](../decisions/D019-standing-agents.md), `1401d351`). Spoken conversations now use Side chat ([B12](B12-human-in-the-loop.md), `4ac2d928`). The lander is code with a log conversation ([D042](../decisions/D042-model-free-landing.md)).
+@ultimate derives other local projects and their standing agents from project manifests (`08d193b3`, `extensions/messages/remote.ts`). A subagent prompt derives agent models from current definitions (`08d193b3`, `extensions/subagents/server.ts`). Instructions prohibit storing those derived facts in project memory (`agents/ultimate.md`).
 
-@ultimate derives other local projects and their standing agents from project manifests (`08d193b3`, `extensions/messages/remote.ts`). The subagent prompt derives agent models from current definitions (`08d193b3`, `extensions/subagents/server.ts`). Instructions prohibit storing those derived facts in project memory (`08d193b3`, `agents/ultimate.md`).
+A failed run of a standing agent, @ultimate included, shows as a card in its own transcript (`39bf0a76`). @ultimate can propose a hands-off goal as a card that the user starts with one press (`1b9c842a`).
 
-A failed run of a standing agent, @ultimate included, shows as a card in its own transcript (`39bf0a76`). @ultimate can propose a hands-off goal as a card that the user starts with one press (`1b9c842a`). @ultimate has `video_ask` (`107f68a8`).
+The built-in `compaction-nudge` automation nudges each conversation that can compact when it crosses 40% context by default. It re-arms after context drops below the threshold by 10 points (`5576435f`, `extensions/automations/README.md`).
+
+When @ultimate receives the compaction nudge, it offers a self-improvement pass before it compacts. On approval, it starts a `Self-improvement` branch that uses the `self-improve` skill (`e50097d6`, `agents/ultimate.md`, `skills/self-improve/SKILL.md`).
+
+Keep warm remains available and is on by default. It can renew @ultimate's prompt cache during a long break, and the user can turn it off in Settings (`extensions/keep-warm/README.md`).
 
 ## Where it lives
 
 - `agents/ultimate.md`: the definition of @ultimate
 - `extensions/subagents/`: standing conversations
-- `extensions/onboarding/`: project setup through @ultimate
-- `extensions/splash/`: the start screen while the app loads
+- `extensions/onboarding/`: the Get ready dialog
+- `extensions/automations/`: the compaction nudge
+- `extensions/keep-warm/`: prompt-cache pings
+- `skills/self-improve/SKILL.md`: the self-improvement pass
+- `extensions/threads/`: conversation forks
 - `extensions/agent/`: the Agent surface
 
 ## Decisions
@@ -38,6 +45,9 @@ A failed run of a standing agent, @ultimate included, shows as a card in its own
 - `4d3605e` routes messages for the user through @ultimate
 - `eeae136` replaces the Board surface with the @ultimate button
 - `001a193d` adds the goal role to @ultimate
-- `33f42e7f` lets an experienced user turn onboarding off in user settings
-- `b59483eb` and `e77a4a21` let a failed onboarding start run again
 - `400f5758` lets standing agents message the user
+- `89780b1b` removes separate roots, tally, and abstracts and moves memory to @ultimate
+- `7ae0be64` removes the onboarding walkthrough, setup cards, splash, and onboarding skills
+- `f9e335ee` replaces Side chat with threads
+- `5576435f` adds the compaction nudge automation
+- `e50097d6` offers self-improvement before compaction

@@ -1,8 +1,8 @@
 # B06 Project specialization
 
-Status: shipped, at the snapshot. Source: upstream.
+Status: shipped, at the snapshot (`lib/discovery.ts`, `lib/project-setup.ts`). Source: upstream.
 
-A project adds its own tools, panels, surfaces, agents, skills, and settings in its `.ultimate/` folder, and commits them. Everyone who opens the project and trusts it gets the same specialized agent ([D009](../decisions/D009-trust-before-project-setup.md)). The core stays the same in every project. The README calls the product "a coding agent you specialize for the project you work on".
+A project adds its own tools, panels, surfaces, agents, skills, and settings in its `.ultimate/` folder, and commits them (`docs/running.md`). Everyone who opens the project and trusts it gets the same specialized agent ([D009](../decisions/D009-trust-before-project-setup.md)). The core stays the same in every project. The README calls the product "a coding agent you specialize for the project you work on" (`README.md`).
 
 A trusted project can also share skills in `<project>/.agents/skills/` (`server/skills.ts`).
 
@@ -16,22 +16,24 @@ A definition that lists `message` also gets `ask`; `denyTools: [ask]` removes it
 
 Each standing agent reads its edited definition at its next input (`cad9aa80`, `extensions/prompt/server.ts`). If parsing fails, the agent keeps its last valid instructions (`5f7fc291`, `extensions/prompt/server.ts`).
 
-Extensions declare their required secrets for setup and the Secrets panel (`457c5a53`, `40b17d20`). A named provider's login can satisfy a declared secret (`07172eed`). An OpenAI API key login can supply the `OPENAI_API_KEY` of voice. An OAuth login cannot (`fa24927a`).
+Extensions declare their required secrets for setup and the Secrets panel (`457c5a53`, `40b17d20`). A named provider's login can satisfy a declared secret (`07172eed`). Dictation can use the `OPENAI_API_KEY` secret or an OpenAI API key login. An OAuth login cannot provide that key (`extensions/dictation/README.md`, `fa24927a`).
 
-An agent definition can list the skills that its agent sees in `skills:`. An empty list gives no skills, and no list gives all skills. The Agent card shows the listed skills as pills (`85b68619`, [Discovery and settings](../../../docs/settings.md)). The shipped scout, dream-pass, watcher, and reviewer definitions have empty lists (`3f1ca441`).
+An agent definition can list the skills that its agent sees in `skills:`. An empty list gives no skills, and no list gives all skills. The Agent card shows the listed skills as pills (`85b68619`, [Discovery and settings](../../../docs/settings.md)). The shipped scout, watcher, and reviewer definitions have empty lists (`3f1ca441`).
 
-A project's `.ultimate/settings.json` can set the name and the icon of its installed app with `app`, and fix the port with `port` (`b1012b4f`, [Discovery and settings](../../../docs/settings.md)). A taken port then stops the start with its number (`docs/running.md`). While the project's `.ultimate/` is undecided, setup shows a warning (`a100d9ff`). The first-run card recommends Jev and Parallel web search, and it asks for the keys that the chosen extensions still need (`5b561d69`). Saves in the overlay editor work again (`b3f585ff`).
+A project's `.ultimate/settings.json` can set the name and the icon of its installed app with `app`, and fix the port with `port` (`b1012b4f`, [Discovery and settings](../../../docs/settings.md)). A taken port then stops the start with its number (`docs/running.md`). Project-committed script triggers are dropped; automations now use schedule, event, or context triggers (`4e4e4ed6`, `extensions/automations/README.md`). The old onboarding cards that recommended Jev and Parallel are dropped; onboarding keeps only Get ready (`7ae0be64`, `extensions/onboarding/README.md`). The `integrate-ultimate`, `adopt-ultimate-setup`, and `how-ultimate-works` skills are dropped (`7ae0be64`). Saves in the overlay editor work again (`b3f585ff`).
+
+This repository's `.ultimate/agents/reviewer.md` adds the project tool `diff_scan` to the shipped reviewer (`ddc8739a`). The read-only tool applies Jev rules to a Git diff and returns advisory findings (`.ultimate/extensions/diff-scan/README.md`). It skips when the classify extension is unavailable (`.ultimate/extensions/diff-scan/README.md`).
 
 ## Where it lives
 
 - `.ultimate/`: the setup of this repository, an example
-- `skills/integrate-ultimate/SKILL.md`: the specialization workflow
-- `skills/write-extension/`, `skills/ui-preview-round/`, and `skills/verify-ui/`: procedures for extensions and UI checks
+- `.ultimate/agents/reviewer.md`: this repository's reviewer overlay
+- `.ultimate/extensions/diff-scan/`: this repository's diff review tool
+- `skills/write-extension/`, `skills/solid-ui/`, `skills/ui-preview-round/`, and `skills/verify-ui/`: procedures for extensions and UI checks
 - `server/skills.ts`: skill discovery, diagnostics, scopes, and `/skill:name` commands
-- `extensions/onboarding/`: setup cards, the project choice, and the Extensions panel
+- `extensions/onboarding/`: the Get ready dialog and the Extensions panel
 - `lib/discovery.ts` and `lib/project-setup.ts`: precedence and trust
 - `lib/agents.ts`: definition discovery and overlay saves
-- `skills/adopt-ultimate-setup/SKILL.md`: selection and adaptation of this repository's project setup
 
 ## Decisions
 
@@ -44,15 +46,18 @@ A project's `.ultimate/settings.json` can set the name and the icon of its insta
 
 - `1135742` separates the clone from the project
 - `a5fe6b8` requires project trust before the project setup
-- `248b25f` ships the `integrate-ultimate` skill
+- `248b25f` adds the later-removed `integrate-ultimate` skill; `7ae0be64` removes it
 - `9d40a9b` adds `addTools` overlays
-- `e099781` lets a project commit script triggers in `<project>/.ultimate/automations/<slug>/`
+- `e099781` adds project script triggers; `4e4e4ed6` replaces them with three wake-only trigger types
 - `f23fbeb` adds skill scopes, diagnostics, and `/skill:name` commands
 - `9e00ce6` keeps personal skills in `~/.ultimate/skills/`
 - `bc3a786` adds three built-in skills for extensions and UI checks
 - `d3c39fd` lets the **Agents tab** save overlays
 - `ba7984e` keeps an overlay's `addTools` when its base inherits every tool
-- `710be091` adds a tour that adapts selected project setup without copying the whole folder
+- `710be091` adds the later-removed project setup tour; `7ae0be64` removes its skill
 - `e342ebe8` preserves symlinks during atomic JSON writes
 - `85b68619` adds the skills list of a definition
 - `b1012b4f` adds the app name, the app icon, and the fixed port of a project
+- `7ae0be64` removes the old onboarding cards, walkthrough, splash, and skills
+- `f9ce97fb` overlays the shipped reviewer instead of replacing it
+- `ddc8739a` adds the project's `diff_scan` extension and reviewer overlay
