@@ -21,7 +21,7 @@ Threads can ask the user and start branches. A thread's branch reports reach the
 
 ## Decisions
 
-- [D041](../decisions/D041-state-based-waking.md) Use notes for updates and waking reports for finished work
+- [D041](../decisions/D041-state-based-waking.md) Use messages to steer and wake by state
 - [D044](../decisions/D044-branches-ask-the-user.md) Let branches ask after @ultimate weighs in
 
 ## Evidence

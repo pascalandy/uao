@@ -28,7 +28,7 @@ This file defines the names in uao. Each thing has one name, and each name has o
 - **npm CLI**: the `ultimate` package that bootstraps a release clone, installs it, and starts `bin/ultimate.ts` (`cli/README.md`)
 - **Home**: the folder that holds the state of one project, by default under `~/.ultimate/projects/` (`docs/running.md`)
 - **Conversation**: one durable transcript with its agent, tools, and tasks (`docs/durability.md`)
-- **Branch**: a conversation that @ultimate starts for one feature, fix, or experiment. It starts with a fresh context and a handoff (`extensions/lineage/README.md`). Not: a subagent
+- **Branch**: a conversation that @ultimate, another standing agent, or a thread starts for one feature, fix, or experiment. It starts with a fresh context and a handoff (`extensions/lineage/README.md`, `extensions/sidebar/README.md`, `extensions/threads/README.md`). Not: a subagent
 - **Handoff**: the first input that carries a branch's task and context. The branch starts with this handoff and a fresh context (`extensions/lineage/README.md`, `extensions/messages/README.md`)
 - **Thread**: a full-history fork of a conversation that lets the user explore an idea without interrupting its source (`extensions/threads/README.md`)
 - **Project memory**: decisions, facts, and lessons that @ultimate keeps by slug (`extensions/lineage/README.md`)
@@ -122,6 +122,10 @@ This file defines the names in uao. Each thing has one name, and each name has o
 - **Goal report**: the card that records a goal's outcome, criteria, summary, and decisions (`extensions/goal/README.md`). UI: **Hands-off report**. Code: `goal.report`
 - **To-do**: an open item for the user or for @ultimate in the Inbox (`extensions/inbox/README.md`)
 - **Compact transcript**: the feature that folds background work into expandable runs (`extensions/compact-transcript/README.md`)
+- **Work fold**: one expandable run of the compact transcript that holds an agent's tool calls, thinking, and background updates (`extensions/compact-transcript/README.md`, `6444c0bf`)
+- **Fast mode**: the priority service tier for selected OpenAI models, families, or agents, chosen with a model or a family (`extensions/fast/README.md`, `cf36912d`)
+- **Tester**: the ShowMe agent that tries to reproduce a visible finding on a branch preview and records clips before and after a fix (`extensions/showme/README.md`, `930a2c10`)
+- **CalVer**: the release version form `vYYYY.M.PATCH`, such as `v2026.12.1` (`lib/calver.ts`, `649b2448`)
 - **Diff tab**: the right panel that shows a branch's changes and sends review comments (`extensions/diff/README.md`)
 - **Prompt box**: the box that holds a draft, its attachments, and dictation. The composer is a layer around it, with steer, queue, and stop (`72db8020`)
 - **Voice input**: microphone recording that becomes unsent text at the cursor of the prompt box. Code: the `dictation` extension (`a0608d3f`, `4533a515`)

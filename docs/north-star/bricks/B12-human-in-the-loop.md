@@ -28,7 +28,7 @@ The user can install the web app on a device's home screen (`web/public/manifest
 
 The composer attaches files. Images go inline. Other files upload to the host, and the prompt names their path ([Attachments](../../../extensions/attachments/README.md)). The browser resizes images that are too large ([Attachments](../../../extensions/attachments/README.md)). In Diff, changed images appear before and after. A click opens the image viewer ([Diff](../../../extensions/diff/README.md), `ff5c7052`).
 
-The optional `push` extension sends Web Push notifications for questions, landings, and @ultimate's failed runs. It can offer Reply and Approve actions ([Push](../../../extensions/push/README.md)). On a phone, rows go edge to edge, and the composer is a sheet on the status line (`extensions/agent/README.md`).
+The optional `push` extension sends Web Push notifications for questions, landings, and @ultimate's failed runs. It can offer Reply and Approve actions ([Push](../../../extensions/push/README.md)). On a phone, rows go edge to edge, and the composer is a sheet on the status line (`1be263cf`, `web/src/index.css`).
 
 The separate `questions` extension is dropped. Messages now owns its question cards (`4095e3b3`, [Messages](../../../extensions/messages/README.md)). The separate `todos` and `notices` extensions are dropped. The Inbox now owns to-dos and notices (`77bbc673`, [Inbox](../../../extensions/inbox/README.md)).
 
