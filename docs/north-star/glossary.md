@@ -198,7 +198,7 @@ Do not use these names for current things:
 - **Intent**: the former one-line branch label in the tally. Removed with the tally (`89780b1b`)
 - **Abstract**: the former conversation summary stored in the tally. Removed with the tally (`89780b1b`)
 - **Landing note**: the former tally entry for a landing. Removed with the tally (`89780b1b`)
-- **Overlap note**: the former note that a resuming branch received when new target commits touched files it had changed. It named each commit with its trailer and paths (`607dd8ca`). Removed with the tally (`89780b1b`)
+- **Overlap note**: the former note that a resuming branch received when new target commits touched files it had changed. It named each commit with its trailer and paths (`607dd8ca`). Removed in the v2 cut (`89780b1b`)
 - **Chapter**: a named conversation database in a project home. Chapters and chapter switching were removed in favor of one conversation database per project (`e0ff0b7f`)
 - **Dream**: the former branch flow that studied a project and prepared a new chapter. Removed with chapters (`e0ff0b7f`)
 - **Prepared chapter**: the chapter name and learned lines that Dream prepared. Removed with Dream (`e0ff0b7f`)

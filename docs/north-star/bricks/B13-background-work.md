@@ -4,7 +4,7 @@ Status: shipped, at the snapshot ([Automations](../../../extensions/automations/
 
 Work continues when no agent turn runs ([Automations](../../../extensions/automations/README.md)). Each automation has one trigger: a schedule, a domain event, or a context condition ([Automations](../../../extensions/automations/README.md)). A fire only wakes its subscribers. The subscriber decides what to do in its own run ([Automations](../../../extensions/automations/README.md), `4e4e4ed6`).
 
-The rebuild removed script triggers, prompt runs, and idle waits (`4e4e4ed6`). Automation grants and the `act` operation are removed (`ef738270`, [Automations](../../../extensions/automations/README.md)). A fire only wakes its subscribers ([D049](../decisions/D049-automations-only-wake.md)).
+The rebuild removed script triggers, prompt runs, and idle waits (`4e4e4ed6`). Automation grants and the `act` operation are removed (`ef738270`, [Automations](../../../extensions/automations/README.md)).
 
 Event filters can name a standing agent. The name resolves to that agent's current conversation when the event arrives ([Automations](../../../extensions/automations/README.md)). The `conversations.answered` event can wake an agent after another conversation gives its final answer ([Automations](../../../extensions/automations/README.md)).
 

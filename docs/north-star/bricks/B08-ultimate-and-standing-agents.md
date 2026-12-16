@@ -2,7 +2,7 @@
 
 Status: shipped, at the snapshot (`agents/ultimate.md`, `extensions/lineage/README.md`). Source: upstream.
 
-The user talks to one standing agent, @ultimate. Its ongoing conversation manages the project memory, which stays on conversation 1, and carries branch outcomes (`04d60384`). The old separate roots, tally, and abstracts are gone (`extensions/lineage/README.md`, `89780b1b`). @ultimate starts and steers branches (`agents/ultimate.md`).
+The user talks to one standing agent, @ultimate. Its ongoing conversation manages the project memory, which stays on conversation 1 (`04d60384`). It carries branch outcomes (`extensions/lineage/README.md`). The old separate roots, tally, and abstracts are gone (`extensions/lineage/README.md`, `89780b1b`). @ultimate starts and steers branches (`agents/ultimate.md`).
 
 @ultimate can also pursue a user-granted hands-off goal ([B12](B12-human-in-the-loop.md), `agents/ultimate.md`).
 
