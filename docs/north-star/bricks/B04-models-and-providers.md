@@ -6,7 +6,7 @@ The user picks a model and a thinking level for each conversation (`extensions/m
 
 A confirmed missing login can switch a conversation's model at its next input ([D038](../decisions/D038-models-follow-logins.md)). A subscription login never falls back to a paid key (`fa6830aa`).
 
-Agent definitions, summaries, and previews use model families ([D043](../decisions/D043-model-families.md)). The Agents panel groups agents and features by family (`490f88b2`). Per-model concurrency caps were removed before the snapshot (`a0b75c9e`).
+Agent definitions, summaries, and previews use model families ([D043](../decisions/D043-model-families.md)). Settings → Agents & model families groups agents and features by family (`490f88b2`). Per-model concurrency caps were removed before the snapshot (`a0b75c9e`).
 
 Claude Code discovers the account's model catalog at startup and on status (`983ad978`). A newer Claude Code model gets the limits of its family (`d328809b`). Claude Code's auto-memory is off by default (`0ac012e7`). A person's own family choices for a project apply over the project's team settings (`885ee383`). The branch tool can name a family for the coordinator's model (`0c176481`).
 
@@ -32,7 +32,7 @@ Keep warm renews @ultimate's Claude Code prompt cache while the user is away (`0
 - `extensions/models/fallback.ts`: model changes after a confirmed missing login
 - `extensions/keep-warm/`: cache pings and their usage
 - `lib/families.shared.ts` and `lib/families-settings.ts`: family definitions, precedence, and storage
-- `extensions/subagents/overview.solid.tsx`: the Agents panel's family groups
+- `extensions/subagents/overview.solid.tsx`: the family groups of Settings → Agents & model families
 
 ## Decisions
 

@@ -2,7 +2,7 @@
 
 Status: shipped, at the snapshot (`extensions/workspaces/README.md`, `extensions/instance/README.md`). Source: upstream.
 
-Each branch works in its own isolate, so several features can change the same code (`extensions/workspaces/README.md`). An isolate separates files, not processes (`extensions/subagents/README.md`). A coordinator can preview its work in a separate Ultimate instance (`extensions/instance/README.md`).
+By default, each branch in a Git repository works in its own isolate, so several features can change the same code. `isolated: false` keeps a branch in the main checkout (`9da6f8d0`, `extensions/messages/README.md`, `extensions/workspaces/README.md`). An isolate separates files, not processes (`extensions/subagents/README.md`). A coordinator can preview its work in a separate Ultimate instance (`extensions/instance/README.md`).
 
 Only `workspace submit` reaches the project's target branch ([D042](../decisions/D042-model-free-landing.md), `extensions/workspaces/README.md`). The model-free lander checks and lands the submission. It wakes the starter when the landing concludes the branch. A failed landing wakes the submitter to fix and submit again (`extensions/workspaces/README.md`).
 

@@ -34,7 +34,6 @@ This file defines the names in uao. Each thing has one name, and each name has o
 - **Project memory**: decisions, facts, and lessons that @ultimate keeps by slug (`extensions/lineage/README.md`)
 - **Memory section**: the Settings page section that shows project memory (`extensions/settings/README.md`, `extensions/lineage/README.md`)
 - **Recall**: an input hook that adds relevant project memories to @ultimate's context. It uses the optional `classify` extension (`48f2f2e6`)
-- **Overlap note**: the note that a branch receives when it resumes and new target commits touch files that it changed. It names each commit with its trailer and paths (`607dd8ca`, `extensions/lineage/README.md`). Not: the catch-up, its retired form
 - **Conclude**: to close a conversation when its work is done. A concluded conversation stays readable and can resume. The @ultimate conversation and other standing agents are never concluded (`AGENTS.md`)
 - **Compaction**: a summary of old messages that replaces them in the model context. The old messages stay in storage ([Pi Durable](https://earendil.com/posts/pi-durable/), `docs/settings.md`)
 - **Self-compaction**: a conversation's request to compact its own context. Code: `compact`, a deferred tool for top-level conversations (`extensions/lineage/server.ts`). Not: automatic compaction
@@ -44,7 +43,7 @@ This file defines the names in uao. Each thing has one name, and each name has o
 
 - **Agent definition**: a Markdown file with frontmatter for an agent's model, tools, and instructions. Built-ins live in `agents/` or an enabled extension's `agents/` folder (`ab959a36`). Early commits call it a "profile" (`703b104`)
 - **Agent mark**: the icon and tint of a standing agent, set by `icon` and `tint` in its frontmatter (`17157665`, `lib/marks.shared.ts`)
-- **Agents tab**: the UI tab where the user edits agent definitions (`extensions/subagents/README.md`). UI: **Agents tab**. Not: the Agent surface
+- **Agents & model families**: the Settings section where the user edits agent definitions and family assignments (`6baf783f`, `extensions/subagents/README.md`). It replaced the Agents tab. Not: the Agent surface
 - **Overlay**: an agent definition with the name of an earlier definition and an `addTools` key. It can change settings, add tools, and append text, but it keeps the earlier instructions (`docs/subagents.md`, `9d40a9b`)
 - **Deferred tool**: a tool that loads when an agent definition names it, including through an overlay's `addTools` (`lib/agents.ts`, `d3178ff`)
 - **Skill**: instructions that an agent reads for a task, stored in `SKILL.md`. A `/skill:name` command adds the named skill to user input (`server/skills.ts`)
@@ -151,7 +150,7 @@ This file defines the names in uao. Each thing has one name, and each name has o
 - **Pause**: a hold on new tasks for the whole host. Current work finishes, and Play releases the queue (`extensions/pause/README.md`). The user's **Play by itself** setting can release rate-limit pauses ([B12](bricks/B12-human-in-the-loop.md))
 - **Trace**: the record of nested calls of services, actions, reactors, and tools, together with the parents of those calls (`docs/extensions/introspection.md`)
 - **Summary model**: the small model for titles, summaries, and reply summaries. Code: `summaryModel` (`docs/settings.md`)
-- **Compaction nudge**: the built-in context automation that wakes agents when context crosses its threshold. It is 40% by default and re-arms when context drops ten points below the threshold (`extensions/automations/README.md`)
+- **Compaction nudge**: the built-in context automation that writes a nudge line, with no run, into the context of an agent that crosses its threshold. It is 40% by default and re-arms as soon as context drops below the threshold (`extensions/automations/README.md`)
 - **Update channel**: the release stream that update follows. Stable follows CalVer release tags; nightly follows the default branch (`extensions/update/README.md`)
 - **CalVer**: the release version form `vYYYY.M.PATCH`, such as `v2026.12.1` (`lib/calver.ts`, `649b2448`)
 - **Keep warm**: optional cache pings for idle @ultimate on Claude Code. They renew an existing cache without transcript entries (`f9d91e85`, `extensions/keep-warm/README.md`)
@@ -193,12 +192,13 @@ Do not use these names for current things:
 - **Emergency terminal agent**: the former server-independent recovery agent. `17d186bf` removed `pnpm cli` and `ultimate --cli`
 - **Sketch**: a tool that asked a model to draw a small UI and forms. `e6909945` removed it and the `subagent: false` definition field
 - **Feature thread**: the former side thread for a branch's traffic in @ultimate's transcript. `050141d2` added it, and `fe08571f` removed it
-- **Root**: the former passive project conversation that held the tally and memory. The v2 cut moved project memory onto @ultimate and removed the tally role (`89780b1b`). Internal root ids still group related conversations
+- **Root**: the former passive project conversation that held the tally and memory. The v2 cut removed the tally role. @ultimate manages the project memory, which stays on conversation 1 (`89780b1b`, `04d60384`). Internal root ids still group related conversations
 - **Tally**: the former project record of branch intents, abstracts, notes, and landings. Removed when @ultimate took the project context (`89780b1b`)
 - **History page**: the former read-only view of the tally. Removed with the tally (`89780b1b`)
 - **Intent**: the former one-line branch label in the tally. Removed with the tally (`89780b1b`)
 - **Abstract**: the former conversation summary stored in the tally. Removed with the tally (`89780b1b`)
 - **Landing note**: the former tally entry for a landing. Removed with the tally (`89780b1b`)
+- **Overlap note**: the former note that a resuming branch received when new target commits touched files it had changed. It named each commit with its trailer and paths (`607dd8ca`). Removed with the tally (`89780b1b`)
 - **Chapter**: a named conversation database in a project home. Chapters and chapter switching were removed in favor of one conversation database per project (`e0ff0b7f`)
 - **Dream**: the former branch flow that studied a project and prepared a new chapter. Removed with chapters (`e0ff0b7f`)
 - **Prepared chapter**: the chapter name and learned lines that Dream prepared. Removed with Dream (`e0ff0b7f`)
@@ -208,10 +208,10 @@ Do not use these names for current things:
 - **Plan and Epic**: the former plan extension and its work record. Goals now hold the work ledger (`c6b885b5`)
 - **Questions extension**: the former extension for question cards. Messages now stores questions, and the Inbox lists open ones (`4095e3b3`, `96059add`)
 - **To-dos and Notices extensions**: the former separate extensions. Their items now appear in the Inbox (`77bbc673`, `96059add`)
-- **Review extension**: the former review extension. Diff now shows branch changes and sends review comments (`8baa7d25`, `extensions/diff/README.md`)
+- **Review extension**: the former review extension. Diff now shows branch changes and sends review comments (`dd38a6d3`, `extensions/diff/README.md`)
 - **Script trigger**: the former trigger that ran a supervised script. Automations now support schedule, event, and context triggers that only wake subscribers (`4e4e4ed6`)
 - **Watcher**: the former agent that wrote and repaired a script trigger. Automations no longer run user scripts (`4e4e4ed6`)
-- **Notify tool**: the former tool that waited for another conversation to finish. The `message` tool replaced it (`aac991c2`)
+- **Notify tool**: the former tool that waited for another conversation to finish. A one-shot automation on the `conversations.answered` event replaced it (`aac991c2`)
 - **Reel**: the former slideshow of a branch's screenshots (`68e6a206`)
 - **Video ask**: the former tool that asked Gemini about an attached video (`68e6a206`)
 - **Viewer**: the former login with separate navigation in a shared instance (`3ddf9b8c`)

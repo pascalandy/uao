@@ -2,7 +2,7 @@
 
 Status: shipped, at the snapshot (`extensions/messages/README.md`, `extensions/inbox/README.md`). Source: upstream.
 
-The `message` tool replaces `tell`, `note`, and `notify`. It steers or queues another agent and has no reply path (`aac991c2`, `extensions/messages/README.md`). A message with `wake: false` is a note. A branch can send `wake: true` to wake its starter (`ece70956`, `extensions/messages/README.md`).
+The `message` tool replaces `tell` and `note`. A one-shot automation on `conversations.answered` replaces `notify` (`aac991c2`, `extensions/automations/README.md`). A message steers or queues another agent and has no reply path (`aac991c2`, `extensions/messages/README.md`). A message with `wake: false` is a note. A branch can send `wake: true` to wake its starter (`ece70956`, `extensions/messages/README.md`).
 
 A branch's final answer wakes its starter only when no work remains under way. Otherwise, it arrives as a note ([D041](../decisions/D041-state-based-waking.md), `extensions/messages/README.md`).
 
@@ -26,7 +26,7 @@ Threads can ask the user and start branches. A thread's branch reports reach the
 
 ## Evidence
 
-- `aac991c2` replaces the `tell`, `note`, and `notify` tools with `message`
+- `aac991c2` replaces the `tell` and `note` tools with `message`, and `notify` with a one-shot automation
 - `ece70956` lets a branch wake its starter with `message wake: true`
 - `4095e3b3` moves question cards, answers, and dismissal into messages
 - `96059add` renames the Board surface to Inbox

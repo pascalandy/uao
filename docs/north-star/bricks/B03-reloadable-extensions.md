@@ -15,7 +15,7 @@ The v2 cut drops these extensions:
 - `plan` (`c6b885b5`)
 - `presence`, `share`, and `viewers` (`3ddf9b8c`)
 - `reel`, `screen-recorder`, and `video` (`68e6a206`)
-- `review` and `sender` (`8baa7d25`)
+- `review` (`dd38a6d3`) and `sender` (`8baa7d25`)
 - `side-chat` (`f9e335ee`)
 - `splash` (`7ae0be64`)
 

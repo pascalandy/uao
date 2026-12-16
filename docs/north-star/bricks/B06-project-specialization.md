@@ -6,7 +6,7 @@ A project adds its own tools, panels, surfaces, agents, skills, and settings in 
 
 A trusted project can also share skills in `<project>/.agents/skills/` (`server/skills.ts`).
 
-The **Agents tab** saves an extended definition as an overlay, so the base still supplies its instructions and tools (`lib/agents.ts`). The **Agents tab** refuses changes that an overlay cannot express (`lib/agents.ts`).
+Settings → **Agents & model families** saves an extended definition as an overlay, so the base still supplies its instructions and tools (`lib/agents.ts`). That section refuses changes that an overlay cannot express (`lib/agents.ts`).
 
 An enabled extension can ship agent definitions in its own `agents/` folder (`ab959a36`). Disabling the extension removes those definitions (`ab959a36`).
 
@@ -16,7 +16,7 @@ A definition that lists `message` also gets `ask`; `denyTools: [ask]` removes it
 
 Each standing agent reads its edited definition at its next input (`cad9aa80`, `extensions/prompt/server.ts`). If parsing fails, the agent keeps its last valid instructions (`5f7fc291`, `extensions/prompt/server.ts`).
 
-Extensions declare their required secrets for setup and the Secrets panel (`457c5a53`, `40b17d20`). A named provider's login can satisfy a declared secret (`07172eed`). Dictation can use the `OPENAI_API_KEY` secret or an OpenAI API key login. An OAuth login cannot provide that key (`extensions/dictation/README.md`, `fa24927a`).
+Extensions declare their required secrets for setup and Settings → Secrets (`457c5a53`, `40b17d20`). A named provider's login can satisfy a declared secret (`07172eed`). Dictation can use the `OPENAI_API_KEY` secret or an OpenAI API key login. An OAuth login cannot provide that key (`extensions/dictation/README.md`, `fa24927a`).
 
 An agent definition can list the skills that its agent sees in `skills:`. An empty list gives no skills, and no list gives all skills. The Agent card shows the listed skills as pills (`85b68619`, [Discovery and settings](../../../docs/settings.md)). The shipped scout and reviewer definitions have empty lists (`3f1ca441`, `agents/scout.md`, `agents/reviewer.md`). The watcher definition is gone (`4e4e4ed6`).
 
@@ -31,7 +31,8 @@ This repository's `.ultimate/agents/reviewer.md` adds the project tool `diff_sca
 - `.ultimate/extensions/diff-scan/`: this repository's diff review tool
 - `skills/write-extension/`, `skills/solid-ui/`, `skills/ui-preview-round/`, and `skills/verify-ui/`: procedures for extensions and UI checks
 - `server/skills.ts`: skill discovery, diagnostics, scopes, and `/skill:name` commands
-- `extensions/onboarding/`: the Get ready dialog and the Extensions panel
+- `extensions/onboarding/`: the Get ready dialog
+- `extensions/manager/`: the Extensions section of Settings (`6baf783f`)
 - `lib/discovery.ts` and `lib/project-setup.ts`: precedence and trust
 - `lib/agents.ts`: definition discovery and overlay saves
 
@@ -52,7 +53,7 @@ This repository's `.ultimate/agents/reviewer.md` adds the project tool `diff_sca
 - `f23fbeb` adds skill scopes, diagnostics, and `/skill:name` commands
 - `9e00ce6` keeps personal skills in `~/.ultimate/skills/`
 - `bc3a786` adds three built-in skills for extensions and UI checks
-- `d3c39fd` lets the **Agents tab** save overlays
+- `d3c39fd` lets the Agents tab, now a Settings section, save overlays
 - `ba7984e` keeps an overlay's `addTools` when its base inherits every tool
 - `710be091` adds the later-removed project setup tour; `7ae0be64` removes its skill
 - `e342ebe8` preserves symlinks during atomic JSON writes

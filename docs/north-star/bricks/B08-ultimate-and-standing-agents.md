@@ -2,7 +2,7 @@
 
 Status: shipped, at the snapshot (`agents/ultimate.md`, `extensions/lineage/README.md`). Source: upstream.
 
-The user talks to one standing agent, @ultimate. Its ongoing conversation keeps project memory and carries branch outcomes. The old separate roots, tally, and abstracts are gone (`extensions/lineage/README.md`, `89780b1b`). @ultimate starts and steers branches (`agents/ultimate.md`).
+The user talks to one standing agent, @ultimate. Its ongoing conversation manages the project memory, which stays on conversation 1, and carries branch outcomes (`04d60384`). The old separate roots, tally, and abstracts are gone (`extensions/lineage/README.md`, `89780b1b`). @ultimate starts and steers branches (`agents/ultimate.md`).
 
 @ultimate can also pursue a user-granted hands-off goal ([B12](B12-human-in-the-loop.md), `agents/ultimate.md`).
 
@@ -14,7 +14,7 @@ The Voice standing agent is gone ([D019](../decisions/D019-standing-agents.md), 
 
 A failed run of a standing agent, @ultimate included, shows as a card in its own transcript (`39bf0a76`). @ultimate can propose a hands-off goal as a card that the user starts with one press (`1b9c842a`).
 
-The built-in `compaction-nudge` automation nudges each conversation that can compact when it crosses 40% context by default. It re-arms after context drops below the threshold by 10 points (`5576435f`, `extensions/automations/README.md`).
+The built-in `compaction-nudge` automation writes a nudge line into each conversation that can compact when it crosses 40% context by default. The line starts no run; the agent reads it with its next request. The nudge re-arms as soon as context drops below the threshold, as a compaction makes it (`5576435f`, `extensions/automations/triggers.ts`, `extensions/automations/README.md`).
 
 When @ultimate receives the compaction nudge, it offers a self-improvement pass before it compacts. On approval, it starts a `Self-improvement` branch that uses the `self-improve` skill (`e50097d6`, `agents/ultimate.md`, `skills/self-improve/SKILL.md`).
 
@@ -46,7 +46,8 @@ Keep warm remains available and is on by default. It can renew @ultimate's promp
 - `eeae136` replaces the Board surface with the @ultimate button
 - `001a193d` adds the goal role to @ultimate
 - `400f5758` lets standing agents message the user
-- `89780b1b` removes separate roots, tally, and abstracts and moves memory to @ultimate
+- `89780b1b` removes separate roots, tally, and abstracts
+- `04d60384` keeps the project memory on conversation 1 instead of moving it onto @ultimate
 - `7ae0be64` removes the onboarding walkthrough, setup cards, splash, and onboarding skills
 - `f9e335ee` replaces Side chat with threads
 - `5576435f` adds the compaction nudge automation

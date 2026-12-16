@@ -14,7 +14,7 @@ The `shortcuts` extension lets the user change, disable, or reset command keys f
 
 The user can start one hands-off goal and let @ultimate make goal decisions and give preview approvals ([D037](../decisions/D037-goals-delegate-approvals.md)). @ultimate records its criteria and decisions in a goal report ([Goal](../../../extensions/goal/README.md)). The user can end the goal early ([Goal](../../../extensions/goal/README.md)).
 
-**Play by itself** releases a rate-limit pause after a delay, 30 minutes by default. Only the user can change or turn it off ([Pause](../../../extensions/pause/README.md)). A pause that the user starts always waits for Play ([Pause](../../../extensions/pause/README.md)).
+**Play by itself** releases a rate-limit pause after a delay, 30 minutes by default. The `autoPlay` action changes or turns it off. Since `2699ef7d`, agents can call it too ([Pause](../../../extensions/pause/README.md)). A pause that the user starts always waits for Play ([Pause](../../../extensions/pause/README.md)).
 
 Voice input inserts a recording's transcript into the unsent draft ([Dictation](../../../extensions/dictation/README.md)). Dictation lives in the prompt box ([Dictation](../../../extensions/dictation/README.md)).
 
@@ -32,7 +32,7 @@ The optional `push` extension sends Web Push notifications for questions, landin
 
 The separate `questions` extension is dropped. Messages now owns its question cards (`4095e3b3`, [Messages](../../../extensions/messages/README.md)). The separate `todos` and `notices` extensions are dropped. The Inbox now owns to-dos and notices (`77bbc673`, [Inbox](../../../extensions/inbox/README.md)).
 
-The screen-recorder, video, and reel extensions are dropped. This removes screen recording, video attachments, Gemini video questions, and Reel (`68e6a206`). The viewers, presence, and share extensions are dropped. Shared instances no longer provide per-login navigation, Presence, or the Android Web Share target (`3ddf9b8c`). The page-agent extension is dropped (`26c61f12`). The Sender and standalone Review extensions are dropped (`8baa7d25`). Diff keeps image viewing and line comments ([Diff](../../../extensions/diff/README.md), `22f8c816`). ACP and Antigravity conversations are dropped (`0c6c0488`). Side chat is dropped and Threads replaces it (`f9e335ee`).
+The screen-recorder, video, and reel extensions are dropped. This removes screen recording, video attachments, Gemini video questions, and Reel (`68e6a206`). The viewers, presence, and share extensions are dropped. Shared instances no longer provide per-login navigation, Presence, or the Android Web Share target (`3ddf9b8c`). The page-agent extension is dropped (`26c61f12`). The Sender extension is dropped (`8baa7d25`), and the Review extension goes too (`dd38a6d3`). Diff keeps image viewing and line comments ([Diff](../../../extensions/diff/README.md), `22f8c816`). ACP and Antigravity conversations are dropped (`0c6c0488`). Side chat is dropped and Threads replaces it (`f9e335ee`).
 
 ## Where it lives
 
@@ -92,7 +92,8 @@ The screen-recorder, video, and reel extensions are dropped. This removes screen
 - `77bbc673` folds to-dos and notices into the Inbox
 - `68e6a206` removes screen recording, video, and Reel
 - `3ddf9b8c` removes viewers, presence, and share
-- `8baa7d25` removes Sender and the standalone Review extension
+- `8baa7d25` removes Sender and turns Review into a plain diff viewer
+- `dd38a6d3` removes the Review extension
 - `26c61f12` removes page-agent
 - `0c6c0488` removes ACP and Antigravity
 - `f9e335ee` replaces Side chat with Threads

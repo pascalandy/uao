@@ -4,13 +4,13 @@ Status: shipped, at the snapshot ([Automations](../../../extensions/automations/
 
 Work continues when no agent turn runs ([Automations](../../../extensions/automations/README.md)). Each automation has one trigger: a schedule, a domain event, or a context condition ([Automations](../../../extensions/automations/README.md)). A fire only wakes its subscribers. The subscriber decides what to do in its own run ([Automations](../../../extensions/automations/README.md), `4e4e4ed6`).
 
-The rebuild removed script triggers, prompt runs, and idle waits (`4e4e4ed6`). Automation grants and the `act` operation are removed ([D039](../decisions/D039-remove-automation-grants.md), [Automations](../../../extensions/automations/README.md)).
+The rebuild removed script triggers, prompt runs, and idle waits (`4e4e4ed6`). Automation grants and the `act` operation are removed (`ef738270`, [Automations](../../../extensions/automations/README.md)). A fire only wakes its subscribers ([D049](../decisions/D049-automations-only-wake.md)).
 
 Event filters can name a standing agent. The name resolves to that agent's current conversation when the event arrives ([Automations](../../../extensions/automations/README.md)). The `conversations.answered` event can wake an agent after another conversation gives its final answer ([Automations](../../../extensions/automations/README.md)).
 
 Automations are in the core tier, so settings cannot turn them off ([Core tier](../../../docs/extensions/core-tier.md), [Automations](../../../extensions/automations/README.md)).
 
-Built-in automations include `Cleanup`, which wakes @ultimate every 14 days to offer archiving old conversations ([Automations](../../../extensions/automations/README.md), `agents/ultimate.md`). `Night watch` wakes @ultimate every 30 minutes and starts paused ([Automations](../../../extensions/automations/README.md)). A `compaction-nudge` writes a line into each conversation that can compact when context crosses 40 percent. It rearms after context falls ten percentage points below the threshold, and skips threads ([Automations](../../../extensions/automations/README.md), `5576435f`).
+Built-in automations include `Cleanup`, which wakes @ultimate every 14 days to offer archiving old conversations ([Automations](../../../extensions/automations/README.md), `agents/ultimate.md`). `Night watch` wakes @ultimate every 30 minutes and starts paused ([Automations](../../../extensions/automations/README.md)). A `compaction-nudge` writes a line into each conversation that can compact when context crosses 40 percent. The line starts no run. It re-arms as soon as context falls below the threshold, and skips threads. An ordinary context condition re-arms only ten points below its threshold (`extensions/automations/triggers.ts`) ([Automations](../../../extensions/automations/README.md), `5576435f`).
 
 The `goal` extension keeps a reminder automation while a hands-off goal runs ([Goal](../../../extensions/goal/README.md), [Automations](../../../extensions/automations/README.md)).
 
@@ -23,6 +23,10 @@ Keep warm renews @ultimate's prompt cache while the user is away on Claude Code 
 - [Keep warm](../../../extensions/keep-warm/README.md): cache pings
 - `agents/ultimate.md`: Cleanup and Night watch instructions
 - `lib/process-group.ts`: process groups
+
+## Decisions
+
+- [D049](../decisions/D049-automations-only-wake.md) Use automations only to wake conversations
 
 ## Evidence
 
@@ -47,3 +51,4 @@ Keep warm renews @ultimate's prompt cache while the user is away on Claude Code 
 - `5576435f` adds the compaction nudge
 - `4c2810b2` keeps the built-in Cleanup record by key
 - `0dc0655c` adds Keep warm
+- `ef738270` removes automation grants ([D039](../decisions/D039-remove-automation-grants.md), replaced by D049)

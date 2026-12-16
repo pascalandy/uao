@@ -31,7 +31,8 @@ A hover on a branch row in the sidebar shows the branch's summary history (`870a
 - `00cdf3a` makes roots tallies, and `4c1b652` adds project memory
 - `870a0217` adds the summary history of a branch
 - `cd77dc1e` makes memory come only from judgment
-- `89780b1b` removes roots, tally, abstracts, the branch-start brief, catch-up, and rewind; project memory moves onto @ultimate
+- `89780b1b` removes roots, tally, abstracts, the branch-start brief, catch-up, and rewind
+- `04d60384` keeps the project memory on conversation 1, so @ultimate manages it there
 - `2f391dcc` starts a branch's model context at its handoff prompt
 - `f9e335ee` replaces side chat with full-history threads
 - `c6b885b5` replaces the plan and the goal with one goal ledger

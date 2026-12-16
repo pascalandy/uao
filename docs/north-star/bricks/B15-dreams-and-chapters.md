@@ -4,7 +4,7 @@ Status: dropped, at the snapshot (`e0ff0b7f`). Source: upstream.
 
 Up to the December 9 sync, a dream was ordinary branch work that proposed improvements, and a chapter was a fresh database that a dream could prepare (`be1608a7`, `4c94093`). The v2 cut removes the Dream workflow, the dream passes, and the chapter databases ([D048](../decisions/D048-remove-dream-and-chapters.md), `e0ff0b7f`). Each project now keeps one database. At the first start of v2, a migration backs up an old chapter layout and promotes the active chapter (`82dd1dfb`, `migrations/2026.12.0-v2.md`).
 
-Other bricks now cover the old jobs of a dream. @ultimate compacts itself when the compaction nudge fires ([B13](B13-background-work.md), `5576435f`). Before it compacts, it offers a self-improvement pass, which proposes changes to its instructions and memory (`e50097d6`, `skills/self-improve/SKILL.md`, [B08](B08-ultimate-and-standing-agents.md)).
+Other bricks now cover the old jobs of a dream. @ultimate compacts itself after the compaction nudge writes its line ([B13](B13-background-work.md), `5576435f`). Before it compacts, it offers a self-improvement pass, which proposes changes to its instructions and memory (`e50097d6`, `skills/self-improve/SKILL.md`, [B08](B08-ultimate-and-standing-agents.md)).
 
 ## Decisions
 
