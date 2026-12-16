@@ -123,9 +123,8 @@ This file defines the names in uao. Each thing has one name, and each name has o
 - **To-do**: an open item for the user or for @ultimate in the Inbox (`extensions/inbox/README.md`)
 - **Compact transcript**: the feature that folds background work into expandable runs (`extensions/compact-transcript/README.md`)
 - **Work fold**: one expandable run of the compact transcript that holds an agent's tool calls, thinking, and background updates (`extensions/compact-transcript/README.md`, `6444c0bf`)
-- **Fast mode**: the priority service tier for selected OpenAI models, families, or agents, chosen with a model or a family (`extensions/fast/README.md`, `cf36912d`)
-- **Tester**: the ShowMe agent that tries to reproduce a visible finding on a branch preview and records clips before and after a fix (`extensions/showme/README.md`, `930a2c10`)
-- **CalVer**: the release version form `vYYYY.M.PATCH`, such as `v2026.12.1` (`lib/calver.ts`, `649b2448`)
+- **Fast mode**: the priority service tier for selected OpenAI models, families, or agents, chosen with a model, a family, or a definition (`extensions/fast/README.md`, `cf36912d`)
+- **Tester**: the ShowMe agent that tries to reproduce a visible finding on a branch preview and records clips before and after a fix (`extensions/showme/README.md`, `930a2c10`). Not: the `tester` extension that runs test commands
 - **Diff tab**: the right panel that shows a branch's changes and sends review comments (`extensions/diff/README.md`)
 - **Prompt box**: the box that holds a draft, its attachments, and dictation. The composer is a layer around it, with steer, queue, and stop (`72db8020`)
 - **Voice input**: microphone recording that becomes unsent text at the cursor of the prompt box. Code: the `dictation` extension (`a0608d3f`, `4533a515`)
@@ -154,6 +153,7 @@ This file defines the names in uao. Each thing has one name, and each name has o
 - **Summary model**: the small model for titles, summaries, and reply summaries. Code: `summaryModel` (`docs/settings.md`)
 - **Compaction nudge**: the built-in context automation that wakes agents when context crosses its threshold. It is 40% by default and re-arms when context drops ten points below the threshold (`extensions/automations/README.md`)
 - **Update channel**: the release stream that update follows. Stable follows CalVer release tags; nightly follows the default branch (`extensions/update/README.md`)
+- **CalVer**: the release version form `vYYYY.M.PATCH`, such as `v2026.12.1` (`lib/calver.ts`, `649b2448`)
 - **Keep warm**: optional cache pings for idle @ultimate on Claude Code. They renew an existing cache without transcript entries (`f9d91e85`, `extensions/keep-warm/README.md`)
 - **Backup Worker**: the Cloudflare Worker that stores the backups of a user (`extensions/cloud/README.md`). Not: a worker subagent
 - **Backup**: an encrypted copy of a project's database, on the user's own backup Worker. `pnpm restore` installs it on another machine (`extensions/cloud/README.md`)
