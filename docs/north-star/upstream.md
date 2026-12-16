@@ -6,10 +6,10 @@ This file says how uao relates to `HazAT/ultimate`: the snapshot, the fork point
 
 Each status in the north-star is true at the snapshot:
 
-- Upstream: `HazAT/ultimate` at `0634e2ec`, 2026-12-09 (author date)
-- Fork: `pascalandy/uao` at `81c6fe3b`, 2026-12-09, the merge of this snapshot
+- Upstream: `HazAT/ultimate` at `601de180`, 2026-12-15 (author date), release `2026.12.1`
+- Fork: `pascalandy/uao` at `673aa7dd`, 2026-12-16, the merge of this snapshot
 
-`git log --oneline 0634e2ec..$(git merge-base HEAD upstream/main)` lists the upstream commits that the map does not cover. No output means the map is current. The command needs the `upstream` remote.
+`git log --oneline 601de180..$(git merge-base HEAD upstream/main)` lists the upstream commits that the map does not cover. No output means the map is current. The command needs the `upstream` remote.
 
 The [changelog review](changelog.md) compares the public entries with this snapshot and records later upstream changes. Read that review when you assess a sync. Later upstream entries do not change a brick's status until their code reaches uao.
 
@@ -25,6 +25,7 @@ The [changelog review](changelog.md) compares the public entries with this snaps
 - 2026-11-25: upstream `e8abe7f1` (2026-11-25), merged into uao by `6059a4c6`, the third Wednesday run of the job `uao-sync`. The sync has 936 work commits and 225 merges, the largest sync so far
 - 2026-12-02: upstream `d872c7e0` (2026-12-01), merged into uao by `34b987e8`, the fourth Wednesday run of the job `uao-sync`. The sync has 623 work commits and 213 merges
 - 2026-12-09: upstream `0634e2ec` (2026-12-09), merged into uao by `81c6fe3b`, the fifth Wednesday run of the job `uao-sync`. The sync has 226 work commits and 87 merges
+- 2026-12-16: upstream `601de180` (2026-12-15), merged into uao by `673aa7dd`, the sixth Wednesday run of the job `uao-sync`. The sync has 362 work commits and 145 merges. It brings the v2 cut and the first two releases, `2026.12.0` and `2026.12.1` ([Era 15](history.md#era-15-distilled))
 
 ## Fork point
 
@@ -42,13 +43,14 @@ uao forked from upstream `33c05e9` on 2026-10-23. Its first commit after the for
 uao does not change these files ([D034](decisions/D034-follow-upstream.md)). Read each pointer with its meaning in uao:
 
 - [Push permission](../../AGENTS.md#push-permission) and `docs/worktrees.md` name `origin` as `HazAT/ultimate`. In uao, `origin` is `pascalandy/uao`
-- `README.md` and the [explainer](sources/explainer-page.md) give a setup prompt for `HazAT/ultimate` (`4c4b02f1`). A uao setup must use `pascalandy/uao` instead (inferred from the remotes)
-- `CONTRIBUTING.md`, `extensions/dream/DREAM.md`, `agents/ultimate.md`, and `skills/integrate-ultimate/SKILL.md` search `HazAT/ultimate` for feature reference PRs (`465cf344`). The contribution policy now accepts selected core improvements ([D016](decisions/D016-personal-project.md))
-- `extensions/update/` compares the clone with `origin`. In uao, the extension follows `pascalandy/uao` (inferred from `extensions/update/README.md` and the remotes)
+- `README.md`, `cli/README.md`, and the [explainer](sources/explainer-page.md) give setup steps for `HazAT/ultimate`. The npm command clones `HazAT/ultimate` by default (`cli/ultimate.mjs`). A uao setup must use `pascalandy/uao` instead (inferred from the remotes)
+- `CONTRIBUTING.md` and `agents/ultimate.md` search `HazAT/ultimate` for feature reference PRs (`465cf344`). The contribution policy now accepts selected core improvements ([D016](decisions/D016-personal-project.md))
+- `.ultimate/skills/ultimate-release/SKILL.md` checks the release workflow and the release tag in `HazAT/ultimate` (`9ec3ed71`)
+- `extensions/update/` compares the clone with `origin`. In uao, the extension follows `pascalandy/uao` (inferred from `extensions/update/README.md` and the remotes). Its default `stable` channel follows the newest local release tag that `origin/<default branch>` contains (`014d87cb`, `extensions/update/clone.ts`). `pascalandy/uao` has no release tag at this snapshot (`git ls-remote --tags origin`), but a clone that also fetches `upstream` has its tags, and they become reachable once a sync merges them. A fresh clone of `pascalandy/uao` alone has no release tag, so on `stable` it reports that no stable release exists (inferred from `extensions/update/clone.ts`). A self-hosted dev checkout always follows the branch (`extensions/update/README.md`)
 - `.ultimate/settings.json` sets `"push": "origin"`, so the lander pushes to `pascalandy/uao` (inferred from the remotes)
 - `README.md` tells a fork to paste the changelog's follow prompt into @ultimate (`c19ee333`). uao does not need that prompt, because it merges upstream each week ([D034](decisions/D034-follow-upstream.md))
 
-The old machine-specific paths and user names in `docs/worktrees.md`, `docs/running.md`, and `extensions/pause/README.md` are gone (`eb5b61d2`). The comment cleanup removed the links to `HazAT/ultimate` pull requests from `lib/schema.ts` and `server/http.ts` (`950a7ef9`, `b889d083`, [D045](decisions/D045-code-explains-itself.md)). `AGENTS.md` no longer advertises the private backup Worker (`55544315`). The cloud README no longer names `HazAT/ultimate-fleet`; it says that the Worker lives in its own repository and is deployed from there (`extensions/cloud/README.md`, `65b15d79`).
+The old machine-specific paths and user names in `docs/worktrees.md`, `docs/running.md`, and `extensions/pause/README.md` are gone (`eb5b61d2`). The comment cleanup removed the links to `HazAT/ultimate` pull requests from `lib/schema.ts` and `server/http.ts` (`950a7ef9`, `b889d083`, [D045](decisions/D045-code-explains-itself.md)). `AGENTS.md` no longer advertises the private backup Worker (`55544315`). The cloud README no longer names `HazAT/ultimate-fleet`; it says that the Worker lives in its own repository and is deployed from there (`extensions/cloud/README.md`, `65b15d79`). The Dream workflow and the integration skill, which also searched `HazAT/ultimate`, are gone (`e0ff0b7f`, `7ae0be64`).
 
 ## Sync rule
 
@@ -68,16 +70,18 @@ After each merge:
 
 These upstream texts disagree with the code at the snapshot. uao records these disagreements and does not fix the upstream texts:
 
-- `extensions/README.md` says that `lib/` "holds no state", but `lib/chapters.ts` reads SQLite and writes journal files
-- `extensions/models/README.md` still describes model selection for the lander. The lander runs no model (`cfd0e93b`, `extensions/workspaces/lander.ts`). That README also says that new conversations avoid defaults without a login. The code preserves a configured default when no configured choice has a login (`4497cb74`, `lib/agents.ts`)
+- `extensions/models/README.md` still describes model selection for the lander. The lander runs no model (`cfd0e93b`, `extensions/workspaces/lander.ts`). That README also says that new conversations never inherit a model without a login. The code preserves a configured default when no configured choice has a login (`4497cb74`, `lib/agents.ts`)
 - `extensions/instance/README.md` gives one fixed default preview model. The preview uses its assigned family when no model pin is set (`741ec0da`, `extensions/instance/server.ts`)
-- `docs/subagents.md` lists `voice` among the shipped definitions on the `tiny` family. `1401d351` removed that definition with the Voice agent
 - `docs/settings.md` says Update checks hourly. The timer compares every five minutes; only fetches have an hourly gate (`extensions/update/server.ts`, `extensions/update/README.md`)
 - `docs/settings.md` omits `showme` from the built-ins that ship off by default, but `defaultOff` includes it (`773cdf7a`, `shared/extension-api.ts`)
-- The forked `README.md` calls a project a forest, says that each project has one root, and says that roots run no turns (`README.md`, `0f9ca7a9`). The lineage guide says that the first branch makes an empty root a tally, and the code refuses input only after `lineage.tally.since` is set (`extensions/lineage/README.md`, `extensions/lineage/server.ts`). An empty root can take turns before its first branch (inferred from `extensions/lineage/server.ts`).
+- `README.md` says that a branch starts from @ultimate's latest compaction summary and everything since. A branch starts with a fresh context and its handoff (`2f391dcc`, `extensions/lineage/README.md`)
+- `extensions/subagents/README.md` and the summary family in `lib/families.shared.ts` still name tree abstracts. `89780b1b` removed the abstracts
+- `migrations/2026.12.0-v2.md` lists `keep-warm` among the permanently removed extensions. `0dc0655c` brought Keep warm back on 2026-12-12 (`extensions/keep-warm/README.md`)
 
-The old list of seven default-off built-ins in `extensions/onboarding/README.md` is gone. The README now names the choices that `extensions/onboarding/choices.web.ts` offers (`5b561d69`). The old pinned-model list is fixed in `docs/subagents.md`. Shipped definitions now name families (`741ec0da`, `b2f7043f`). The event-history description in [Events](../extensions/events.md) does not claim exclusivity, so event triggers do not contradict it (`a7f32b5`). The README now says that some built-ins start off, so it agrees with [D031](decisions/D031-resource-built-ins-off.md) (`464697b3`).
+The v2 cut fixed or removed several older items. `extensions/README.md` no longer conflicts with `lib/`, because the chapters helper is gone from `lib/` (`e0ff0b7f`). The `voice` definition in `docs/subagents.md` and the old list of default-off built-ins in the onboarding README are gone (`1401d351`, `7ae0be64`). The forked `README.md` no longer says that roots run no turns, because @ultimate is now the tally (`89780b1b`).
+
+The old pinned-model list is fixed in `docs/subagents.md`. Shipped definitions now name families (`741ec0da`, `b2f7043f`). The event-history description in [Events](../extensions/events.md) does not claim exclusivity, so event triggers do not contradict it (`a7f32b5`). The README now says that some built-ins start off, so it agrees with [D031](decisions/D031-resource-built-ins-off.md) (`464697b3`).
 
 The workspaces README now says that a starter gets a waking input only when its branch concludes; otherwise it gets a note (`218c5107`).
 
-The former health-backup claim is fixed in settings and health docs (`f6a7d570`, `e766c96e`). The former mismatch around automation `act` is gone because grants and `act` were removed (`ef738270`).
+The former health-backup claim is gone with the health extension (`a4574f48`). The former mismatch around automation `act` is gone because grants and `act` were removed (`ef738270`).

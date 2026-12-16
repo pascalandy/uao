@@ -42,10 +42,10 @@ Each brick has a source: **upstream** for Daniel's project, or **uao** for Pasca
 | [B12](B12-human-in-the-loop.md)            | Human in the loop                    | shipped | upstream |
 | [B13](B13-background-work.md)              | Background work                      | shipped | upstream |
 | [B14](B14-everything-on-record.md)         | Everything on record                 | shipped | upstream |
-| [B15](B15-dreams-and-chapters.md)          | Dreams and chapters                  | shipped | upstream |
+| [B15](B15-dreams-and-chapters.md)          | Dreams and chapters                  | dropped | upstream |
 | [B16](B16-remote-backup-update.md)         | Remote access, backups, and updates  | shipped | upstream |
 
-Dropped: the Canvas map ([D014](../decisions/D014-remove-canvas.md)) and the cloud fleet ([D028](../decisions/D028-cloud-only-backs-up.md)).
+Dropped: dreams and chapters ([B15](B15-dreams-and-chapters.md)), the Canvas map ([D014](../decisions/D014-remove-canvas.md)), and the cloud fleet ([D028](../decisions/D028-cloud-only-backs-up.md)).
 
 ## Next
 
@@ -53,7 +53,6 @@ Each item below is a gap or a wish that a source states. The code does not cover
 
 - A better flow timeline. The post says that the timeline "isn't ideal yet" (section "An Example: Side Chats"). See [B14](B14-everything-on-record.md)
 - Design polish. The post says that the design is "functional, but not super nice" (section "Just Getting Started")
-- Script triggers that move into a new chapter. A dream turns each enabled user script trigger into a to-do for @ultimate to recreate it (`extensions/dream/README.md`). Project scripts load stopped from trusted manifests (`extensions/automations/README.md`). See [B15](B15-dreams-and-chapters.md)
 - The removal of the local Pi patches and couplings when Pi exports or fixes what they replace (`docs/pi-upstream.md`). See [B01](B01-durable-conversations.md)
 
 uao has no plan of its own yet. A planned brick with `Source: uao` comes only from Pascal.

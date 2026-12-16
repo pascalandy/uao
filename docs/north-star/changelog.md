@@ -1,23 +1,38 @@
 # Changelog review
 
-Source: upstream. This review uses the public [changelog](https://danielgriesser.com/ultimate/changelog/) and its [JSON feed](https://danielgriesser.com/ultimate/changelog/feed.json). The review uses the feed as it was fetched at 08:11 UTC on 2026-12-09.
+Source: upstream. This review uses the public [changelog](https://danielgriesser.com/ultimate/changelog/) and its [JSON feed](https://danielgriesser.com/ultimate/changelog/feed.json). The review uses the feed as it was fetched at 07:04 UTC on 2026-12-16.
 
-At that fetch, the feed had 53 entries and listed 386 commits. Every listed commit was an ancestor of the [snapshot](upstream.md#snapshot). No entry described code after the snapshot.
+At that fetch, the feed had 59 entries and listed 415 commits. Every listed commit was an ancestor of the [snapshot](upstream.md#snapshot). No entry described code after the snapshot.
 
-Two entries describe code that changed after publication. The Voice mode entry says that the feature stays off by default; Side chat now ships on (`d9d02fd3`). The Solid entry says outside React extensions still work on a compat layer. `256f9cee` removed that layer ([D046](decisions/D046-solid-interface.md)).
+Several entries describe code that changed after publication. The release entry of 2026.12.0 lists the removals ([Era 15](history.md#era-15-distilled)):
+
+- Side chat, Voice mode, and the page agent are gone. Threads replace side chats (`26c61f12`, `f9e335ee`)
+- The Antigravity chat, its ACP tasks, and its tools are gone (`0c6c0488`)
+- Video questions, the reel, and the screen recorder are gone (`68e6a206`)
+- Presence, separate viewers, and the sender details are gone (`3ddf9b8c`, `8baa7d25`)
+- Dreams, chapters, and the tally view of project memory are gone (`e0ff0b7f`, `89780b1b`)
+- ShowMe went with the cut and came back as its own extension (`68e6a206`, `181cbdd7`)
+
+The Solid entry says outside React extensions still work on a compat layer. `256f9cee` removed that layer ([D046](decisions/D046-solid-interface.md)).
 
 ## Entries in the snapshot
 
-The linked brick describes the capability. A row marked "this sync" lists commits that reached uao with the merge of `0634e2ec`. A row marked "earlier" lists commits that reached uao with an earlier merge. A row marked "both" lists commits of the two kinds.
+The linked brick describes the capability. A row marked "this sync" lists commits that reached uao with the merge of `601de180`. A row marked "earlier" lists commits that reached uao with an earlier merge. A row marked "both" lists commits of the two kinds.
 
 | Published  | Change                                                            | Commits                                                                            | Brick                                             | Sync      |
 | ---------- | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------- | --------- |
-| 2026-12-09 | A full-screen image viewer with zoom                              | `ff5636c0`, `57050a73`, `00a9c236`                                                 | [B12](bricks/B12-human-in-the-loop.md)            | this sync |
-| 2026-12-07 | Fixes of the week of 7 December, 6 commits                        | `962de1b5`, `cad9aa80`, `9a58e0d8`, `6e4d780f`, `abf12f2f`, `ef2c2f9b`, note 7     | Several                                           | this sync |
-| 2026-12-06 | Fixes of the week of 30 November, 56 commits                      | `4e7bfee3` to `ee203314`, note 6                                                   | Several                                           | both      |
-| 2026-12-05 | Antigravity can use Ultimate's tools                              | `c464a645`, `8d363292`, `6fa23ca8`                                                 | [B05](bricks/B05-agent-tools.md)                  | this sync |
-| 2026-12-03 | Show me: a narrated walkthrough beside a branch's question        | `773cdf7a`, `1094e5bd`, `8c560194`                                                 | [B10](bricks/B10-isolates-previews-lander.md)     | this sync |
-| 2026-12-02 | Agents know who wrote each message                                | `7d5affb3`, `f99d75da`                                                             | [B11](bricks/B11-notes-and-messages.md)           | this sync |
+| 2026-12-15 | Release 2026.12.1, a polish release                               | `601de180`                                                                         | [B16](bricks/B16-remote-backup-update.md)         | this sync |
+| 2026-12-14 | ShowMe proves a reviewer's finding on video                       | `930a2c10`, `32bbf40c`, `03292484`                                                 | [B10](bricks/B10-isolates-previews-lander.md)     | this sync |
+| 2026-12-13 | Fixes of the week of 7 December, 22 commits                       | `962de1b5` to `fefd92c3`, note 7                                                   | Several                                           | both      |
+| 2026-12-12 | Keep warm comes back, smaller                                     | `0dc0655c`, `cb988656`                                                             | [B13](bricks/B13-background-work.md)              | this sync |
+| 2026-12-12 | Start Ultimate with `npx ultimate`                                | `300ebed5`, `f4fd6f14`, `c39208af`                                                 | [B16](bricks/B16-remote-backup-update.md)         | this sync |
+| 2026-12-12 | Release 2026.12.0, the first release                              | `067bd95f`, note 8                                                                 | Several                                           | this sync |
+| 2026-12-09 | Antigravity removed; Gemini through Google AI Ultra               | `0c6c0488`, `46f3577d`, `3e78724e`                                                 | [B04](bricks/B04-models-and-providers.md)         | this sync |
+| 2026-12-09 | A full-screen image viewer with zoom                              | `ff5636c0`, `57050a73`, `00a9c236`                                                 | [B12](bricks/B12-human-in-the-loop.md)            | earlier   |
+| 2026-12-06 | Fixes of the week of 30 November, 56 commits                      | `4e7bfee3` to `ee203314`, note 6                                                   | Several                                           | earlier   |
+| 2026-12-05 | Antigravity can use Ultimate's tools                              | `c464a645`, `8d363292`, `6fa23ca8`                                                 | [B05](bricks/B05-agent-tools.md)                  | earlier   |
+| 2026-12-03 | Show me: a narrated walkthrough beside a branch's question        | `773cdf7a`, `1094e5bd`, `8c560194`                                                 | [B10](bricks/B10-isolates-previews-lander.md)     | earlier   |
+| 2026-12-02 | Agents know who wrote each message                                | `7d5affb3`, `f99d75da`                                                             | [B11](bricks/B11-notes-and-messages.md)           | earlier   |
 | 2026-12-01 | Antigravity, now as a chat you drive or a task an agent hands off | `fe1c9caa`, `cada8bb7`                                                             | Several                                           | earlier   |
 | 2026-12-01 | Agents now talk one way, and every helper reports back once       | `f06d546a`, `ba330a63`, `46dcebc4`, `25a4bec6`, `e8cf5ec3`                         | [B11](bricks/B11-notes-and-messages.md)           | earlier   |
 | 2026-11-29 | Two people, one Ultimate, separate screens                        | `585db442`, `684daa0b`, `c7f1d83d`, `106750b1`                                     | [B12](bricks/B12-human-in-the-loop.md)            | earlier   |
@@ -73,10 +88,11 @@ Notes:
 3. The [fixes entry](https://danielgriesser.com/ultimate/changelog/fixes-2026-11-16/) lists 55 commits. It reached uao in the November 25 sync and earlier. All 55 commits are earlier than this sync. At the review of 2026-11-18, the entry listed 16 commits and carried the date 2026-11-17.
 4. The entry also lists `45cdaf28` and `5015bf60`
 5. The [fixes entry](https://danielgriesser.com/ultimate/changelog/fixes-2026-11-23/) lists 61 commits. All 61 reached uao earlier. Twenty-two reached uao in the November 25 sync. Thirty-nine reached uao in the December 2 sync.
-6. The [fixes entry](https://danielgriesser.com/ultimate/changelog/fixes-2026-11-30/) lists 56 commits. Twenty-eight reached uao earlier, and 28 reached uao in this sync.
-7. The [fixes entry](https://danielgriesser.com/ultimate/changelog/fixes-2026-12-07/) lists 6 commits. All 6 reached uao in this sync.
+6. The [fixes entry](https://danielgriesser.com/ultimate/changelog/fixes-2026-11-30/) lists 56 commits. All 56 reached uao earlier. Twenty-eight reached uao in the December 9 sync.
+7. The [fixes entry](https://danielgriesser.com/ultimate/changelog/fixes-2026-12-07/) lists 22 commits. Six reached uao in the December 9 sync, and 16 reached uao in this sync. At the review of 2026-12-09, the entry listed 6 commits and carried the date 2026-12-07.
+8. The [release entry](https://danielgriesser.com/ultimate/changelog/release-2026-12-0/) lists only `067bd95f`. Its text describes the v2 cut of [Era 15](history.md#era-15-distilled)
 
-Six entries are new since the 2026-12-02 fetch. They are dated 2026-12-01 to 2026-12-09. The 2026-11-30 fixes entry grew from 15 to 56 commits. Twenty-eight reached uao earlier, and 28 reached uao in this sync. The published feed selects changes and is not a complete record of upstream commits. The performance figures are upstream measurements. This review does not repeat them.
+Six entries are new since the 2026-12-09 fetch. They are dated 2026-12-09 to 2026-12-15. The fixes entry of the week of 7 December grew from 6 to 22 commits, and its date changed from 2026-12-07 to 2026-12-13. The published feed selects changes and is not a complete record of upstream commits. The performance figures are upstream measurements. This review does not repeat them.
 
 ## Reproduce the comparison
 
@@ -85,7 +101,7 @@ These commands compare the live feed with the snapshot through the `upstream` re
 ```bash
 	curl -s https://danielgriesser.com/ultimate/changelog/feed.json |
 	jq -r '.entries[].commits[].sha' |
-	while read -r sha; do git merge-base --is-ancestor "$sha" 0634e2ec || echo "$sha"; done
+	while read -r sha; do git merge-base --is-ancestor "$sha" 601de180 || echo "$sha"; done
 ```
 
-At the fetch of 08:11 UTC, the script printed nothing for the 386 listed commits, and `upstream/main` was the snapshot.
+At the fetch of 07:04 UTC, the script printed nothing for the 415 listed commits, and `upstream/main` was the snapshot.
