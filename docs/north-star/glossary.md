@@ -106,6 +106,7 @@ This file defines the names in uao. Each thing has one name, and each name has o
 ## Messages and the user
 
 - **Message**: a durable one-way delivery that steers or queues another agent's work. The `message` tool sends it. Agent-to-agent messages have no reply path (`extensions/messages/README.md`)
+- **Quote**: a reference to a message that a user can insert into any chat (`64f8f910`)
 - **Note**: a message that starts no turn. A recipient reads it with the next input (`extensions/messages/README.md`). Not: a note field in an answer card
 - **Starter**: the conversation that called `branch`. Code: a branch's `board.started` document (`extensions/messages/branch.ts`)
 - **Report**: the one final answer a helper sends to its caller. A branch report wakes its starter only when no work remains under way (`extensions/messages/README.md`)
@@ -136,6 +137,8 @@ This file defines the names in uao. Each thing has one name, and each name has o
 - **Attachment**: a file that the user adds to a draft. An image goes inline. Another file uploads to the host, and the prompt names its path (`80016496`, `extensions/attachments/README.md`)
 - **Installable web app**: the browser app installed on a device's home screen, with standalone display (`web/public/manifest.webmanifest`, `12fd115c`)
 - **Project trust**: the user's choice to load a project's `.ultimate/` folder. Until the user chooses, Ultimate uses only the global setup. Code: decision `local` or `global` (`docs/settings.md`)
+- **Speech provider**: an extension that supplies a voice to the `speech` extension (`3768e5b6`, `extensions/speech/README.md`)
+- **Place link**: a link that opens a place through `#open-` (`21fbdfa1`, `extensions/open/README.md`)
 
 ## Background work and records
 
@@ -151,6 +154,7 @@ This file defines the names in uao. Each thing has one name, and each name has o
 - **Trace**: the record of nested calls of services, actions, reactors, and tools, together with the parents of those calls (`docs/extensions/introspection.md`)
 - **Summary model**: the small model for titles, summaries, and reply summaries. Code: `summaryModel` (`docs/settings.md`)
 - **Compaction nudge**: a prompt bar above `@ultimate`'s composer. It watches only `@ultimate` (`86eb99b5`, `6ff4a3d9`, `extensions/automations/README.md`)
+- **Prompt bar**: an automation prompt above a subscriber composer. Its button text is sent as the user (`86eb99b5`, `extensions/automations/README.md`)
 - **Update channel**: the release stream that update follows. Stable follows CalVer release tags; nightly follows the default branch (`extensions/update/README.md`)
 - **CalVer**: the release version form `vYYYY.M.PATCH`, such as `v2026.12.1` (`lib/calver.ts`, `649b2448`)
 - **Keep warm**: optional cache pings for idle @ultimate on Claude Code. They renew an existing cache without transcript entries (`f9d91e85`, `extensions/keep-warm/README.md`)
@@ -168,13 +172,6 @@ This file defines the names in uao. Each thing has one name, and each name has o
 - **Era**: a span of days in the history of upstream with one main theme. See [history.md](history.md#eras)
 - **Seam**: a place where new behavior attaches with no edit to an upstream file. See [evolution.md](evolution.md#seams)
 - **Source**: the owner of an intent. `upstream` is Daniel's project, and `uao` is Pascal's direction ([upstream](upstream.md))
-
-## New terms
-
-- **Prompt bar**: an automation prompt above a subscriber composer. Its button text is sent as the user (`86eb99b5`, `extensions/automations/README.md`)
-- **Speech provider**: an extension that supplies a voice to the `speech` extension (`3768e5b6`, `extensions/speech/README.md`)
-- **Place link**: a link that opens a place through `#open-` (`21fbdfa1`, `extensions/open/README.md`)
-- **Quote**: a reference to a message that a user can insert into any chat (`64f8f910`)
 
 ## Retired names
 

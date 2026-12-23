@@ -2,7 +2,7 @@
 
 Decided 2026-12-09, revised 2026-12-18 and 2026-12-22. Source: upstream. Status: active.
 
-An automation fires on a schedule, an event, or a context condition to wake its subscribers. It can also show a prompt bar above each subscriber composer when it defines `prompt`. A button sends its text as the user and adds no transcript entry (`86eb99b5`, `extensions/automations/README.md`). The built-in compaction nudge is now a prompt bar. It watches only `@ultimate`'s current conversation (`86eb99b5`, `6ff4a3d9`, `extensions/automations/README.md`).
+An automation fire wakes its subscribers unless the automation defines `prompt`. When it defines `prompt`, the fire shows a prompt bar above each subscriber composer instead of waking it. A button sends its text as the user and adds no transcript entry (`86eb99b5`, `extensions/automations/README.md`). The built-in compaction nudge is now a prompt bar. It watches only `@ultimate`'s current conversation (`86eb99b5`, `6ff4a3d9`, `extensions/automations/README.md`).
 
 **Why.** The commit says automations now have three triggers that only wake. It gives no further reason (`4e4e4ed6`).
 

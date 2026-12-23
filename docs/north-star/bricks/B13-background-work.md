@@ -2,7 +2,7 @@
 
 Status: shipped, at the snapshot ([Automations](../../../extensions/automations/README.md), [Keep warm](../../../extensions/keep-warm/README.md)). Source: upstream.
 
-Work continues when no agent turn runs ([Automations](../../../extensions/automations/README.md)). Each automation has one trigger: a schedule, a domain event, or a context condition ([Automations](../../../extensions/automations/README.md)). A fire only wakes its subscribers. The subscriber decides what to do in its own run ([Automations](../../../extensions/automations/README.md), `4e4e4ed6`).
+Work continues when no agent turn runs ([Automations](../../../extensions/automations/README.md)). Each automation has one trigger: a schedule, a domain event, or a context condition ([Automations](../../../extensions/automations/README.md)). A fire wakes its subscribers unless the automation defines `prompt`. When it defines `prompt`, the fire shows a prompt bar above each subscriber composer instead of waking it. The subscriber decides what to do in its own run ([Automations](../../../extensions/automations/README.md), `4e4e4ed6`).
 
 The rebuild removed script triggers, prompt runs, and idle waits (`4e4e4ed6`). Automation grants and the `act` operation are removed (`ef738270`, [Automations](../../../extensions/automations/README.md)).
 
@@ -10,11 +10,11 @@ Event filters can name a standing agent. The name resolves to that agent's curre
 
 Automations are in the core tier, so settings cannot turn them off ([Core tier](../../../docs/extensions/core-tier.md), [Automations](../../../extensions/automations/README.md)).
 
-Built-in automations include `Cleanup`, which wakes @ultimate every 14 days to offer archiving old conversations ([Automations](../../../extensions/automations/README.md), `agents/ultimate.md`). `Night watch` wakes @ultimate every 30 minutes and starts paused ([Automations](../../../extensions/automations/README.md)). A `compaction-nudge` shows a prompt bar above @ultimate’s composer when context crosses 40 percent. It watches only @ultimate and starts no run (`86eb99b5`, `6ff4a3d9`, [Automations](../../../extensions/automations/README.md)). An ordinary context condition re-arms only ten points below its threshold (`extensions/automations/triggers.ts`).
+Built-in automations include `Cleanup`, which wakes @ultimate every 14 days to offer archiving old conversations ([Automations](../../../extensions/automations/README.md), `agents/ultimate.md`). `Night watch` wakes @ultimate every 30 minutes and starts paused ([Automations](../../../extensions/automations/README.md)). A `compaction-nudge` shows a prompt bar above @ultimate's composer when context crosses 40 percent. It watches only @ultimate and starts no run (`86eb99b5`, `6ff4a3d9`, [Automations](../../../extensions/automations/README.md)). An ordinary context condition re-arms only ten points below its threshold (`extensions/automations/triggers.ts`).
 
 The `goal` extension keeps a reminder automation while a hands-off goal runs ([Goal](../../../extensions/goal/README.md), [Automations](../../../extensions/automations/README.md)).
 
-Custom prompt automations survive restarts (`0c5c518c`). Unreadable schedules name every accepted form (`5aff618c`). Keep warm renews after terminating tools and prices one-hour writes at 2x (`e5d3223b`). Process-group run markers persist for crash recovery (`7596bdb1`). It renews @ultimate’s prompt cache while the user is away on Claude Code or Anthropic with long cache retention ([Keep warm](../../../extensions/keep-warm/README.md), `0dc0655c`). It is on by default. Each ping uses no transcript entry and appears in Activity ([Keep warm](../../../extensions/keep-warm/README.md), [Activity](../../../extensions/activity/README.md)).
+Custom prompt automations survive restarts (`0c5c518c`). Unreadable schedules name every accepted form (`5aff618c`). Keep warm renews after terminating tools and prices one-hour writes at 2x (`e5d3223b`). Process-group run markers persist for crash recovery (`7596bdb1`). Keep warm renews @ultimate's prompt cache while the user is away on Claude Code or Anthropic with long cache retention ([Keep warm](../../../extensions/keep-warm/README.md), `0dc0655c`). It is on by default. Each ping uses no transcript entry and appears in Activity ([Keep warm](../../../extensions/keep-warm/README.md), [Activity](../../../extensions/activity/README.md)).
 
 ## Where it lives
 
@@ -51,7 +51,7 @@ Custom prompt automations survive restarts (`0c5c518c`). Unreadable schedules na
 - `5576435f` adds the compaction nudge
 - `4c2810b2` keeps the built-in Cleanup record by key
 - `0dc0655c` adds Keep warm
-- `86eb99b5` and `6ff4a3d9` put the compaction nudge in a prompt bar above @ultimate’s composer
+- `86eb99b5` and `6ff4a3d9` put the compaction nudge in a prompt bar above @ultimate's composer
 - `0c5c518c` preserves custom prompt automations across restarts
 - `5aff618c` names every accepted schedule form in errors
 - `e5d3223b` renews Keep warm after terminating tools and prices one-hour writes at 2x

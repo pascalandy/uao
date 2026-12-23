@@ -29,7 +29,7 @@ The linked brick describes the capability. A row marked "this sync" lists commit
 | 2026-12-19 | Attach a video and ask about it                                   | `d8a65657`, `d03ba8d2`                                                             | [B05](bricks/B05-agent-tools.md)                  | this sync |
 | 2026-12-18 | Buttons instead of instructions                                   | `86eb99b5`, `9aa47f0a`, `21fbdfa1`                                                 | [B12](bricks/B12-human-in-the-loop.md)            | this sync |
 | 2026-12-15 | Release 2026.12.1, a polish release                               | `601de180`                                                                         | [B16](bricks/B16-remote-backup-update.md)         | earlier   |
-| 2026-12-14 | ShowMe proves a reviewer's finding on video                       | `930a2c10`, `32bbf40c`, `03292484`, `eef5c342`                                     | [B10](bricks/B10-isolates-previews-lander.md)     | earlier   |
+| 2026-12-14 | ShowMe proves a reviewer's finding on video                       | `930a2c10`, `32bbf40c`, `03292484`, `eef5c342`                                     | [B10](bricks/B10-isolates-previews-lander.md)     | both      |
 | 2026-12-13 | Fixes of the week of 7 December, 22 commits                       | `962de1b5` to `fefd92c3`, note 7                                                   | Several                                           | earlier   |
 | 2026-12-12 | Keep warm comes back, smaller                                     | `0dc0655c`, `cb988656`                                                             | [B13](bricks/B13-background-work.md)              | earlier   |
 | 2026-12-12 | Start Ultimate with `npx ultimate`                                | `300ebed5`, `f4fd6f14`, `c39208af`                                                 | [B16](bricks/B16-remote-backup-update.md)         | earlier   |
@@ -102,7 +102,7 @@ Notes:
 10. The [fixes entry](https://danielgriesser.com/ultimate/changelog/fixes-2026-12-21/) lists 7 commits. All 7 reached uao in this sync.
 11. The [release entry](https://danielgriesser.com/ultimate/changelog/release-2026-12-2/) lists `448339b8`. It reached uao in this sync.
 
-Seven entries are new since the 2026-12-16 fetch. They are dated 2026-12-18 to 2026-12-22. All 32 commits in the fixes entry for the week of 14 December and all 7 commits in the fixes entry for the week of 21 December are in this sync. The published feed selects changes and is not a complete record of upstream commits. The performance figures are upstream measurements. This review does not repeat them.
+Seven entries are new since the 2026-12-16 fetch. They are dated 2026-12-18 to 2026-12-22. All 32 commits in the fixes entry for the week of 14 December and all 7 commits in the fixes entry for the week of 21 December are in this sync. The ShowMe entry is marked both because `eef5c342` reached uao in this sync while the other three listed commits reached uao earlier. The published feed selects changes and is not a complete record of upstream commits. The performance figures are upstream measurements. This review does not repeat them.
 
 ## Reproduce the comparison
 

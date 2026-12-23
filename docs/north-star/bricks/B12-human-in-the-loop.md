@@ -52,7 +52,7 @@ The `screen-recorder`, old Gemini `video`, and `reel` extensions were dropped (`
 - [Attachments](../../../extensions/attachments/README.md): uploaded files
 - [Push](../../../extensions/push/README.md): Web Push notifications
 - [ShowMe](../../../extensions/showme/README.md): preview walkthroughs and clip checks
-- [Open](../../../extensions/open/README.md): open external links
+- [Open](../../../extensions/open/README.md): links that open a place in Ultimate
 - [Speech](../../../extensions/speech/README.md): shared speech providers
 - [OpenAI voice](../../../extensions/openai-voice/README.md): OpenAI speech
 - [Gemini voice](../../../extensions/gemini-voice/README.md): Gemini speech
