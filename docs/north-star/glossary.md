@@ -213,7 +213,7 @@ Do not use these names for current things:
 - **Questions extension**: the former extension for question cards. Messages now stores questions, and the Inbox lists open ones (`4095e3b3`, `96059add`)
 - **To-dos and Notices extensions**: the former separate extensions. Their items now appear in the Inbox (`77bbc673`, `96059add`)
 - **Review extension**: the former review extension. Diff now shows branch changes and sends review comments (`dd38a6d3`, `extensions/diff/README.md`)
-- **Script trigger**: the former trigger that ran a supervised script. Automations now support schedule, event, and context triggers that wake subscribers or show prompt bars (`4e4e4ed6`)
+- **Script trigger**: the former trigger that ran a supervised script. Automations now support schedule, event, and context triggers that wake subscribers or show prompt bars (`4e4e4ed6`, `86eb99b5`)
 - **Watcher**: the former agent that wrote and repaired a script trigger. Automations no longer run user scripts (`4e4e4ed6`)
 - **Notify tool**: the former tool that waited for another conversation to finish. A one-shot automation on the `conversations.answered` event replaced it (`aac991c2`)
 - **Reel**: the former slideshow of a branch's screenshots (`68e6a206`)

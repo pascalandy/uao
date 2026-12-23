@@ -14,7 +14,7 @@ The Voice standing agent is gone ([D019](../decisions/D019-standing-agents.md), 
 
 A failed run of a standing agent, @ultimate included, shows as a card in its own transcript (`39bf0a76`). @ultimate can propose a hands-off goal as a card that the user starts with one press (`1b9c842a`).
 
-Its first button sends `Run a self-improvement pass, then compact.` as normal user input. @ultimate starts a `Self-improvement` branch that follows `skills/self-improve/SKILL.md` before it compacts (`e50097d6`, `86eb99b5`, `6ff4a3d9`, `extensions/automations/README.md`, `agents/ultimate.md`).
+The compaction prompt bar's first button sends `Run a self-improvement pass, then compact.` as normal user input. @ultimate starts a `Self-improvement` branch that follows `skills/self-improve/SKILL.md` before it compacts (`e50097d6`, `86eb99b5`, `6ff4a3d9`, `extensions/automations/README.md`, `agents/ultimate.md`).
 
 Keep warm remains available and is on by default. It can renew @ultimate's prompt cache during a long break, and the user can turn it off in Settings (`extensions/keep-warm/README.md`).
 
