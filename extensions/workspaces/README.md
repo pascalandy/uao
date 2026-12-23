@@ -61,7 +61,10 @@ never races its own removal; recovery finishes interrupted removals and returns 
 `ready`.
 
 On open, a background pass releases concluded conversations' checkouts, then `sweep` removes clean checkouts in
-`<home>/worktrees` that no record knows, naming the others in a notice.
+`<home>/worktrees` that no record knows, naming the others in a notice. Automatic releases (on open and after a landing)
+skip a record whose branch carries another home's hash, descendants included: a copied database never frees the
+checkouts of the home it came from. A home that moved therefore leaves its old checkouts to `discard` or an explicit
+`release`. This guards cleanup only; it does not isolate a server running on a copied database.
 
 ## Tool, actions and service
 
@@ -77,7 +80,7 @@ below.
   concluding.
 - `discard {id}`: removes a clean checkout and keeps its branch until reuse.
 
-`WorkspacesApi` (`api.ts`) exposes the records (`get`, `create`, `ready`, `discard`, `release`) and `land(id)`, which
+`WorkspacesApi` (`api.ts`) exposes the records (`get`, `create`, `ready`, `discard`, `release`), `submit(id, divergence)`, which queues a clean, committed top-level worktree for the lander like `workspace submit`, and `land(id)`, which
 fast-forwards a worker's source to its clean tip for `subagent land`; it refuses moved or diverged targets and never
 rebases or pushes. When the project's lander runs checks or pushes, it also refuses the project's own checkout, which
 takes code only through `workspace submit`; a coordinator's worktree still takes its children's tips. Workspaces provides `conversations.release` and wants `workspaces.branches` (messages provides it):
@@ -101,7 +104,7 @@ submission ends, its steps and outcome move to the root document's `results` (th
 For each submission it:
 
 1. Resets its detached checkout (`<home>/lander/<hash of source>`) to the target tip. With `lander.push` it fetches
-   the remote branch and merges it when ahead.
+   the remote branch and merges it when ahead, unless the submission already contains it.
 2. Merges the submitted tip; a conflict reports the conflicting paths. Setup then runs on the merged revision.
 3. Runs `lander.checks` in order. An entry is a check or an array of checks run concurrently; a check is a command or
    `{ "command": "pnpm test", "timeout": 180 }`. When `workspaces.check-cache` is provided (by `tester`), each check on a
@@ -116,8 +119,8 @@ For each submission it:
    and writes the pass back to `workspaces.check-cache` once the checkout is verified clean and unchanged; a failed run
    keeps its output tail in the log.
    Then it looks for stale references (below) and keeps those the landing touched as warnings.
-4. Fast-forwards the target in the source checkout. If the target moved meanwhile it starts again, at most three
-   attempts.
+4. Fast-forwards the target in the source checkout under the landing lock (below). If the target moved meanwhile, also
+   when Git refused because of it, it starts again, at most three attempts; any other refusal fails the landing.
 5. With `lander.push`, pushes (never forced); a rejection integrates again once, then is reported. Landing into the
    running clone with a lockfile that differs from the installed one, it runs `pnpm install --frozen-lockfile` there
    (`lib/packages.ts`, under the clone-wide update lock), so a restart boots the landed packages whether or not the
@@ -143,6 +146,21 @@ ends before its report (say, faulted by a reload that changed the document) is r
 merge and checks, pushes `landed.sha` if the target still holds it, and reports the original landing. The extension
 restarts a missing or ended lander for every non-empty queue on open, on each reload and when a task of the previous
 code faults; a fault of the current code waits for the next submit, so a deterministic fault does not loop.
+
+### Landing lock
+
+Git writes a fast-forward's files and index before it moves the branch, so two landers fast-forwarding one checkout at
+once can leave the loser's files staged. The lander and `subagent land` therefore compare and move a branch only while
+holding a lock any program can take (`landing-lock.ts`); checks, installs and pushes run outside it.
+
+- **Path:** `ultimate-landing.lock.db` in `git rev-parse --path-format=absolute --git-common-dir`, the same file for every
+  worktree.
+- **Kind:** a SQLite `BEGIN EXCLUSIVE` transaction, ended with `ROLLBACK`; the file stays. `ultimate-landing.lock` beside
+  it names the holder's pid while Ultimate holds it.
+- **Wait:** two minutes, then the landing fails with an error naming the lock.
+
+Git commands run by hand, and self-update, don't take it and can still collide with a landing. A host killed during a
+fast-forward frees the lock while its Git child may still be finishing.
 
 ### Stale references
 
