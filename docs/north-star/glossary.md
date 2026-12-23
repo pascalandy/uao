@@ -128,10 +128,10 @@ This file defines the names in uao. Each thing has one name, and each name has o
 - **Prompt box**: the box that holds a draft, its attachments, and dictation. The composer is a layer around it, with steer, queue, and stop (`72db8020`)
 - **Voice input**: microphone recording that becomes unsent text at the cursor of the prompt box. Code: the `dictation` extension (`a0608d3f`, `4533a515`)
 - **Goal proposal**: a card from @ultimate that the user presses to start a hands-off goal (`1b9c842a`)
-- **Read aloud**: a speaker button on agent messages that plays the whole answer and marks the part being spoken (`e78fefa8`, `d59c025a`, `extensions/read-aloud/README.md`). Not: the narrator
+- **Read aloud**: a speaker button on agent messages that plays the whole answer and marks the part being spoken. It consumes the `speech` extension and its voice providers (`e78fefa8`, `3768e5b6`, `extensions/speech/README.md`). Not: the narrator
 - **ShowMe**: the extension that records and replays a question walkthrough on a preview (`extensions/showme/README.md`)
 - **Wait label**: the label that shows when a conversation has work in progress, an open user question, or a subscribed one-shot timer (`lib/waits.web.ts`, `extensions/messages/README.md`)
-- **Narrator**: optional speech for questions, failures, landings, and new branches. It uses OpenAI audio when a key is present, or browser speech otherwise (`451ac392`)
+- **Narrator**: optional speech for questions, failures, landings, and new branches. It consumes the `speech` extension and its voice providers (`451ac392`, `3768e5b6`, `extensions/speech/README.md`)
 - **Push notification**: a Web Push message from the optional `push` extension for a question, a landing, or a failed run of @ultimate. A question's notification can carry Reply and Approve (`ff44988c`, `extensions/push/README.md`)
 - **Attachment**: a file that the user adds to a draft. An image goes inline. Another file uploads to the host, and the prompt names its path (`80016496`, `extensions/attachments/README.md`)
 - **Installable web app**: the browser app installed on a device's home screen, with standalone display (`web/public/manifest.webmanifest`, `12fd115c`)
@@ -150,7 +150,7 @@ This file defines the names in uao. Each thing has one name, and each name has o
 - **Pause**: a hold on new tasks for the whole host. Current work finishes, and Play releases the queue (`extensions/pause/README.md`). The user's **Play by itself** setting can release rate-limit pauses ([B12](bricks/B12-human-in-the-loop.md))
 - **Trace**: the record of nested calls of services, actions, reactors, and tools, together with the parents of those calls (`docs/extensions/introspection.md`)
 - **Summary model**: the small model for titles, summaries, and reply summaries. Code: `summaryModel` (`docs/settings.md`)
-- **Compaction nudge**: the built-in context automation that writes a nudge line, with no run, into the context of an agent that crosses its threshold. It is 40% by default and re-arms as soon as context drops below the threshold (`extensions/automations/README.md`)
+- **Compaction nudge**: a prompt bar above `@ultimate`'s composer. It watches only `@ultimate` (`86eb99b5`, `6ff4a3d9`, `extensions/automations/README.md`)
 - **Update channel**: the release stream that update follows. Stable follows CalVer release tags; nightly follows the default branch (`extensions/update/README.md`)
 - **CalVer**: the release version form `vYYYY.M.PATCH`, such as `v2026.12.1` (`lib/calver.ts`, `649b2448`)
 - **Keep warm**: optional cache pings for idle @ultimate on Claude Code. They renew an existing cache without transcript entries (`f9d91e85`, `extensions/keep-warm/README.md`)
@@ -168,6 +168,13 @@ This file defines the names in uao. Each thing has one name, and each name has o
 - **Era**: a span of days in the history of upstream with one main theme. See [history.md](history.md#eras)
 - **Seam**: a place where new behavior attaches with no edit to an upstream file. See [evolution.md](evolution.md#seams)
 - **Source**: the owner of an intent. `upstream` is Daniel's project, and `uao` is Pascal's direction ([upstream](upstream.md))
+
+## New terms
+
+- **Prompt bar**: an automation prompt above a subscriber composer. Its button text is sent as the user (`86eb99b5`, `extensions/automations/README.md`)
+- **Speech provider**: an extension that supplies a voice to the `speech` extension (`3768e5b6`, `extensions/speech/README.md`)
+- **Place link**: a link that opens a place through `#open-` (`21fbdfa1`, `extensions/open/README.md`)
+- **Quote**: a reference to a message that a user can insert into any chat (`64f8f910`)
 
 ## Retired names
 
@@ -213,7 +220,7 @@ Do not use these names for current things:
 - **Watcher**: the former agent that wrote and repaired a script trigger. Automations no longer run user scripts (`4e4e4ed6`)
 - **Notify tool**: the former tool that waited for another conversation to finish. A one-shot automation on the `conversations.answered` event replaced it (`aac991c2`)
 - **Reel**: the former slideshow of a branch's screenshots (`68e6a206`)
-- **Video ask**: the former tool that asked Gemini about an attached video (`68e6a206`)
+- **Video ask**: the former tool name. `watch_video` in the returning `video` extension now handles video questions through `gpt-6.3-astra` (`d8a65657`, `extensions/video/README.md`)
 - **Viewer**: the former login with separate navigation in a shared instance (`3ddf9b8c`)
 - **Presence**: the former view of other people in a shared instance (`3ddf9b8c`)
 - **Sender**: the former extension that added writer details to model input (`8baa7d25`)

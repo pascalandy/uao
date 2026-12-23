@@ -2,9 +2,9 @@
 
 Status: shipped, at the snapshot (`server/harness.ts`). Source: upstream.
 
-Every conversation, tool call, subagent, and document reaches SQLite before the UI shows it (`docs/durability.md`). Committed conversation state survives a restart or a crash (`docs/durability.md`). A run resumes from its last checkpoint (`docs/durability.md`). An interrupted tool runs again only when it is marked replay-safe ([Durability](../../../docs/durability.md)). An effect outside the transaction is not rolled back ([Durability](../../../docs/durability.md), `extensions/codemode/README.md`). All other bricks depend on this brick ([bricks](README.md)). The agent can change its own code because its state is stored outside the process (`server/harness.ts`).
+Every conversation, tool call, subagent, and document reaches SQLite before the UI shows it (`docs/durability.md`). Committed conversation state survives a restart or a crash (`docs/durability.md`). A run resumes from its last checkpoint (`docs/durability.md`). Every queued steer is delivered to the next turn (`316cc3e2`). An interrupted tool runs again only when it is marked replay-safe ([Durability](../../../docs/durability.md)). An effect outside the transaction is not rolled back ([Durability](../../../docs/durability.md), `extensions/codemode/README.md`). All other bricks depend on this brick ([bricks](README.md)). The agent can change its own code because its state is stored outside the process (`server/harness.ts`).
 
-Each project has one state database, `<home>/state.sqlite`, and one trace database, `<home>/trace.sqlite` (`docs/durability.md`, `e0ff0b7f`). Chapters are removed (`e0ff0b7f`). On first start, the v2 migration backs up the old chapter layout and promotes the active chapter's databases into the project home (`server/migrate-v2.ts`, `82dd1dfb`).
+Pi is now 1.11.0 (`c065874c`). Each project has one state database, `<home>/state.sqlite`, and one trace database, `<home>/trace.sqlite` (`docs/durability.md`, `e0ff0b7f`). Chapters are removed (`e0ff0b7f`). `f608df1f` retires the one-off pre-v2 startup migration. It refuses pre-v2 homes and directs users to upgrade through `v2026.12.2` (`f608df1f`, `migrations/2026.12.0-v2.md`).
 
 A top-level conversation can request self-compaction when its definition names the deferred tool `compact` (`extensions/lineage/server.ts`). `extensions/lineage/server.ts` holds the two wake-up paths: one for @ultimate and one for other top-level conversations. Subagents use automatic compaction, which continues their run without a separate wake-up (`4a6aab5`).
 
@@ -17,7 +17,6 @@ A submission enters its target conversation in the commit that decides it. Thus,
 ## Where it lives
 
 - `server/harness.ts`: opens Pi Durable on the project's state database
-- `server/migrate-v2.ts`: backs up and flattens the old chapter layout during v2 migration
 - `lib/project-paths.ts`: finds the home of each project
 - `server/project.ts`: the manifests of the projects on this machine
 - `extensions/lineage/server.ts`: self-compaction and wake-up tasks

@@ -2,6 +2,8 @@
 
 Status: shipped, at the snapshot ([Messages](../../../extensions/messages/README.md), [Inbox](../../../extensions/inbox/README.md)). Source: upstream.
 
+Prompt bars appear above a composer (`86eb99b5`, `9aa47f0a`). A `#open-` place link opens a place (`21fbdfa1`, `extensions/open/README.md`). A user can quote a message into any chat and name projects as chips (`64f8f910`, `7c5b7715`). Quick conversation references are available (`fdb088d2`). Live thinking summaries appear in compact transcript work folds (`9e91d5c6`, `ac52c4bd`). The Inbox folds recently answered, completed, and dismissed items (`8efc8faa`) and starts threads from to-dos (`18995fb6`). The threads panel X hides instead of concluding (`c63e1e09`). The `speech` extension owns the voice registry and chosen voice. `openai-voice` and `gemini-voice` provide voices for Read aloud and the narrator (`3768e5b6`). Video uploads can be chunked up to 256 MB (`d03ba8d2`), and the returning `video` extension provides `watch_video` (`d8a65657`, `extensions/video/README.md`).
+
 The user stays in control without watching each conversation ([Messages](../../../extensions/messages/README.md)). Questions stay open until the user answers or dismisses them, or @ultimate settles them from the user's words ([Messages](../../../extensions/messages/README.md)). Each non-standing conversation keeps one open question. Its next `ask` closes the earlier question in the same commit ([Messages](../../../extensions/messages/README.md)). A dismissed question sends a note to its asker ([Messages](../../../extensions/messages/README.md)). The user can review a branch diff and send line comments, pause the host, stop one bash call, or start a thread ([Diff](../../../extensions/diff/README.md), [Pause](../../../extensions/pause/README.md), [Coding tools](../../../extensions/coding-tools/README.md), [Threads](../../../extensions/threads/README.md)).
 
 The Inbox lists open questions and other items that wait on the user, oldest first ([Inbox](../../../extensions/inbox/README.md)). It shows the answer card for the selected question ([Inbox](../../../extensions/inbox/README.md)). A row under @ultimate's sidebar row counts the items ([Inbox](../../../extensions/inbox/README.md)). Open questions rank above work in progress ([Messages](../../../extensions/messages/README.md)). Other extensions can add items through the `inbox.items` point ([Inbox](../../../extensions/inbox/README.md)). An answer card keeps its picks when the user leaves and returns ([Messages](../../../extensions/messages/README.md)).
@@ -32,7 +34,7 @@ The optional `push` extension sends Web Push notifications for questions, landin
 
 The separate `questions` extension is dropped. Messages now owns its question cards (`4095e3b3`, [Messages](../../../extensions/messages/README.md)). The separate `todos` and `notices` extensions are dropped. The Inbox now owns to-dos and notices (`77bbc673`, [Inbox](../../../extensions/inbox/README.md)).
 
-The screen-recorder, video, and reel extensions are dropped. This removes screen recording, video attachments, Gemini video questions, and Reel (`68e6a206`). The viewers, presence, and share extensions are dropped. Shared instances no longer provide per-login navigation, Presence, or the Android Web Share target (`3ddf9b8c`). The page-agent extension is dropped (`26c61f12`). The Sender extension is dropped (`8baa7d25`), and the Review extension goes too (`dd38a6d3`). Diff keeps image viewing and line comments ([Diff](../../../extensions/diff/README.md), `22f8c816`). ACP and Antigravity conversations are dropped (`0c6c0488`). Side chat is dropped and Threads replaces it (`f9e335ee`).
+The `screen-recorder`, old Gemini `video`, and `reel` extensions were dropped (`68e6a206`). The `video` extension returned with `watch_video` (`d8a65657`), and chunked video uploads now support files up to 256 MB (`d03ba8d2`). The viewers, presence, and share extensions are dropped. Shared instances no longer provide per-login navigation, Presence, or the Android Web Share target (`3ddf9b8c`). The page-agent extension is dropped (`26c61f12`). The Sender extension is dropped (`8baa7d25`), and the Review extension goes too (`dd38a6d3`). Diff keeps image viewing and line comments ([Diff](../../../extensions/diff/README.md), `22f8c816`). ACP and Antigravity conversations are dropped (`0c6c0488`). Side chat is dropped and Threads replaces it (`f9e335ee`).
 
 ## Where it lives
 
@@ -50,6 +52,11 @@ The screen-recorder, video, and reel extensions are dropped. This removes screen
 - [Attachments](../../../extensions/attachments/README.md): uploaded files
 - [Push](../../../extensions/push/README.md): Web Push notifications
 - [ShowMe](../../../extensions/showme/README.md): preview walkthroughs and clip checks
+- [Open](../../../extensions/open/README.md): open external links
+- [Speech](../../../extensions/speech/README.md): shared speech providers
+- [OpenAI voice](../../../extensions/openai-voice/README.md): OpenAI speech
+- [Gemini voice](../../../extensions/gemini-voice/README.md): Gemini speech
+- [Video](../../../extensions/video/README.md): video attachments and questions
 - [Settings](../../../extensions/settings/README.md): extension settings
 - [Image viewer](../../../web/src/components/image-viewer.solid.tsx)
 - `web/public/manifest.webmanifest`: installable web app
@@ -90,7 +97,11 @@ The screen-recorder, video, and reel extensions are dropped. This removes screen
 - `e78fefa8` adds Read aloud
 - `4095e3b3` moves answer cards from Questions into Messages
 - `77bbc673` folds to-dos and notices into the Inbox
-- `68e6a206` removes screen recording, video, and Reel
+- `68e6a206` removes screen-recorder, the old Gemini video extension, and Reel
+- `d8a65657` restores the video extension with `watch_video`
+- `d03ba8d2` adds chunked video uploads up to 256 MB
+- `3768e5b6` adds the speech, OpenAI voice, and Gemini voice extensions
+- `21fbdfa1` adds the open extension
 - `3ddf9b8c` removes viewers, presence, and share
 - `8baa7d25` removes Sender and turns Review into a plain diff viewer
 - `dd38a6d3` removes the Review extension

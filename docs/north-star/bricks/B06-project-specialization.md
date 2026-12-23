@@ -4,7 +4,7 @@ Status: shipped, at the snapshot (`lib/discovery.ts`, `lib/project-setup.ts`). S
 
 A project adds its own tools, panels, surfaces, agents, skills, and settings in its `.ultimate/` folder, and commits them (`docs/running.md`). Everyone who opens the project and trusts it gets the same specialized agent ([D009](../decisions/D009-trust-before-project-setup.md)). The core stays the same in every project. The README calls the product "a coding agent you specialize for the project you work on" (`README.md`).
 
-A trusted project can also share skills in `<project>/.agents/skills/` (`server/skills.ts`).
+A trusted project can also share skills in `<project>/.agents/skills/` (`server/skills.ts`). The UI confirms before it disables project setup (`ece0358e`, `04b71c47`). A non-link `.git` file makes its folder its own decision root (`fccee338`). The project decision read does not take Pi's trust-file lock (`4dc81f5f`).
 
 Settings → **Agents & model families** saves an extended definition as an overlay, so the base still supplies its instructions and tools (`lib/agents.ts`). That section refuses changes that an overlay cannot express (`lib/agents.ts`).
 

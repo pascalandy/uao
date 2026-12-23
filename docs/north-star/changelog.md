@@ -1,8 +1,8 @@
 # Changelog review
 
-Source: upstream. This review uses the public [changelog](https://danielgriesser.com/ultimate/changelog/) and its [JSON feed](https://danielgriesser.com/ultimate/changelog/feed.json). The review uses the feed as it was fetched at 07:04 UTC on 2026-12-16.
+Source: upstream. This review uses the public [changelog](https://danielgriesser.com/ultimate/changelog/) and its [JSON feed](https://danielgriesser.com/ultimate/changelog/feed.json). The review uses the feed as it was fetched at 07:05 UTC on 2026-12-23.
 
-At that fetch, the feed had 59 entries and listed 415 commits. Every listed commit was an ancestor of the [snapshot](upstream.md#snapshot). No entry described code after the snapshot.
+At that fetch, the feed had 66 entries and listed 465 commits. Every listed commit was an ancestor of the [snapshot](upstream.md#snapshot). No entry described code after the snapshot. The `video` extension returned as its own extension (`d8a65657`).
 
 Several entries describe code that changed after publication. The release entry of 2026.12.0 lists the removals ([Era 15](history.md#era-15-distilled)):
 
@@ -17,17 +17,24 @@ The Solid entry says outside React extensions still work on a compat layer. `256
 
 ## Entries in the snapshot
 
-The linked brick describes the capability. A row marked "this sync" lists commits that reached uao with the merge of `601de180`. A row marked "earlier" lists commits that reached uao with an earlier merge. A row marked "both" lists commits of the two kinds.
+The linked brick describes the capability. A row marked "this sync" lists commits that reached uao with the merge of `62e250ce`. A row marked "earlier" lists commits that reached uao with an earlier merge. A row marked "both" lists commits of the two kinds.
 
 | Published  | Change                                                            | Commits                                                                            | Brick                                             | Sync      |
 | ---------- | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------- | --------- |
-| 2026-12-15 | Release 2026.12.1, a polish release                               | `601de180`                                                                         | [B16](bricks/B16-remote-backup-update.md)         | this sync |
-| 2026-12-14 | ShowMe proves a reviewer's finding on video                       | `930a2c10`, `32bbf40c`, `03292484`                                                 | [B10](bricks/B10-isolates-previews-lander.md)     | this sync |
-| 2026-12-13 | Fixes of the week of 7 December, 22 commits                       | `962de1b5` to `fefd92c3`, note 7                                                   | Several                                           | both      |
-| 2026-12-12 | Keep warm comes back, smaller                                     | `0dc0655c`, `cb988656`                                                             | [B13](bricks/B13-background-work.md)              | this sync |
-| 2026-12-12 | Start Ultimate with `npx ultimate`                                | `300ebed5`, `f4fd6f14`, `c39208af`                                                 | [B16](bricks/B16-remote-backup-update.md)         | this sync |
-| 2026-12-12 | Release 2026.12.0, the first release                              | `067bd95f`, note 8                                                                 | Several                                           | this sync |
-| 2026-12-09 | Antigravity removed; Gemini through Google AI Ultra               | `0c6c0488`, `46f3577d`, `3e78724e`                                                 | [B04](bricks/B04-models-and-providers.md)         | this sync |
+| 2026-12-22 | Fixes, week of 21 Dec, 7 commits                                  | `316cc3e2` to `860e2353`, note 10                                                  | Several                                           | this sync |
+| 2026-12-22 | Quote a message into any chat                                     | `64f8f910`, `7c5b7715`                                                             | [B12](bricks/B12-human-in-the-loop.md)            | this sync |
+| 2026-12-21 | See what an agent is thinking while it works                      | `9e91d5c6`, `ac52c4bd`                                                             | [B12](bricks/B12-human-in-the-loop.md)            | this sync |
+| 2026-12-20 | Fixes, week of 14 Dec, 32 commits                                 | `a2290a5c` to `97cf6b3f`, note 9                                                   | Several                                           | this sync |
+| 2026-12-20 | Ultimate 2026.12.2, show the agent what happened                  | `448339b8`, note 11                                                                | Several                                           | this sync |
+| 2026-12-19 | Attach a video and ask about it                                   | `d8a65657`, `d03ba8d2`                                                             | [B05](bricks/B05-agent-tools.md)                  | this sync |
+| 2026-12-18 | Buttons instead of instructions                                   | `86eb99b5`, `9aa47f0a`, `21fbdfa1`                                                 | [B12](bricks/B12-human-in-the-loop.md)            | this sync |
+| 2026-12-15 | Release 2026.12.1, a polish release                               | `601de180`                                                                         | [B16](bricks/B16-remote-backup-update.md)         | earlier   |
+| 2026-12-14 | ShowMe proves a reviewer's finding on video                       | `930a2c10`, `32bbf40c`, `03292484`, `eef5c342`                                     | [B10](bricks/B10-isolates-previews-lander.md)     | earlier   |
+| 2026-12-13 | Fixes of the week of 7 December, 22 commits                       | `962de1b5` to `fefd92c3`, note 7                                                   | Several                                           | earlier   |
+| 2026-12-12 | Keep warm comes back, smaller                                     | `0dc0655c`, `cb988656`                                                             | [B13](bricks/B13-background-work.md)              | earlier   |
+| 2026-12-12 | Start Ultimate with `npx ultimate`                                | `300ebed5`, `f4fd6f14`, `c39208af`                                                 | [B16](bricks/B16-remote-backup-update.md)         | earlier   |
+| 2026-12-12 | Release 2026.12.0, the first release                              | `067bd95f`, note 8                                                                 | Several                                           | earlier   |
+| 2026-12-09 | Antigravity removed; Gemini through Google AI Ultra               | `0c6c0488`, `46f3577d`, `3e78724e`                                                 | [B04](bricks/B04-models-and-providers.md)         | earlier   |
 | 2026-12-09 | A full-screen image viewer with zoom                              | `ff5636c0`, `57050a73`, `00a9c236`                                                 | [B12](bricks/B12-human-in-the-loop.md)            | earlier   |
 | 2026-12-06 | Fixes of the week of 30 November, 56 commits                      | `4e7bfee3` to `ee203314`, note 6                                                   | Several                                           | earlier   |
 | 2026-12-05 | Antigravity can use Ultimate's tools                              | `c464a645`, `8d363292`, `6fa23ca8`                                                 | [B05](bricks/B05-agent-tools.md)                  | earlier   |
@@ -89,10 +96,13 @@ Notes:
 4. The entry also lists `45cdaf28` and `5015bf60`
 5. The [fixes entry](https://danielgriesser.com/ultimate/changelog/fixes-2026-11-23/) lists 61 commits. All 61 reached uao earlier. Twenty-two reached uao in the November 25 sync. Thirty-nine reached uao in the December 2 sync.
 6. The [fixes entry](https://danielgriesser.com/ultimate/changelog/fixes-2026-11-30/) lists 56 commits. All 56 reached uao earlier. Twenty-eight reached uao in the December 9 sync.
-7. The [fixes entry](https://danielgriesser.com/ultimate/changelog/fixes-2026-12-07/) lists 22 commits. Six reached uao in the December 9 sync, and 16 reached uao in this sync. At the review of 2026-12-09, the entry listed 6 commits and carried the date 2026-12-07.
+7. The [fixes entry](https://danielgriesser.com/ultimate/changelog/fixes-2026-12-07/) lists 22 commits. Six reached uao in the December 9 sync, and 16 reached uao in the December 16 sync. At the review of 2026-12-09, the entry listed 6 commits and carried the date 2026-12-07.
 8. The [release entry](https://danielgriesser.com/ultimate/changelog/release-2026-12-0/) lists only `067bd95f`. Its text describes the v2 cut of [Era 15](history.md#era-15-distilled)
+9. The [fixes entry](https://danielgriesser.com/ultimate/changelog/fixes-2026-12-14/) lists 32 commits. All 32 reached uao in this sync.
+10. The [fixes entry](https://danielgriesser.com/ultimate/changelog/fixes-2026-12-21/) lists 7 commits. All 7 reached uao in this sync.
+11. The [release entry](https://danielgriesser.com/ultimate/changelog/release-2026-12-2/) lists `448339b8`. It reached uao in this sync.
 
-Six entries are new since the 2026-12-09 fetch. They are dated 2026-12-09 to 2026-12-15. The fixes entry of the week of 7 December grew from 6 to 22 commits, and its date changed from 2026-12-07 to 2026-12-13. The published feed selects changes and is not a complete record of upstream commits. The performance figures are upstream measurements. This review does not repeat them.
+Seven entries are new since the 2026-12-16 fetch. They are dated 2026-12-18 to 2026-12-22. All 32 commits in the fixes entry for the week of 14 December and all 7 commits in the fixes entry for the week of 21 December are in this sync. The published feed selects changes and is not a complete record of upstream commits. The performance figures are upstream measurements. This review does not repeat them.
 
 ## Reproduce the comparison
 
@@ -101,7 +111,7 @@ These commands compare the live feed with the snapshot through the `upstream` re
 ```bash
 	curl -s https://danielgriesser.com/ultimate/changelog/feed.json |
 	jq -r '.entries[].commits[].sha' |
-	while read -r sha; do git merge-base --is-ancestor "$sha" 601de180 || echo "$sha"; done
+	while read -r sha; do git merge-base --is-ancestor "$sha" 62e250ce || echo "$sha"; done
 ```
 
-At the fetch of 07:04 UTC, the script printed nothing for the 415 listed commits, and `upstream/main` was the snapshot.
+At the fetch of 07:05 UTC, the script printed nothing for the 465 listed commits, and `upstream/main` was the snapshot.

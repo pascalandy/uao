@@ -24,6 +24,8 @@ The right panel's Diff tab shows a branch's changes against its target. It lists
 
 ShowMe is an optional extension. It records a walkthrough for a reply-expected question on a preview-owning branch. **Show me** opens the walkthrough in a new tab. The tester can record a clip to check a reviewer finding (`181cbdd7`, `extensions/showme/README.md`).
 
+`WorkspacesApi.submit` is part of the contract (`ada78546`). The lander shares its landing lock and retries a late target move (`24febd18`), skips remote pre-merge when the submission already contains it (`99ada353`), runs checks without the host `NODE_ENV` (`43ea4d45`), and kills escaped processes (`30c48076`). It frees concluded worktrees whose commits are pushed (`817b5fa1`), and automatic cleanup skips another home's checkouts (`9ae979d4`). The Diff panel groups files into Code, Tests, and Markdown (`1167382d`). ShowMe requires `video` (`d8a65657`).
+
 ## Where it lives
 
 - `extensions/workspaces/`: isolates and the landing queue

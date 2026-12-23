@@ -4,7 +4,7 @@ Status: shipped, at the snapshot (`extensions/messages/README.md`, `extensions/i
 
 The `message` tool replaces `tell` and `note`. A one-shot automation on `conversations.answered` replaces `notify` (`aac991c2`, `extensions/automations/README.md`). A message steers or queues another agent and has no reply path (`aac991c2`, `extensions/messages/README.md`). A message with `wake: false` is a note. A branch can send `wake: true` to wake its starter (`ece70956`, `extensions/messages/README.md`).
 
-A branch's final answer wakes its starter only when no work remains under way. Otherwise, it arrives as a note ([D041](../decisions/D041-state-based-waking.md), `extensions/messages/README.md`).
+A branch's final answer wakes its starter only when no work remains under way. A message result names the recipient's `#id` and title (`f15b5e2a`). A reopened branch's answer wakes its starter (`63a2ed88`). A thread's first request shares the source's full prompt prefix (`04208325`). Otherwise, it arrives as a note ([D041](../decisions/D041-state-based-waking.md), `extensions/messages/README.md`).
 
 The `ask` tool asks the user with an answer card in the asker's conversation. Questions are messages, and the Inbox lists open questions until the user answers, dismisses, replaces, or closes them (`4095e3b3`, `extensions/messages/README.md`, `extensions/inbox/README.md`). The `ask` tool remains separate from the agent-to-agent `message` tool (`extensions/messages/README.md`).
 
