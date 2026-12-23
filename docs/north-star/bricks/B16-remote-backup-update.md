@@ -8,7 +8,7 @@ The viewers and presence extensions are dropped. Shared instances no longer prov
 
 A project can back up to the user's backup Worker and restore on another machine ([D028](../decisions/D028-cloud-only-backs-up.md), [Cloud](../../../extensions/cloud/README.md)). The Worker lives in its own repository and is deployed from there ([Cloud](../../../extensions/cloud/README.md)). A satellite refuses every backup, including forced backups, to protect the owner's history (`extensions/cloud/server.ts`).
 
-Update ships on by default and fast-forwards the clone from its active channel ([Update](../../../extensions/update/README.md)). The `stable` channel follows the newest CalVer release tag merged into the default branch. The `nightly` channel follows the default branch. CalVer uses `vYYYY.M.PATCH` tags. The snapshot version is `2026.12.1` (`extensions/update/README.md`, `601de180`). Update remains fast-forward only ([Update](../../../extensions/update/README.md)).
+Update ships on by default and fast-forwards the clone from its active channel ([Update](../../../extensions/update/README.md)). The `stable` channel follows the newest CalVer release tag merged into the default branch. The `nightly` channel follows the default branch. CalVer uses `vYYYY.M.PATCH` tags. The snapshot follows release `2026.12.2` (`448339b8`, `62e250ce`). The extension contract and message reference guides are `migrations/2026.12.2-extension-contracts.md` and `migrations/2026.12.3-message-reference.md`. `tailscale` runs the CLI with `TAILSCALE_BE_CLI=1` (`20679a94`). Update remains fast-forward only ([Update](../../../extensions/update/README.md)).
 
 The user can choose the update channel in Settings or the update popover. Stable releases use CalVer tags, and nightly uses the branch head ([Update](../../../extensions/update/README.md)). The `pnpm release` script checks and tags a release. The GitHub workflow validates the CalVer tag and creates a GitHub Release ([Release script](../../../scripts/release.ts), [Release workflow](../../../.github/workflows/release.yml), `649b2448`). The standalone npm CLI installs the latest release and starts the clone ([CLI](../../../cli/README.md), `300ebed5`).
 
@@ -67,3 +67,4 @@ The server sends a `Content-Security-Policy` header with `frame-ancestors` for t
 - `f2dbf674` adds idle restarts and peer updates
 - `973c1057` drains active work before restart
 - `601de180` releases version 2026.12.1
+- `448339b8` releases version 2026.12.2

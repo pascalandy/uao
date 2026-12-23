@@ -70,6 +70,6 @@ The date of a decision is the date of its commit: `git log -1 --format=%ad --dat
 | [D046](D046-solid-interface.md)               | 2026-11-19 | upstream | active           | Build the interface on Solid                         |
 | [D047](D047-delete-code-to-simplify.md)       | 2026-12-08 | upstream | active           | Delete code to simplify Ultimate                     |
 | [D048](D048-remove-dream-and-chapters.md)     | 2026-12-08 | upstream | active           | Remove Dream and chapter support                     |
-| [D049](D049-automations-only-wake.md)         | 2026-12-09 | upstream | active           | Use automations only to wake conversations           |
+| [D049](D049-automations-only-wake.md)         | 2026-12-09 | upstream | active           | Use automations to wake or show prompt bars          |
 | [D050](D050-ultimate-is-project-context.md)   | 2026-12-09 | upstream | active           | Make @ultimate the project's context                 |
 | [D051](D051-branches-start-from-handoff.md)   | 2026-12-09 | upstream | active           | Start coordinator branches from a handoff            |

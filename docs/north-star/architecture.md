@@ -38,7 +38,7 @@ flowchart LR
 - The npm CLI is a separate bootstrapper. It installs a release clone and then starts `bin/ultimate.ts` (`cli/README.md`)
 - Launcher is an extension in a generation. It starts, wakes, stops, and restarts local or configured remote project instances (`extensions/launcher/README.md`)
 - Lander checks and previews run as child process groups (`lib/process-group.ts`, `extensions/workspaces/README.md`, `extensions/instance/README.md`)
-- Automations only wake their subscribers. Schedules, domain events, and context thresholds are their three trigger types (`extensions/automations/README.md`)
+- Automations wake their subscribers or show a prompt bar above the composer. Schedules, domain events, and context thresholds are their three trigger types (`extensions/automations/README.md`)
 - When the host delegates a cgroup, each work group gets its own cgroup under `work/`. `work.memoryMax` caps all of `work/`, so the kernel can stop that work without stopping the core (`docs/settings.md`)
 - Before a core swap, the host normally drains active work for up to 90 seconds. A recovery restart after a facet load error can skip the drain (`docs/running.md`, `extensions/update/README.md`)
 - The supervisor stops restarting a core that crashed three times in a row, each within 60 seconds of ready (`8ca81954`)
@@ -89,7 +89,7 @@ These flows connect the parts at the snapshot. The linked files hold the mechani
 - **A crash.** The supervisor starts a new generation (`bin/ultimate.ts`). The generation opens the project's `state.sqlite`, and the harness resumes (`server/harness.ts`). A reactor commits its writes and cursor in one transaction (`server/events.ts`). Messages and the lander keep receipts and checkpoints (`extensions/messages/send.ts`, `extensions/workspaces/lander.ts`). [Durability](../durability.md) holds the rules
 - **A question and the Inbox.** A branch asks with the `ask` tool, and Messages stores the question and its answer card. The Inbox lists open questions, to-dos, notices, and failures (`extensions/messages/README.md`, `extensions/inbox/README.md`). A hands-off goal lets @ultimate decide what it would otherwise ask the user (`extensions/goal/README.md`)
 - **Steering a branch.** The agent sends a message to wake or steer the branch. The message tool can also leave a note for the next input (`extensions/messages/README.md`)
-- **A compaction.** The `compact` tool commits a compaction. Automatic compaction continues the current run. A built-in compaction nudge writes a line into the context of an agent that crosses its threshold, 40% by default, without starting a run. Compact transcript folds background work into expandable runs (`extensions/lineage/server.ts`, `extensions/automations/README.md`, `extensions/compact-transcript/README.md`)
+- **A compaction.** The `compact` tool commits a compaction. Automatic compaction continues the current run. The built-in compaction nudge shows a prompt bar above `@ultimate`'s composer. It watches only `@ultimate` (`86eb99b5`, `6ff4a3d9`, `extensions/automations/README.md`). Compact transcript folds background work into expandable runs (`extensions/lineage/server.ts`, `extensions/automations/README.md`, `extensions/compact-transcript/README.md`)
 - **A goal.** Each conversation can keep one goal ledger. A hands-off goal gives @ultimate permission to record decisions while the user is away (`extensions/goal/README.md`)
 - **A thread.** A thread forks a conversation with full history and leaves its source unchanged (`extensions/threads/README.md`)
 - **A launcher action.** Launcher starts, wakes, stops, or restarts a project instance on this machine or a configured remote (`extensions/launcher/README.md`)
@@ -122,7 +122,7 @@ These flows connect the parts at the snapshot. The linked files hold the mechani
 | `web/src/components/ui/`          | The UI kit over `@ui-sdk/solid`, whose controls agents operate by name            | `skills/solid-ui/SKILL.md`                                              |
 | `extensions/`                     | The built-ins, each with a README                                                 | [Writing extensions](../../extensions/README.md)                        |
 | `cli/`                            | Standalone npm bootstrapper package                                               | [CLI](../../cli/README.md)                                              |
-| `extensions/automations/`         | Schedule, event, and context triggers that only wake subscribers                  | [Automations](../../extensions/automations/README.md)                   |
+| `extensions/automations/`         | Schedule, event, and context triggers that wake subscribers or show prompt bars   | [Automations](../../extensions/automations/README.md)                   |
 | `extensions/compact-transcript/`  | Folds background work into expandable transcript runs                             | [Compact transcript](../../extensions/compact-transcript/README.md)     |
 | `extensions/diff/`                | Branch changes and review comments                                                | [Diff](../../extensions/diff/README.md)                                 |
 | `extensions/inbox/`               | Open questions and other items that wait on the user                              | [Inbox](../../extensions/inbox/README.md)                               |
@@ -146,6 +146,11 @@ These flows connect the parts at the snapshot. The linked files hold the mechani
 | `extensions/status/`              | Read-only instance summary for dashboards                                         | [Status](../../extensions/status/README.md)                             |
 | `extensions/entries/`             | Entry kinds that core extensions on both sides of a dependency read               | [Entries](../../extensions/entries/README.md)                           |
 | `extensions/projects/`            | The projects rail for each Ultimate on this machine                               | [Projects](../../extensions/projects/README.md)                         |
+| `extensions/open/`                | Place links                                                                       | [Open](../../extensions/open/README.md)                                 |
+| `extensions/speech/`              | Voice registry and selected voice                                                 | [Speech](../../extensions/speech/README.md)                             |
+| `extensions/openai-voice/`        | OpenAI speech provider                                                            | [OpenAI voice](../../extensions/openai-voice/README.md)                 |
+| `extensions/gemini-voice/`        | Gemini speech provider                                                            | [Gemini voice](../../extensions/gemini-voice/README.md)                 |
+| `extensions/video/`               | Video upload and questions                                                        | [Video](../../extensions/video/README.md)                               |
 | `extensions/read-aloud/`          | Spoken agent answers                                                              | [Read aloud](../../extensions/read-aloud/README.md)                     |
 | `extensions/ui/`                  | The log of changes to stored UI state                                             | [UI](../../extensions/ui/README.md)                                     |
 | `.ultimate/`                      | This project's settings, checks, push target, and extensions                      | [.ultimate/README.md](../../.ultimate/README.md)                        |

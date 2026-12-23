@@ -4,7 +4,7 @@ Status: shipped, at the snapshot (`lib/discovery.ts`, `lib/project-setup.ts`). S
 
 A project adds its own tools, panels, surfaces, agents, skills, and settings in its `.ultimate/` folder, and commits them (`docs/running.md`). Everyone who opens the project and trusts it gets the same specialized agent ([D009](../decisions/D009-trust-before-project-setup.md)). The core stays the same in every project. The README calls the product "a coding agent you specialize for the project you work on" (`README.md`).
 
-A trusted project can also share skills in `<project>/.agents/skills/` (`server/skills.ts`).
+A trusted project can also share skills in `<project>/.agents/skills/` (`server/skills.ts`). The UI confirms before it disables project setup (`ece0358e`, `04b71c47`). A non-link `.git` file makes its folder its own decision root (`fccee338`). The project decision read does not take Pi's trust-file lock (`4dc81f5f`).
 
 Settings → **Agents & model families** saves an extended definition as an overlay, so the base still supplies its instructions and tools (`lib/agents.ts`). That section refuses changes that an overlay cannot express (`lib/agents.ts`).
 
@@ -49,7 +49,7 @@ This repository's `.ultimate/agents/reviewer.md` adds the project tool `diff_sca
 - `a5fe6b8` requires project trust before the project setup
 - `248b25f` adds the later-removed `integrate-ultimate` skill; `7ae0be64` removes it
 - `9d40a9b` adds `addTools` overlays
-- `e099781` adds project script triggers; `4e4e4ed6` replaces them with three wake-only trigger types
+- `e099781` adds project script triggers; `4e4e4ed6` replaces them with three trigger types that wake subscribers
 - `f23fbeb` adds skill scopes, diagnostics, and `/skill:name` commands
 - `9e00ce6` keeps personal skills in `~/.ultimate/skills/`
 - `bc3a786` adds three built-in skills for extensions and UI checks

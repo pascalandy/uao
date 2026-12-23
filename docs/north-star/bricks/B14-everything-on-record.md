@@ -6,6 +6,8 @@ Conversations stay on record, so Ultimate can study its behavior ([Durability](.
 
 Hands-off goals keep goal decisions and attached screenshots in goal reports ([B12](B12-human-in-the-loop.md), [Goal](../../../extensions/goal/README.md)).
 
+The System timeline can drag to zoom lanes and events (`50308818`). Trace rows record `responseModel` (`17930208`), and the row cap uses `max(rowid)` (`d65a0909`). MCP seals trace rows and redacts secrets (`70f87631`).
+
 The status action gives dashboards a compact, read-only summary of one instance. It includes discovered extensions and their source, state, and load error ([Status](../../../extensions/status/README.md)).
 
 The Wire tab and its storage of raw model requests were removed (`f54d8397`). Test runs keep up to 100 passing results and 200 Bash overrides in root documents ([Tester](../../../extensions/tester/README.md)).

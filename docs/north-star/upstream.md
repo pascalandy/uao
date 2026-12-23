@@ -6,10 +6,10 @@ This file says how uao relates to `HazAT/ultimate`: the snapshot, the fork point
 
 Each status in the north-star is true at the snapshot:
 
-- Upstream: `HazAT/ultimate` at `601de180`, 2026-12-15 (author date), release `2026.12.1`
-- Fork: `pascalandy/uao` at `673aa7dd`, 2026-12-16, the merge of this snapshot
+- Upstream: `HazAT/ultimate` at `62e250ce`, 2026-12-22 (author date), after release `2026.12.2` (`448339b8`)
+- Fork: `pascalandy/uao` at `aae5ae34`, 2026-12-23, the merge of this snapshot
 
-`git log --oneline 601de180..$(git merge-base HEAD upstream/main)` lists the upstream commits that the map does not cover. No output means the map is current. The command needs the `upstream` remote.
+`git log --oneline 62e250ce..$(git merge-base HEAD upstream/main)` lists the upstream commits that the map does not cover. No output means the map is current. The command needs the `upstream` remote.
 
 The [changelog review](changelog.md) compares the public entries with this snapshot and records later upstream changes. Read that review when you assess a sync. Later upstream entries do not change a brick's status until their code reaches uao.
 
@@ -26,6 +26,7 @@ The [changelog review](changelog.md) compares the public entries with this snaps
 - 2026-12-02: upstream `d872c7e0` (2026-12-01), merged into uao by `34b987e8`, the fourth Wednesday run of the job `uao-sync`. The sync has 623 work commits and 213 merges
 - 2026-12-09: upstream `0634e2ec` (2026-12-09), merged into uao by `81c6fe3b`, the fifth Wednesday run of the job `uao-sync`. The sync has 226 work commits and 87 merges
 - 2026-12-16: upstream `601de180` (2026-12-15), merged into uao by `673aa7dd`, the sixth Wednesday run of the job `uao-sync`. The sync has 362 work commits and 145 merges. It brings the v2 cut and the first two releases, `2026.12.0` and `2026.12.1` ([Era 15](history.md#era-15-distilled))
+- 2026-12-23: upstream `62e250ce` (2026-12-22), merged into uao by `aae5ae34`, the seventh Wednesday run of the job `uao-sync`. The sync has 157 work commits and 102 merges. It brings release `2026.12.2`, speech provider extensions, prompt bars, message quotes, live thinking summaries, and the return of the `video` extension ([Era 16](history.md#era-16-release-2026122-and-extensions))
 
 ## Fork point
 
@@ -73,12 +74,11 @@ These upstream texts disagree with the code at the snapshot. uao records these d
 - `extensions/models/README.md` still describes model selection for the lander. The lander runs no model (`cfd0e93b`, `extensions/workspaces/lander.ts`). That README also says that new conversations never inherit a model without a login. The code preserves a configured default when no configured choice has a login (`4497cb74`, `lib/agents.ts`)
 - `extensions/instance/README.md` gives one fixed default preview model. The preview uses its assigned family when no model pin is set (`741ec0da`, `extensions/instance/server.ts`)
 - `docs/settings.md` says Update checks hourly. The timer compares every five minutes; only fetches have an hourly gate (`extensions/update/server.ts`, `extensions/update/README.md`)
-- `docs/settings.md` omits `showme` from the built-ins that ship off by default, but `defaultOff` includes it (`773cdf7a`, `shared/extension-api.ts`)
 - `README.md` says that a branch starts from @ultimate's latest compaction summary and everything since. A branch starts with a fresh context and its handoff (`2f391dcc`, `extensions/lineage/README.md`)
 - `extensions/subagents/README.md` and the summary family in `lib/families.shared.ts` still name tree abstracts. `89780b1b` removed the abstracts
-- `migrations/2026.12.0-v2.md` lists `keep-warm` among the permanently removed extensions. `0dc0655c` brought Keep warm back on 2026-12-12 (`extensions/keep-warm/README.md`)
+- The opening lines of `extensions/automations/README.md` say "A fire only wakes". Its `## Prompt` section and `extensions/automations/scheduler.ts` show a prompt bar instead of a wake-up when `prompt` is defined (`86eb99b5`)
 
-The v2 cut fixed or removed several older items. `extensions/README.md` no longer conflicts with `lib/`, because the chapters helper is gone from `lib/` (`e0ff0b7f`). The `voice` definition in `docs/subagents.md` and the old list of default-off built-ins in the onboarding README are gone (`1401d351`, `7ae0be64`). The forked `README.md` no longer says that roots run no turns, because @ultimate is now the tally (`89780b1b`).
+`d8a65657` added `video` to `defaultOff` in `shared/extension-api.ts` and updated `docs/settings.md` to list both `showme` and `video`; `f608df1f` removed `keep-warm` from the list of permanently removed extensions. The v2 cut fixed or removed several older items. `extensions/README.md` no longer conflicts with `lib/`, because the chapters helper is gone from `lib/` (`e0ff0b7f`). The `voice` definition in `docs/subagents.md` and the old list of default-off built-ins in the onboarding README are gone (`1401d351`, `7ae0be64`). The forked `README.md` no longer says that roots run no turns, because @ultimate is now the tally (`89780b1b`).
 
 The old pinned-model list is fixed in `docs/subagents.md`. Shipped definitions now name families (`741ec0da`, `b2f7043f`). The event-history description in [Events](../extensions/events.md) does not claim exclusivity, so event triggers do not contradict it (`a7f32b5`). The README now says that some built-ins start off, so it agrees with [D031](decisions/D031-resource-built-ins-off.md) (`464697b3`).
 

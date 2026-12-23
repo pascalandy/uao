@@ -8,7 +8,7 @@ Codemode can call every extension action through `tools.action` (`agents/ultimat
 
 The browser's UI steps operate named controls through each page's agent bridge (`extensions/browser/README.md`). A step on a control marked `data-agent-confirm` fails with "Needs a person" (`extensions/browser/README.md`). An automated browser does not move the user's tabs (`0040f365`).
 
-The Antigravity tool and ACP bridge are dropped (`0c6c0488`). The `video_ask` tool and video extension are dropped (`68e6a206`). Sketch and the `subagent: false` definition field are also dropped (`e6909945`).
+The Antigravity tool and ACP bridge are dropped (`0c6c0488`). The `video` extension returned as a default-off built-in with `watch_video`. It takes a sparse first look within about 60 seconds by default; `full: true`, `start`, and `end` adjust capture. It needs a ChatGPT or Codex login, or `OPENAI_API_KEY` (`d8a65657`, `083d17c2`, `eef5c342`, `f7515f43`, `extensions/video/README.md`). Browser never falls back to installed Google Chrome and groups repeated errors (`ca6e7e35`, `639bea30`). MCP exposes `McpApi` and checks required arguments before it calls a server (`7f2311c6`, `b29a834f`). `coding-tools` refuses to kill PIDs from process lookup (`a2290a5c`). `codemode` bounds conversation listings and refuses a project option on local-only reads (`96430a37`, `ab81d33a`). Sketch and the `subagent: false` definition field are also dropped (`e6909945`).
 
 MCP servers expose their tools through one `mcp` tool (`5eae312d`). Configuration merges user servers with trusted project servers (`extensions/mcp/server.ts`). Transport failures reconnect without resending the failed call (`16a71d81`). Interrupted calls do not replay (`extensions/mcp/README.md`). Configured secret placeholders appear in Settings → Secrets (`90fa141d`). [MCP mechanics](../../../extensions/mcp/README.md) lists the transports and limits, including no OAuth or legacy SSE support.
 
@@ -29,6 +29,7 @@ When the service runs with a delegated cgroup, `bash`, previews, and lander chec
 - `extensions/secrets/`: user-global secrets
 - `extensions/mcp/`: MCP connections, secret declarations, and the single tool
 - `extensions/tester/`: durable test runs and their results
+- `extensions/video/`: video upload and `watch_video`
 - `web/src/sdk/test-hook.ts`: state-based waits for driven pages
 
 ## Decisions

@@ -1,6 +1,4 @@
 import { mkdir, writeFile } from 'node:fs/promises'
-import { createServer } from 'node:http'
-import type { AddressInfo } from 'node:net'
 import { dirname, join, resolve } from 'node:path'
 import {
   fauxAssistantMessage,
@@ -31,7 +29,7 @@ import { SubmitAfter, submitAfter } from '../../conversations/submit.ts'
 import { gather } from '../gather.ts'
 import { VerdictEntry } from '../refs.ts'
 import showme, { actions, Scripts } from '../server.ts'
-import { recordingIn, verdictTool, watch } from '../watch.ts'
+import { verdictTool } from '../verdict.ts'
 
 const previewUrl = 'http://ultimate.localhost:12345'
 const words = 'Make filtering easy.'
@@ -489,56 +487,6 @@ it('ends a recording as reported, never ready, once ShowMe reports a problem wit
   ])
 })
 
-it('watches a recorded clip through upload, question and delete, and refuses clips it did not record', async () => {
-  const f = await fixture()
-  const clip = join(f.root, 'recordings', '1797000000000-a', 'page.webm')
-  await mkdir(dirname(clip), { recursive: true })
-  await writeFile(clip, 'webm bytes')
-  const calls: string[] = []
-  const server = createServer((request, response) => {
-    calls.push(`${request.method} ${request.url}`)
-    request.resume()
-    request.on('end', () => {
-      response.writeHead(200, { 'content-type': 'application/json' })
-      if (request.url === '/files') response.end(JSON.stringify({ id: 'file-1' }))
-      else if (request.url === '/responses')
-        response.end(
-          JSON.stringify({
-            output: [
-              { type: 'video_read_call', start_seconds: 0, end_seconds: 2, frames: { fps: 25 } },
-              { type: 'message', content: [{ text: 'It flashes at 1.2 s.' }] },
-            ],
-            usage: { input_tokens: 10_000, output_tokens: 500 },
-          }),
-        )
-      else response.end('{}')
-    })
-  })
-  await new Promise<void>((done) => server.listen(0, '127.0.0.1', done))
-  closes.push(() => new Promise((done) => server.close(() => done())))
-  const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`
-  const watched = await watch(
-    'key',
-    recordingIn(f.root, clip),
-    'Does it flash?',
-    'low',
-    undefined,
-    base,
-  )
-  expect(watched).toMatchObject({
-    answer: 'It flashes at 1.2 s.',
-    cost: 0.1,
-    reads: ['0–2 s at 25 fps'],
-  })
-  expect(calls).toEqual(['POST /files', 'POST /responses', 'DELETE /files/file-1'])
-  expect(() => recordingIn(f.root, join(f.root, '.ultimate/settings.json'))).toThrow(
-    'Only clips the browser tool recorded',
-  )
-  expect(() => recordingIn(f.root, join(f.root, 'recordings/../secrets.json'))).toThrow(
-    'Only clips the browser tool recorded',
-  )
-})
-
 it("shows a tester's verdict as a card in its owner's conversation, and links the rerun after a fix to it", async () => {
   const f = await fixture()
   const coordinator = await f.branch()
@@ -551,6 +499,9 @@ it("shows a tester's verdict as a card in its owner's conversation, and links th
     return (await tx.createConversation({ ownership: { kind: 'task', taskId: anchor } })).id
   }, context)
   const verdict = verdictTool(f.host)
+  const clip = join(f.root, 'recordings', '1797000000000-a', 'page.webm')
+  await mkdir(dirname(clip), { recursive: true })
+  await writeFile(clip, 'webm bytes')
   let call = 0
   const say = (args: Record<string, unknown>) =>
     verdict.execute(
@@ -560,7 +511,7 @@ it("shows a tester's verdict as a card in its owner's conversation, and links th
         routes: ['Open the conversation'],
         clips: [
           {
-            path: join(f.root, 'recordings', '1797000000000-a', 'page.webm'),
+            path: clip,
             width: 412,
             verdict: args.verdict,
             evidence: [{ from: 1.7, to: 1.74, what: '✓ Final answer, then Ultimate' }],

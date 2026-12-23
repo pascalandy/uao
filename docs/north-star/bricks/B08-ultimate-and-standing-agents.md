@@ -2,7 +2,7 @@
 
 Status: shipped, at the snapshot (`agents/ultimate.md`, `extensions/lineage/README.md`). Source: upstream.
 
-The user talks to one standing agent, @ultimate. Its ongoing conversation manages the project memory, which stays on conversation 1 (`04d60384`). It carries branch outcomes (`extensions/lineage/README.md`). The old separate roots, tally, and abstracts are gone (`extensions/lineage/README.md`, `89780b1b`). @ultimate starts and steers branches (`agents/ultimate.md`).
+The user talks to one standing agent, @ultimate. Its ongoing conversation manages the project memory, which stays on conversation 1 (`04d60384`). It carries branch outcomes (`extensions/lineage/README.md`). The old separate roots, tally, and abstracts are gone (`extensions/lineage/README.md`, `89780b1b`). @ultimate starts and steers branches (`agents/ultimate.md`). The compaction nudge is a prompt bar above its composer. It has buttons for self-improvement or compact now, and it watches only `@ultimate` (`86eb99b5`, `6ff4a3d9`). Self-improve scout tasks use repository evidence only (`5b7601bf`).
 
 @ultimate can also pursue a user-granted hands-off goal ([B12](B12-human-in-the-loop.md), `agents/ultimate.md`).
 
@@ -14,9 +14,7 @@ The Voice standing agent is gone ([D019](../decisions/D019-standing-agents.md), 
 
 A failed run of a standing agent, @ultimate included, shows as a card in its own transcript (`39bf0a76`). @ultimate can propose a hands-off goal as a card that the user starts with one press (`1b9c842a`).
 
-The built-in `compaction-nudge` automation writes a nudge line into each conversation that can compact when it crosses 40% context by default. The line starts no run; the agent reads it with its next request. The nudge re-arms as soon as context drops below the threshold, as a compaction makes it (`5576435f`, `extensions/automations/triggers.ts`, `extensions/automations/README.md`).
-
-When @ultimate receives the compaction nudge, it offers a self-improvement pass before it compacts. On approval, it starts a `Self-improvement` branch that uses the `self-improve` skill (`e50097d6`, `agents/ultimate.md`, `skills/self-improve/SKILL.md`).
+The compaction prompt bar's first button sends `Run a self-improvement pass, then compact.` as normal user input. @ultimate starts a `Self-improvement` branch that follows `skills/self-improve/SKILL.md` before it compacts (`e50097d6`, `86eb99b5`, `6ff4a3d9`, `extensions/automations/README.md`, `agents/ultimate.md`).
 
 Keep warm remains available and is on by default. It can renew @ultimate's prompt cache during a long break, and the user can turn it off in Settings (`extensions/keep-warm/README.md`).
 

@@ -4,6 +4,8 @@ Status: shipped, at the snapshot (`server/extensions.ts`, `extensions/settings/R
 
 Each feature that is not core infrastructure is an extension folder with server or web facets (`extensions/README.md`). A user or a project adds, replaces, or disables a feature with no change to the core (`docs/settings.md`). A surface lets an extension provide a full-screen app with the agent one keystroke away (`docs/extensions/surfaces.md`).
 
+The snapshot adds `open`, `speech`, `openai-voice`, and `gemini-voice`, and returns the `video` extension (`extensions/open/README.md`, `extensions/speech/README.md`, `extensions/openai-voice/README.md`, `extensions/gemini-voice/README.md`, `extensions/video/README.md`). Public modules import through `@ultimate/` (`c7616f96`). Discovery reports React-only web facets (`420ed2b9`). Open extensions reload in a batch (`cf204e48`). The migration guide lists current extension contracts (`55394995`, `migrations/2026.12.2-extension-contracts.md`).
+
 The v2 cut drops these extensions:
 
 - `acp` and `antigravity` (`0c6c0488`)
