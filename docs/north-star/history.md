@@ -986,8 +986,6 @@ git log --merges --format=%s 62e250ce | awk '
 
 Output: `657 15 203 106 24 493`.
 
-Output: `606 15 201 106 24 444`.
-
 ### How the process changed
 
 - Eras 1 and 2: each commit went to `main` directly. No merge predates 2026-10-12

@@ -118,7 +118,7 @@ These areas changed on 2026-12-19, 2026-12-20, and 2026-12-21, the last three fu
 | Tests              | `test/`                          |      14 | Tests cover transcript, speech, and video changes (`a0b0726b`, `455182ca`, `316cc3e2`) |
 | Web app            | `web/src/app/`                   |      13 | The work fold and composer changed (`455182ca`, `9ff0c5b2`, `4aada2be`)                |
 | SDK                | `web/src/sdk/`                   |       8 | The SDK carries message and thinking summaries (`889e3bb9`, `ac52c4bd`, `9e91d5c6`)    |
-| Messages           | `extensions/messages/`           |       6 | Message quotes and reopened branches (`63a2ed88`)                                      |
+| Messages           | `extensions/messages/`           |       6 | Message quotes and reopened branches (`63a2ed88`, `889e3bb9`)                          |
 | Compact transcript | `extensions/compact-transcript/` |       5 | Live thinking summaries roll into the work fold (`48badf37`, `9e91d5c6`, `d115e4de`)   |
 | Docs               | `docs/`                          |       5 | Docs describe video, quotes, and speech changes (`a0b0726b`, `64f8f910`, `d8a65657`)   |
 | Speech             | `extensions/speech/`             |       4 | Shared speech providers shipped (`3768e5b6`, `4a49b573`, `9236e1ca`)                   |
