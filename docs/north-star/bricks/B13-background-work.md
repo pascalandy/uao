@@ -26,7 +26,7 @@ Custom prompt automations survive restarts (`0c5c518c`). Unreadable schedules na
 
 ## Decisions
 
-- [D049](../decisions/D049-automations-only-wake.md) Use automations only to wake conversations
+- [D049](../decisions/D049-automations-only-wake.md) Use automations to wake or show prompt bars
 
 ## Evidence
 
@@ -47,7 +47,7 @@ Custom prompt automations survive restarts (`0c5c518c`). Unreadable schedules na
 - `bf6830af` and `42ab5da0` signal a process group only for an integer pid above 1, because `kill(-1)` reaches every process of the user (`lib/process-group.ts`)
 - `4601a36c` moves automations into the core tier
 - `bc938b06` stops counting skipped fires toward the hourly cap
-- `4e4e4ed6` rebuilds automations with three wake-only triggers
+- `4e4e4ed6` rebuilds automations with three trigger types
 - `5576435f` adds the compaction nudge
 - `4c2810b2` keeps the built-in Cleanup record by key
 - `0dc0655c` adds Keep warm

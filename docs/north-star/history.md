@@ -616,7 +616,7 @@ Subagent cards show who called each tool and what result it returned (`e06d046a`
 
 ### Era 15: Distilled
 
-Upstream works on a `v2` branch whose theme is to delete code: "get the most out of Ultimate by removing what it doesn't need" (the plan file that `f8da56a5` adds and `d3ccb689` deletes). Chapters and Dream go, so each project keeps one database (`e0ff0b7f`). @ultimate becomes the project's context and compacts itself (`89780b1b`, `5576435f`). On 2026-12-11, `main` moves to the `v2` work (inferred from `git log --merges --first-parent 0634e2ec..62e250ce`), and the first release `2026.12.0` follows (`0639e905`, `8c301069`, `migrations/2026.12.0-v2.md`). The changelog says that this release removes about 31,000 lines ([changelog review](changelog.md)). Outside pull requests continue to land ([table below](#outside-contributions-in-the-december-16-sync)).
+Upstream works on a `v2` branch whose theme is to delete code: "get the most out of Ultimate by removing what it doesn't need" (the plan file that `f8da56a5` adds and `d3ccb689` deletes). Chapters and Dream go, so each project keeps one database (`e0ff0b7f`). @ultimate becomes the project's context and compacts itself (`89780b1b`, `5576435f`). On 2026-12-11, `main` moves to the `v2` work (inferred from `git log --merges --first-parent 0634e2ec..601de180`), and the first release `2026.12.0` follows (`0639e905`, `8c301069`, `migrations/2026.12.0-v2.md`). The changelog says that this release removes about 31,000 lines ([changelog review](changelog.md)). Outside pull requests continue to land ([table below](#outside-contributions-in-the-december-16-sync)).
 
 - Added:
   - the compaction nudge, a built-in automation that tells an agent to compact when its context crosses a set fill (`5576435f`, [B13](bricks/B13-background-work.md))
@@ -833,7 +833,7 @@ Other numbers from #230 to #364 have no merge in this sync's history.
 
 ### Outside contributions in the December 16 sync
 
-`git log --merges --format='%h %s' 0634e2ec..62e250ce` lists the sync's merges. Thirty-five outside pull requests appear in merge subjects that name `PR #<n>`, `pull request #<n>`, or `pr-<n>`. Each row gives the source commit and the merge that brought it into upstream history. Three pull requests have more than one work commit: #608 (`8920cae1`, `7ff6ef15`, `cf2c8659`), #623 (`b2902b4c`, `a18c47b5`, `f14e8ed4`), and #624 (`a5cf020b`, `e592c84a`).
+`git log --merges --format='%h %s' 0634e2ec..601de180` lists the sync's merges. Thirty-five outside pull requests appear in merge subjects that name `PR #<n>`, `pull request #<n>`, or `pr-<n>`. Each row gives the source commit and the merge that brought it into upstream history. Three pull requests have more than one work commit: #608 (`8920cae1`, `7ff6ef15`, `cf2c8659`), #623 (`b2902b4c`, `a18c47b5`, `f14e8ed4`), and #624 (`a5cf020b`, `e592c84a`).
 
 | PR                                                 | Change                                                               | Work commit and merge  |
 | -------------------------------------------------- | -------------------------------------------------------------------- | ---------------------- |
@@ -881,57 +881,57 @@ Release `2026.12.2` (`448339b8`) brings the returning `video` extension (`d8a656
 
 `git log --merges --format='%h %s' 601de180..62e250ce` lists the sync's merges. Forty-nine outside pull requests appear in merge subjects that name `PR #<n>`, `pull request #<n>`, `branch 'pr-<n>'`, or `branch 'pr<n>'`, excluding `2b129939` (`Merge main into PR #809 branch`). Each row gives the work commit or commits from the merged side, then the merge commit. Pull requests #713, #743, #777, and #818 include multiple work commits.
 
-| PR                                                 | Change                                                                                | Work commit(s) and merge           |
-| -------------------------------------------------- | ------------------------------------------------------------------------------------- | ---------------------------------- |
-| [#703](https://github.com/HazAT/ultimate/pull/703) | Read aloud: a dropped OpenAI voice socket asks a new one once, so reading goes on     | `a429c905`, `f2aceb16`             |
-| [#707](https://github.com/HazAT/ultimate/pull/707) | Models: Show the active model when the recorded family no longer matches              | `320776ab`, `12e3fac9`             |
-| [#708](https://github.com/HazAT/ultimate/pull/708) | Browser: group repeated errors and limit diagnostics per call                         | `639bea30`, `95ca517a`             |
-| [#709](https://github.com/HazAT/ultimate/pull/709) | Extensions: Confirm before disabling project setup                                    | `ece0358e`, `7d3b9974`             |
-| [#710](https://github.com/HazAT/ultimate/pull/710) | MCP: report missing required arguments before calling the server                      | `b29a834f`, `2396aee1`             |
-| [#713](https://github.com/HazAT/ultimate/pull/713) | Make every font rule read --font-sans and --font-mono                                 | `d277cc07`, `1f3a67ef`, `22e05c46` |
-| [#714](https://github.com/HazAT/ultimate/pull/714) | warn when a subagent definition falls back to the parent model                        | `cdfeaba6`, `42bca065`             |
-| [#715](https://github.com/HazAT/ultimate/pull/715) | Extensions: report React-only web facets during discovery                             | `420ed2b9`, `7d1011c0`             |
-| [#716](https://github.com/HazAT/ultimate/pull/716) | Subagents: retire renamed or deleted residents without a restart                      | `6712ff31`, `61c2df64`             |
-| [#717](https://github.com/HazAT/ultimate/pull/717) | Browser: synchronize the final keypress flush test                                    | `f69bd26b`, `fe599574`             |
-| [#718](https://github.com/HazAT/ultimate/pull/718) | Messages: distinguish Send clicks from long presses in the keyboard test              | `9c3a5817`, `7ea2dd84`             |
-| [#721](https://github.com/HazAT/ultimate/pull/721) | Fix: Let Codemode bound conversation listings                                         | `96430a37`, `0fc42362`             |
-| [#724](https://github.com/HazAT/ultimate/pull/724) | a .git file that is not a Git link makes its folder its own decision root             | `fccee338`, `1ae98038`             |
-| [#730](https://github.com/HazAT/ultimate/pull/730) | keep the picker's search unfocused on touch keyboards                                 | `60ec6356`, `cd9ff2e7`             |
-| [#731](https://github.com/HazAT/ultimate/pull/731) | Free a concluded worktree whose commits are already pushed                            | `817b5fa1`, `d2306a3a`             |
-| [#732](https://github.com/HazAT/ultimate/pull/732) | perf(trace): bound the row cap by max(rowid), not an OFFSET scan                      | `d65a0909`, `9980d4d2`             |
-| [#734](https://github.com/HazAT/ultimate/pull/734) | Automations: an unreadable schedule names every form it accepts                       | `5aff618c`, `a358c64c`             |
-| [#743](https://github.com/HazAT/ultimate/pull/743) | Codemode: note that ultimate.* globals return promises and hint on missing await      | `96fdb836`, `2e118d0f`, `23c63d8d` |
-| [#747](https://github.com/HazAT/ultimate/pull/747) | Workspaces: lander checks run without the host's NODE_ENV                             | `43ea4d45`, `dc3116a5`             |
-| [#756](https://github.com/HazAT/ultimate/pull/756) | Browser never falls back to the installed Google Chrome                               | `ca6e7e35`, `147b1c26`             |
-| [#757](https://github.com/HazAT/ultimate/pull/757) | Errors and prompts that name their next step                                          | `33f6d92e`, `b52edacc`             |
-| [#762](https://github.com/HazAT/ultimate/pull/762) | Lander: kill processes a check started outside its process group                      | `30c48076`, `3e788e40`             |
-| [#765](https://github.com/HazAT/ultimate/pull/765) | refuse kill on PIDs from a process lookup                                             | `a2290a5c`, `fdaa770d`             |
-| [#770](https://github.com/HazAT/ultimate/pull/770) | Messages: the message result names its recipient's #id and title                      | `f15b5e2a`, `e2aa52c3`             |
-| [#772](https://github.com/HazAT/ultimate/pull/772) | System timeline: drag to zoom lanes and events to a time range                        | `50308818`, `ac6775cb`             |
-| [#777](https://github.com/HazAT/ultimate/pull/777) | Workspaces: count a branch's own unlanded commits, not its target's upstream          | `34a53dec`, `2d9a5462`, `9dac61a4` |
-| [#781](https://github.com/HazAT/ultimate/pull/781) | Docs: limit self-improve scout tasks to repository evidence                           | `5b7601bf`, `ff4c5d8e`             |
-| [#783](https://github.com/HazAT/ultimate/pull/783) | Threads: first request shares the source's whole prompt prefix                        | `04208325`, `89d1fc13`             |
-| [#786](https://github.com/HazAT/ultimate/pull/786) | Start a thread from an inbox to-do                                                    | `18995fb6`, `db66788a`             |
-| [#789](https://github.com/HazAT/ultimate/pull/789) | record responseModel on model call trace results                                      | `17930208`, `8aec9e5f`             |
-| [#791](https://github.com/HazAT/ultimate/pull/791) | fix(goal): constrain child conversation refs in goal popover tasks and decision cards | `8cde51e2`, `e9284e56`             |
-| [#796](https://github.com/HazAT/ultimate/pull/796) | Say a refused test command ran nothing; keep personal extensions in migrate-to-v2     | `7ff05388`, `b750a384`             |
-| [#797](https://github.com/HazAT/ultimate/pull/797) | test(e2e): reuse the shared web build and one source copy in two slow tests           | `ea7f25d9`, `9f185bcd`             |
-| [#798](https://github.com/HazAT/ultimate/pull/798) | add submit to the WorkspacesApi contract                                              | `ada78546`, `d1d2128d`             |
-| [#804](https://github.com/HazAT/ultimate/pull/804) | config-path refusal states the rule                                                   | `de0bb569`, `3ce97c3d`             |
-| [#806](https://github.com/HazAT/ultimate/pull/806) | Quickly reference conversations from the composer and sidebar                         | `fdb088d2`, `f85db2d6`             |
-| [#807](https://github.com/HazAT/ultimate/pull/807) | keep-warm renew after terminating tools and price 1-hour writes at 2x                 | `e5d3223b`, `007d6b53`             |
-| [#808](https://github.com/HazAT/ultimate/pull/808) | Lander: skip the remote pre-merge when the submission already contains it             | `99ada353`, `4f114579`             |
-| [#809](https://github.com/HazAT/ultimate/pull/809) | Trust: read a project's decision without taking Pi's trust-file lock                  | `4dc81f5f`, `bd1f1012`             |
-| [#810](https://github.com/HazAT/ultimate/pull/810) | Context test: a 30 s retry countdown, so it never reads exactly 1m                    | `877f2e35`, `9d28c009`             |
-| [#818](https://github.com/HazAT/ultimate/pull/818) | feat(mcp): expose McpApi for extension tool calls                                     | `7f2311c6`, `70f87631`, `e2c1d677` |
-| [#821](https://github.com/HazAT/ultimate/pull/821) | keep the inbox sidebar in place on empty tabs                                         | `296bcfb5`, `4d91cfb3`             |
-| [#824](https://github.com/HazAT/ultimate/pull/824) | Explain which part of ShowMe needs an OpenAI login                                    | `35389f24`, `6b8f9cd8`             |
-| [#825](https://github.com/HazAT/ultimate/pull/825) | status-line: live, smooth tok/s rate                                                  | `b0dd9e00`, `b6b42f22`             |
-| [#827](https://github.com/HazAT/ultimate/pull/827) | keep custom prompt automations across restarts                                        | `0c5c518c`, `fc625414`             |
-| [#828](https://github.com/HazAT/ultimate/pull/828) | persist the process-group run marker so crash recovery kills escaped children         | `7596bdb1`, `35f19bae`             |
-| [#830](https://github.com/HazAT/ultimate/pull/830) | keep generated titles stable across reply refreshes                                   | `a2a082f5`, `9e62ba3b`             |
-| [#836](https://github.com/HazAT/ultimate/pull/836) | copy the source tree without a per-file filter                                        | `74853be7`, `5859136c`             |
-| [#847](https://github.com/HazAT/ultimate/pull/847) | skip the reload snapshot when the page leaves for another origin                      | `860e2353`, `a14ec7de`             |
+| PR                                                 | Change                                                                                       | Work commit(s) and merge           |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------- | ---------------------------------- |
+| [#703](https://github.com/HazAT/ultimate/pull/703) | Retry a dropped OpenAI voice connection so reading can continue                              | `a429c905`, `f2aceb16`             |
+| [#707](https://github.com/HazAT/ultimate/pull/707) | Show the active model when its family differs from the saved family                          | `320776ab`, `12e3fac9`             |
+| [#708](https://github.com/HazAT/ultimate/pull/708) | Group repeated browser errors and limit diagnostics for each call                            | `639bea30`, `95ca517a`             |
+| [#709](https://github.com/HazAT/ultimate/pull/709) | Ask before disabling project setup                                                           | `ece0358e`, `7d3b9974`             |
+| [#710](https://github.com/HazAT/ultimate/pull/710) | Report missing required arguments before calling an MCP server                               | `b29a834f`, `2396aee1`             |
+| [#713](https://github.com/HazAT/ultimate/pull/713) | Read the sans and mono font settings in every font rule                                      | `d277cc07`, `1f3a67ef`, `22e05c46` |
+| [#714](https://github.com/HazAT/ultimate/pull/714) | Warn when a subagent uses the parent model as a fallback                                     | `cdfeaba6`, `42bca065`             |
+| [#715](https://github.com/HazAT/ultimate/pull/715) | Report React-only web facets during extension discovery                                      | `420ed2b9`, `7d1011c0`             |
+| [#716](https://github.com/HazAT/ultimate/pull/716) | Retire renamed or deleted standing agents without a restart                                  | `6712ff31`, `61c2df64`             |
+| [#717](https://github.com/HazAT/ultimate/pull/717) | Wait for the final browser key press to flush in the test                                    | `f69bd26b`, `fe599574`             |
+| [#718](https://github.com/HazAT/ultimate/pull/718) | Tell Send clicks apart from long presses in the keyboard test                                | `9c3a5817`, `7ea2dd84`             |
+| [#721](https://github.com/HazAT/ultimate/pull/721) | Limit the conversations that Codemode can list                                               | `96430a37`, `0fc42362`             |
+| [#724](https://github.com/HazAT/ultimate/pull/724) | Treat a folder with a non-link `.git` file as its own decision root                          | `fccee338`, `1ae98038`             |
+| [#730](https://github.com/HazAT/ultimate/pull/730) | Keep picker search unfocused on touch keyboards                                              | `60ec6356`, `cd9ff2e7`             |
+| [#731](https://github.com/HazAT/ultimate/pull/731) | Release a finished worktree when its commits have been pushed                                | `817b5fa1`, `d2306a3a`             |
+| [#732](https://github.com/HazAT/ultimate/pull/732) | Limit trace rows by the largest row ID without scanning an offset                            | `d65a0909`, `9980d4d2`             |
+| [#734](https://github.com/HazAT/ultimate/pull/734) | List each accepted form when a schedule cannot be read                                       | `5aff618c`, `a358c64c`             |
+| [#743](https://github.com/HazAT/ultimate/pull/743) | Explain that `ultimate.*` globals return promises and suggest `await`                        | `96fdb836`, `2e118d0f`, `23c63d8d` |
+| [#747](https://github.com/HazAT/ultimate/pull/747) | Run lander checks without the host `NODE_ENV` value                                          | `43ea4d45`, `dc3116a5`             |
+| [#756](https://github.com/HazAT/ultimate/pull/756) | Do not use installed Google Chrome as a browser fallback                                     | `ca6e7e35`, `147b1c26`             |
+| [#757](https://github.com/HazAT/ultimate/pull/757) | Name the next step in errors and prompts                                                     | `33f6d92e`, `b52edacc`             |
+| [#762](https://github.com/HazAT/ultimate/pull/762) | Stop check processes that run outside the process group                                      | `30c48076`, `3e788e40`             |
+| [#765](https://github.com/HazAT/ultimate/pull/765) | Refuse to kill a process found by a process lookup                                           | `a2290a5c`, `fdaa770d`             |
+| [#770](https://github.com/HazAT/ultimate/pull/770) | Include the recipient ID and title in a message result                                       | `f15b5e2a`, `e2aa52c3`             |
+| [#772](https://github.com/HazAT/ultimate/pull/772) | Let users zoom the system timeline to selected lanes and events                              | `50308818`, `ac6775cb`             |
+| [#777](https://github.com/HazAT/ultimate/pull/777) | Count a branch's unlanded commits without its target branch commits                          | `34a53dec`, `2d9a5462`, `9dac61a4` |
+| [#781](https://github.com/HazAT/ultimate/pull/781) | Limit self-improve scout tasks to evidence from the repository                               | `5b7601bf`, `ff4c5d8e`             |
+| [#783](https://github.com/HazAT/ultimate/pull/783) | Give a new thread the source conversation's full prompt prefix                               | `04208325`, `89d1fc13`             |
+| [#786](https://github.com/HazAT/ultimate/pull/786) | Start a thread from an Inbox to-do                                                           | `18995fb6`, `db66788a`             |
+| [#789](https://github.com/HazAT/ultimate/pull/789) | Save `responseModel` in model call trace results                                             | `17930208`, `8aec9e5f`             |
+| [#791](https://github.com/HazAT/ultimate/pull/791) | Limit child conversation references in goal tasks and decision cards                         | `8cde51e2`, `e9284e56`             |
+| [#796](https://github.com/HazAT/ultimate/pull/796) | State that a refused test command ran no tests and keep personal extensions during migration | `7ff05388`, `b750a384`             |
+| [#797](https://github.com/HazAT/ultimate/pull/797) | Reuse one web build and source copy in two slow end-to-end tests                             | `ea7f25d9`, `9f185bcd`             |
+| [#798](https://github.com/HazAT/ultimate/pull/798) | Add `submit` to the Workspaces API contract                                                  | `ada78546`, `d1d2128d`             |
+| [#804](https://github.com/HazAT/ultimate/pull/804) | State the rule when config paths are refused                                                 | `de0bb569`, `3ce97c3d`             |
+| [#806](https://github.com/HazAT/ultimate/pull/806) | Reference conversations from the composer and sidebar                                        | `fdb088d2`, `f85db2d6`             |
+| [#807](https://github.com/HazAT/ultimate/pull/807) | Renew keep-warm after tools end and charge twice for one-hour writes                         | `e5d3223b`, `007d6b53`             |
+| [#808](https://github.com/HazAT/ultimate/pull/808) | Skip the remote pre-merge when the submission already includes it                            | `99ada353`, `4f114579`             |
+| [#809](https://github.com/HazAT/ultimate/pull/809) | Read a project's trust decision without locking Pi's trust file                              | `4dc81f5f`, `bd1f1012`             |
+| [#810](https://github.com/HazAT/ultimate/pull/810) | Use a 30-second retry countdown to avoid a reading at exactly one minute                     | `877f2e35`, `9d28c009`             |
+| [#818](https://github.com/HazAT/ultimate/pull/818) | Expose `McpApi` for extension tool calls                                                     | `7f2311c6`, `70f87631`, `e2c1d677` |
+| [#821](https://github.com/HazAT/ultimate/pull/821) | Keep the Inbox sidebar in place when tabs are empty                                          | `296bcfb5`, `4d91cfb3`             |
+| [#824](https://github.com/HazAT/ultimate/pull/824) | Explain which part of ShowMe needs an OpenAI login                                           | `35389f24`, `6b8f9cd8`             |
+| [#825](https://github.com/HazAT/ultimate/pull/825) | Show a smooth, live tokens-per-second rate                                                   | `b0dd9e00`, `b6b42f22`             |
+| [#827](https://github.com/HazAT/ultimate/pull/827) | Keep custom-prompt automations after a restart                                               | `0c5c518c`, `fc625414`             |
+| [#828](https://github.com/HazAT/ultimate/pull/828) | Save the process-group run marker so recovery can stop escaped children                      | `7596bdb1`, `35f19bae`             |
+| [#830](https://github.com/HazAT/ultimate/pull/830) | Keep generated titles stable when replies refresh                                            | `a2a082f5`, `9e62ba3b`             |
+| [#836](https://github.com/HazAT/ultimate/pull/836) | Copy the source tree without filtering individual files                                      | `74853be7`, `5859136c`             |
+| [#847](https://github.com/HazAT/ultimate/pull/847) | Skip the reload snapshot when the page moves to another origin                               | `860e2353`, `a14ec7de`             |
 
 ## Life of a change unit
 
@@ -965,7 +965,7 @@ Landings and their commit trailers can name different conversations. `0eb16c0` n
 | Merge by hand                 | `chore(integration): ...`                     |     24 |
 | Other                         | Free text                                     |    493 |
 
-The row for merges of `main` also counts subjects that start with `Merge main`, and remote-tracking merges of `origin/main` or `coord/main`. Of the 672 landing merges of both shapes, 226 have no trailer and 446 carry trailers (`git log --merges --format='%s %(trailers:key=Ultimate-Conversation,valueonly)' 62e250ce`). Five name conversation 30726, including conflict repair in `23f26ba` (inferred from its body). Two name conversation 377718. The 439 landing merges after `9a79b7f9` name their own conversation. The Other row includes pull request merges and merges of `pr-*` or satellite branches. Its share of all merges grew most in the November 9 sync, from 11.8 to 17.7 percent (53 of 448, then 98 of 553), because outside pull requests land through such merges ([Era 10](#era-10-outside-contributions)). At `11c89136`, the share was 17.9 percent (102 of 570). At `6b6d88b6`, it was 23.6 percent (171 of 726), because the November 18 sync landed 60 outside pull requests. At `e8abe7f1`, it was 24.6 percent (234 of 951). At `d872c7e0`, it was 25.7 percent (299 of 1,164). At `0634e2ec`, it was 27.4 percent (343 of 1,251). At `601de180`, it was 31.8 percent (444 of 1,396). At `62e250ce`, it is 32.9 percent (493 of 1,498). The December 2 sync lands 63 outside pull requests ([table](#outside-contributions-in-the-december-2-sync)). The December 9 sync lands 44 ([table](#outside-contributions-in-the-december-9-sync)). The December 16 sync lands 35 ([table](#outside-contributions-in-the-december-16-sync)). The December 16 sync lands 36 pull requests into the `v2` branch (`git log --merges --format=%s 0634e2ec..601de180 | rg -c 'into v2$'`). The December 23 sync lands 49 outside pull requests ([table](#outside-contributions-in-the-december-23-sync)). The six shapes partition all merges, as the command below checks.
+The row for merges of `main` also counts subjects that start with `Merge main`, and remote-tracking merges of `origin/main` or `coord/main`. Of the 672 landing merges of both shapes, 226 have no trailer and 446 carry trailers (`git log --merges --format='%s %(trailers:key=Ultimate-Conversation,valueonly)' 62e250ce`). Five name conversation 30726, including conflict repair in `23f26ba` (inferred from its body). Two name conversation 377718. The 439 landing merges after `9a79b7f9` name their own conversation. The Other row includes pull request merges and merges of `pr-*` or satellite branches. Its share of all merges grew most in the November 9 sync, from 11.8 to 17.7 percent (53 of 448, then 98 of 553), because outside pull requests land through such merges ([Era 10](#era-10-outside-contributions)). At `11c89136`, the share was 17.9 percent (102 of 570). At `6b6d88b6`, it was 23.6 percent (171 of 726), because the November 18 sync landed 60 outside pull requests. At `e8abe7f1`, it was 24.6 percent (234 of 951). At `d872c7e0`, it was 25.7 percent (299 of 1,164). At `0634e2ec`, it was 27.4 percent (343 of 1,251). At `601de180`, it was 31.8 percent (444 of 1,396). At `62e250ce`, it is 32.9 percent (493 of 1,498). The December 2 sync lands 63 outside pull requests ([table](#outside-contributions-in-the-december-2-sync)). The December 9 sync lands 44 ([table](#outside-contributions-in-the-december-9-sync)). The December 16 sync lands 35 ([table](#outside-contributions-in-the-december-16-sync)). The December 16 sync also has 36 landings into the `v2` branch, `Merge <sha> from #<n> into v2`, which count as Other (`git log --merges --format=%s 0634e2ec..601de180 | rg -c 'into v2$'). The December 23 sync lands 49 outside pull requests ([table](#outside-contributions-in-the-december-23-sync)). The six shapes partition all merges, as the command below checks.
 
 ### Reproduce the merge shapes
 

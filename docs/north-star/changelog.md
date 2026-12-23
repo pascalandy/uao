@@ -8,7 +8,7 @@ Several entries describe code that changed after publication. The release entry 
 
 - Side chat, Voice mode, and the page agent are gone. Threads replace side chats (`26c61f12`, `f9e335ee`)
 - The Antigravity chat, its ACP tasks, and its tools are gone (`0c6c0488`)
-- Video questions, the reel, and the screen recorder are gone (`68e6a206`)
+- The old Gemini `video_ask` tool, the reel, and the screen recorder are gone (`68e6a206`). The `video` extension later returned with `watch_video` (`d8a65657`, `extensions/video/README.md`)
 - Presence, separate viewers, and the sender details are gone (`3ddf9b8c`, `8baa7d25`)
 - Dreams, chapters, and the tally view of project memory are gone (`e0ff0b7f`, `89780b1b`)
 - ShowMe went with the cut and came back as its own extension (`68e6a206`, `181cbdd7`)

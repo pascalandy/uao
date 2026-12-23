@@ -49,7 +49,7 @@ This repository's `.ultimate/agents/reviewer.md` adds the project tool `diff_sca
 - `a5fe6b8` requires project trust before the project setup
 - `248b25f` adds the later-removed `integrate-ultimate` skill; `7ae0be64` removes it
 - `9d40a9b` adds `addTools` overlays
-- `e099781` adds project script triggers; `4e4e4ed6` replaces them with three wake-only trigger types
+- `e099781` adds project script triggers; `4e4e4ed6` replaces them with three trigger types that wake subscribers
 - `f23fbeb` adds skill scopes, diagnostics, and `/skill:name` commands
 - `9e00ce6` keeps personal skills in `~/.ultimate/skills/`
 - `bc3a786` adds three built-in skills for extensions and UI checks

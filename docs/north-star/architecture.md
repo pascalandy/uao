@@ -38,7 +38,7 @@ flowchart LR
 - The npm CLI is a separate bootstrapper. It installs a release clone and then starts `bin/ultimate.ts` (`cli/README.md`)
 - Launcher is an extension in a generation. It starts, wakes, stops, and restarts local or configured remote project instances (`extensions/launcher/README.md`)
 - Lander checks and previews run as child process groups (`lib/process-group.ts`, `extensions/workspaces/README.md`, `extensions/instance/README.md`)
-- Automations only wake their subscribers. Schedules, domain events, and context thresholds are their three trigger types (`extensions/automations/README.md`)
+- Automations wake their subscribers or show a prompt bar above the composer. Schedules, domain events, and context thresholds are their three trigger types (`extensions/automations/README.md`)
 - When the host delegates a cgroup, each work group gets its own cgroup under `work/`. `work.memoryMax` caps all of `work/`, so the kernel can stop that work without stopping the core (`docs/settings.md`)
 - Before a core swap, the host normally drains active work for up to 90 seconds. A recovery restart after a facet load error can skip the drain (`docs/running.md`, `extensions/update/README.md`)
 - The supervisor stops restarting a core that crashed three times in a row, each within 60 seconds of ready (`8ca81954`)
@@ -122,7 +122,7 @@ These flows connect the parts at the snapshot. The linked files hold the mechani
 | `web/src/components/ui/`          | The UI kit over `@ui-sdk/solid`, whose controls agents operate by name            | `skills/solid-ui/SKILL.md`                                              |
 | `extensions/`                     | The built-ins, each with a README                                                 | [Writing extensions](../../extensions/README.md)                        |
 | `cli/`                            | Standalone npm bootstrapper package                                               | [CLI](../../cli/README.md)                                              |
-| `extensions/automations/`         | Schedule, event, and context triggers that only wake subscribers                  | [Automations](../../extensions/automations/README.md)                   |
+| `extensions/automations/`         | Schedule, event, and context triggers that wake subscribers or show prompt bars   | [Automations](../../extensions/automations/README.md)                   |
 | `extensions/compact-transcript/`  | Folds background work into expandable transcript runs                             | [Compact transcript](../../extensions/compact-transcript/README.md)     |
 | `extensions/diff/`                | Branch changes and review comments                                                | [Diff](../../extensions/diff/README.md)                                 |
 | `extensions/inbox/`               | Open questions and other items that wait on the user                              | [Inbox](../../extensions/inbox/README.md)                               |

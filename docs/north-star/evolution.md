@@ -105,7 +105,7 @@ A seam permits new behavior without edits to upstream files. Each seam below is 
 - **Agent definitions.** A new definition or an overlay in `.ultimate/agents/` or `~/.ultimate/agents/` ([Subagents](../subagents.md))
 - **MCP servers.** `mcpServers` in user or trusted project settings adds external tools through one tool ([MCP](../../extensions/mcp/README.md))
 - **Personal setup** in `~/.ultimate/`: `settings.json`, `skills/`, and `AGENTS.md` ([Discovery and settings](../settings.md))
-- **Automations.** The `automation` tool adds a schedule, an event, or a context trigger that wakes a conversation. An automation lives in the session ledger, not in the repository. Script triggers and project manifests are gone (`4e4e4ed6`, `extensions/automations/README.md`)
+- **Automations.** The `automation` tool adds a schedule, an event, or a context trigger that wakes a conversation or shows a prompt bar. An automation lives in the session ledger, not in the repository. Script triggers and project manifests are gone (`4e4e4ed6`, `extensions/automations/README.md`)
 
 Two limits apply. Lander checks, the push target, and the preview family assignment live in upstream file `.ultimate/settings.json`. The project setting wins over the user setting. A change to those project choices requires an edit of that file (inferred from `d6f3657a`, [D036](decisions/D036-previews-on-instance-model.md)). Personal places are outside the repository, so uao cannot keep them under version control (inferred).
 
@@ -113,18 +113,18 @@ Two limits apply. Lander checks, the push target, and the preview family assignm
 
 These areas changed on 2026-12-19, 2026-12-20, and 2026-12-21, the last three full days of work at the snapshot. Upstream made 47 work commits in those days (`git log --no-merges --format=%ad --date=short 62e250ce | rg '2026-12-19|2026-12-20|2026-12-21' | wc -l`). Each row uses the same command with `-- <path>`.
 
-| Area               | Path                             | Commits | Change and evidence                                                                    |
-| ------------------ | -------------------------------- | ------: | -------------------------------------------------------------------------------------- |
-| Tests              | `test/`                          |      14 | Tests cover transcript, speech, and video changes (`a0b0726b`, `455182ca`, `316cc3e2`) |
-| Web app            | `web/src/app/`                   |      13 | The work fold and composer changed (`455182ca`, `9ff0c5b2`, `4aada2be`)                |
-| SDK                | `web/src/sdk/`                   |       8 | The SDK carries message and thinking summaries (`889e3bb9`, `ac52c4bd`, `9e91d5c6`)    |
-| Messages           | `extensions/messages/`           |       6 | Message quotes and reopened branches (`63a2ed88`, `889e3bb9`)                          |
-| Compact transcript | `extensions/compact-transcript/` |       5 | Live thinking summaries roll into the work fold (`48badf37`, `9e91d5c6`, `d115e4de`)   |
-| Docs               | `docs/`                          |       5 | Docs describe video, quotes, and speech changes (`a0b0726b`, `64f8f910`, `d8a65657`)   |
-| Speech             | `extensions/speech/`             |       4 | Shared speech providers shipped (`3768e5b6`, `4a49b573`, `9236e1ca`)                   |
-| Read aloud         | `extensions/read-aloud/`         |       4 | Read aloud consumes the shared providers (`455182ca`, `3768e5b6`, `4a49b573`)          |
-| Helpers            | `lib/`                           |       4 | Shared helpers changed with the new providers (`061940f5`, `97cf6b3f`, `3768e5b6`)     |
-| Project setup      | `.ultimate/`                     |       4 | Project prompts and definitions changed (`f86d3f03`, `363747f9`, `9ce1d12d`)           |
+| Area               | Path                             | Commits | Change and evidence                                                                                                                   |
+| ------------------ | -------------------------------- | ------: | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Tests              | `test/`                          |      14 | Tests cover live thinking, speech disable-each, and chunked video uploads (`ac52c4bd`, `80150ad7`, `d03ba8d2`)                        |
+| Web app            | `web/src/app/`                   |      13 | The work fold and composer changed (`455182ca`, `9ff0c5b2`, `4aada2be`)                                                               |
+| SDK                | `web/src/sdk/`                   |       8 | The SDK carries message and thinking summaries (`889e3bb9`, `ac52c4bd`, `9e91d5c6`)                                                   |
+| Messages           | `extensions/messages/`           |       6 | Message quotes and reopened branches (`63a2ed88`, `889e3bb9`)                                                                         |
+| Compact transcript | `extensions/compact-transcript/` |       5 | Live thinking summaries roll into the work fold (`48badf37`, `9e91d5c6`, `d115e4de`)                                                  |
+| Docs               | `docs/`                          |       5 | Docs cover video in settings and message quotes and the reference picker (`d8a65657`, `64f8f910`, `889e3bb9`, `a0b0726b`, `d22dd8e4`) |
+| Speech             | `extensions/speech/`             |       4 | Shared speech providers shipped (`3768e5b6`, `4a49b573`, `9236e1ca`)                                                                  |
+| Read aloud         | `extensions/read-aloud/`         |       4 | Read aloud consumes the shared providers (`455182ca`, `3768e5b6`, `4a49b573`)                                                         |
+| Helpers            | `lib/`                           |       4 | Shared helpers changed with the new providers (`061940f5`, `97cf6b3f`, `3768e5b6`)                                                    |
+| Project setup      | `.ultimate/`                     |       4 | Project prompts and definitions changed (`f86d3f03`, `363747f9`, `9ce1d12d`)                                                          |
 
 The v2 cut touches most folders from 2026-12-08 to 2026-12-11, before these three days ([Era 15](history.md#era-15-distilled)). This table counts author dates, including contributions merged later.
 

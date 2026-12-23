@@ -76,6 +76,7 @@ These upstream texts disagree with the code at the snapshot. uao records these d
 - `docs/settings.md` says Update checks hourly. The timer compares every five minutes; only fetches have an hourly gate (`extensions/update/server.ts`, `extensions/update/README.md`)
 - `README.md` says that a branch starts from @ultimate's latest compaction summary and everything since. A branch starts with a fresh context and its handoff (`2f391dcc`, `extensions/lineage/README.md`)
 - `extensions/subagents/README.md` and the summary family in `lib/families.shared.ts` still name tree abstracts. `89780b1b` removed the abstracts
+- The opening lines of `extensions/automations/README.md` say "A fire only wakes". Its `## Prompt` section and `extensions/automations/scheduler.ts` show a prompt bar instead of a wake-up when `prompt` is defined (`86eb99b5`)
 
 `d8a65657` added `video` to `defaultOff` in `shared/extension-api.ts` and updated `docs/settings.md` to list both `showme` and `video`; `f608df1f` removed `keep-warm` from the list of permanently removed extensions. The v2 cut fixed or removed several older items. `extensions/README.md` no longer conflicts with `lib/`, because the chapters helper is gone from `lib/` (`e0ff0b7f`). The `voice` definition in `docs/subagents.md` and the old list of default-off built-ins in the onboarding README are gone (`1401d351`, `7ae0be64`). The forked `README.md` no longer says that roots run no turns, because @ultimate is now the tally (`89780b1b`).
 
