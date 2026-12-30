@@ -6,10 +6,10 @@ This file says how uao relates to `HazAT/ultimate`: the snapshot, the fork point
 
 Each status in the north-star is true at the snapshot:
 
-- Upstream: `HazAT/ultimate` at `62e250ce`, 2026-12-22 (author date), after release `2026.12.2` (`448339b8`)
-- Fork: `pascalandy/uao` at `aae5ae34`, 2026-12-23, the merge of this snapshot
+- Upstream: `HazAT/ultimate` at `f63ee10c`, 2026-12-28 (author date), release `2026.12.3`
+- Fork: `pascalandy/uao` at `0d92329a`, 2026-12-30, the merge of this snapshot
 
-`git log --oneline 62e250ce..$(git merge-base HEAD upstream/main)` lists the upstream commits that the map does not cover. No output means the map is current. The command needs the `upstream` remote.
+`git log --oneline f63ee10c..$(git merge-base HEAD upstream/main)` lists the upstream commits that the map does not cover. No output means the map is current. The command needs the `upstream` remote.
 
 The [changelog review](changelog.md) compares the public entries with this snapshot and records later upstream changes. Read that review when you assess a sync. Later upstream entries do not change a brick's status until their code reaches uao.
 
@@ -27,6 +27,7 @@ The [changelog review](changelog.md) compares the public entries with this snaps
 - 2026-12-09: upstream `0634e2ec` (2026-12-09), merged into uao by `81c6fe3b`, the fifth Wednesday run of the job `uao-sync`. The sync has 226 work commits and 87 merges
 - 2026-12-16: upstream `601de180` (2026-12-15), merged into uao by `673aa7dd`, the sixth Wednesday run of the job `uao-sync`. The sync has 362 work commits and 145 merges. It brings the v2 cut and the first two releases, `2026.12.0` and `2026.12.1` ([Era 15](history.md#era-15-distilled))
 - 2026-12-23: upstream `62e250ce` (2026-12-22), merged into uao by `aae5ae34`, the seventh Wednesday run of the job `uao-sync`. The sync has 157 work commits and 102 merges. It brings release `2026.12.2`, speech provider extensions, prompt bars, message quotes, live thinking summaries, and the return of the `video` extension ([Era 16](history.md#era-16-release-2026122-and-extensions))
+- 2026-12-30: upstream `f63ee10c` (2026-12-28), merged into uao by `0d92329a`, the eighth Wednesday run of the job `uao-sync`. The sync has 70 work commits and 54 merges. It brings release `2026.12.3`, the `farewell` extension, `durable` branch tracking in Update and the npm CLI, and the announcement that `HazAT/ultimate` moves to Pi Roam ([Era 17](history.md#era-17-move-to-pi-roam-and-release-2026123))
 
 ## Fork point
 
@@ -44,12 +45,13 @@ uao forked from upstream `33c05e9` on 2026-10-23. Its first commit after the for
 uao does not change these files ([D034](decisions/D034-follow-upstream.md)). Read each pointer with its meaning in uao:
 
 - [Push permission](../../AGENTS.md#push-permission) and `docs/worktrees.md` name `origin` as `HazAT/ultimate`. In uao, `origin` is `pascalandy/uao`
-- `README.md`, `cli/README.md`, and the [explainer](sources/explainer-page.md) give setup steps for `HazAT/ultimate`. The npm command clones `HazAT/ultimate` by default (`cli/ultimate.mjs`). A uao setup must use `pascalandy/uao` instead (inferred from the remotes)
+- `README.md`, `cli/README.md`, and the [explainer](sources/explainer-page.md) give setup steps for `HazAT/ultimate`. The npm command (`npx ultimate@1`) clones `HazAT/ultimate` at `durable` once that branch exists, or its default branch otherwise (`cli/ultimate.mjs`, `0d0ee8d0`, `96db5b93`). A uao setup must use `pascalandy/uao` instead (inferred from the remotes)
 - `CONTRIBUTING.md` and `agents/ultimate.md` search `HazAT/ultimate` for feature reference PRs (`465cf344`). The contribution policy now accepts selected core improvements ([D016](decisions/D016-personal-project.md))
-- `.ultimate/skills/ultimate-release/SKILL.md` checks the release workflow and the release tag in `HazAT/ultimate` (`9ec3ed71`)
-- `extensions/update/` compares the clone with `origin`. In uao, the extension follows `pascalandy/uao` (inferred from `extensions/update/README.md` and the remotes). Its default `stable` channel follows the newest local release tag that `origin/<default branch>` contains (`014d87cb`, `extensions/update/clone.ts`). `pascalandy/uao` has no release tag at this snapshot (`git ls-remote --tags origin`), but a clone that also fetches `upstream` has its tags, and they become reachable once a sync merges them. A fresh clone of `pascalandy/uao` alone has no release tag, so on `stable` it reports that no stable release exists (inferred from `extensions/update/clone.ts`). A self-hosted dev checkout always follows the branch (`extensions/update/README.md`)
+- `.ultimate/skills/ultimate-release/SKILL.md` and `.github/workflows/release.yml` check the release workflow and the release tag against `durable` in `HazAT/ultimate`, and publish `cli/` with `--tag app` (`9ec3ed71`, `44e12914`, `4e2ff7c6`)
+- `extensions/update/` compares the clone with `origin`. In uao, the extension follows `pascalandy/uao` (inferred from `extensions/update/README.md` and the remotes). Its default `stable` channel follows the newest local release tag that `origin/<default branch>` contains (`014d87cb`, `extensions/update/clone.ts`). `extensions/update/durable.ts` moves an installed clone from `origin/main` to `origin/durable` once `origin/main` holds an unrelated project, and refuses an unrelated `origin/main` (`426cf413`). `pascalandy/uao` has no release tag at this snapshot (`git ls-remote --tags origin`), but a clone that also fetches `upstream` has its tags, and they become reachable once a sync merges them. A fresh clone of `pascalandy/uao` alone has no release tag, so on `stable` it reports that no stable release exists (inferred from `extensions/update/clone.ts`). A self-hosted dev checkout always follows the branch (`extensions/update/README.md`)
 - `.ultimate/settings.json` sets `"push": "origin"`, so the lander pushes to `pascalandy/uao` (inferred from the remotes)
 - `README.md` tells a fork to paste the changelog's follow prompt into @ultimate (`c19ee333`). uao does not need that prompt, because it merges upstream each week ([D034](decisions/D034-follow-upstream.md))
+- `README.md` and `extensions/farewell/` announce that `HazAT/ultimate` is moving to Ultimate for Pi Roam (`https://ultimate.engineer/`), that `npx ultimate@1` and the `durable` branch keep this standalone app, and that a clone must never merge the new Pi Roam `main` into this app (`79a0e457`, `30849d25`, `549f421b`, `701b2a73`)
 
 The old machine-specific paths and user names in `docs/worktrees.md`, `docs/running.md`, and `extensions/pause/README.md` are gone (`eb5b61d2`). The comment cleanup removed the links to `HazAT/ultimate` pull requests from `lib/schema.ts` and `server/http.ts` (`950a7ef9`, `b889d083`, [D045](decisions/D045-code-explains-itself.md)). `AGENTS.md` no longer advertises the private backup Worker (`55544315`). The cloud README no longer names `HazAT/ultimate-fleet`; it says that the Worker lives in its own repository and is deployed from there (`extensions/cloud/README.md`, `65b15d79`). The Dream workflow and the integration skill, which also searched `HazAT/ultimate`, are gone (`e0ff0b7f`, `7ae0be64`).
 

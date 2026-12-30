@@ -25,7 +25,7 @@ This file defines the names in uao. Each thing has one name, and each name has o
 
 - **Project**: the repository that Ultimate works on. It can be Ultimate's own clone or another repository (`docs/running.md`)
 - **Clone**: the checkout of Ultimate's code that the host runs from. Code: `host.ultimateRoot` (`extensions/update/README.md`). Not: the project
-- **npm CLI**: the `ultimate` package that bootstraps a release clone, installs it, and starts `bin/ultimate.ts` (`cli/README.md`)
+- **npm CLI**: the `ultimate@1` package (`--tag app`) that bootstraps a release clone from `durable` or the default branch, installs it, and starts `bin/ultimate.ts` (`cli/README.md`, `0d0ee8d0`, `96db5b93`)
 - **Home**: the folder that holds the state of one project, by default under `~/.ultimate/projects/` (`docs/running.md`)
 - **Conversation**: one durable transcript with its agent, tools, and tasks (`docs/durability.md`)
 - **Branch**: a conversation that @ultimate, another standing agent, or a thread starts for one feature, fix, or experiment. It starts with a fresh context and a handoff (`extensions/lineage/README.md`, `extensions/sidebar/README.md`, `extensions/threads/README.md`). Not: a subagent
@@ -139,6 +139,7 @@ This file defines the names in uao. Each thing has one name, and each name has o
 - **Project trust**: the user's choice to load a project's `.ultimate/` folder. Until the user chooses, Ultimate uses only the global setup. Code: decision `local` or `global` (`docs/settings.md`)
 - **Speech provider**: an extension that supplies a voice to the `speech` extension (`3768e5b6`, `extensions/speech/README.md`)
 - **Place link**: a link that opens a place through `#open-` (`21fbdfa1`, `extensions/open/README.md`)
+- **Farewell card**: a one-time card above @ultimate's composer that announces the move to Pi Roam and how to stay on this app (`30849d25`, `extensions/farewell/README.md`)
 
 ## Background work and records
 

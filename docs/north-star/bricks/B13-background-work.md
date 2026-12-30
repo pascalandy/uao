@@ -10,7 +10,7 @@ Event filters can name a standing agent. The name resolves to that agent's curre
 
 Automations are in the core tier, so settings cannot turn them off ([Core tier](../../../docs/extensions/core-tier.md), [Automations](../../../extensions/automations/README.md)).
 
-Built-in automations include `Cleanup`, which wakes @ultimate every 14 days to offer archiving old conversations ([Automations](../../../extensions/automations/README.md), `agents/ultimate.md`). `Night watch` wakes @ultimate every 30 minutes and starts paused ([Automations](../../../extensions/automations/README.md)). A `compaction-nudge` shows a prompt bar above @ultimate's composer when context crosses 40 percent. It watches only @ultimate and starts no run (`86eb99b5`, `6ff4a3d9`, [Automations](../../../extensions/automations/README.md)). An ordinary context condition re-arms only ten points below its threshold (`extensions/automations/triggers.ts`).
+Built-in automations include `Cleanup`, which wakes @ultimate every 14 days to offer archiving old conversations ([Automations](../../../extensions/automations/README.md), `agents/ultimate.md`). `Night watch` wakes @ultimate every 30 minutes and starts paused ([Automations](../../../extensions/automations/README.md)). A `compaction-nudge` shows a prompt bar above @ultimate's composer when context crosses 40 percent. It watches only @ultimate and starts no run (`86eb99b5`, `6ff4a3d9`, [Automations](../../../extensions/automations/README.md)). A new compaction-nudge percent applies from the next measurement (`155b730e`). A context condition re-arms as soon as context drops below its threshold, and changing its target or threshold re-arms and checks it at once while enabled (`d95c19e2`, `2e8723fc`, `55846085`, `extensions/automations/triggers.ts`, [Automations](../../../extensions/automations/README.md)).
 
 The `goal` extension keeps a reminder automation while a hands-off goal runs ([Goal](../../../extensions/goal/README.md), [Automations](../../../extensions/automations/README.md)).
 
@@ -56,4 +56,5 @@ Custom prompt automations survive restarts (`0c5c518c`). Unreadable schedules na
 - `5aff618c` names every accepted schedule form in errors
 - `e5d3223b` renews Keep warm after terminating tools and prices one-hour writes at 2x
 - `7596bdb1` persists process-group run markers for crash recovery
+- `d95c19e2` and `2e8723fc` re-arm context conditions on compaction, threshold change, and as soon as context drops below the threshold
 - `ef738270` removes automation grants ([D039](../decisions/D039-remove-automation-grants.md), replaced by D049)

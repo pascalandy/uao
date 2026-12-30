@@ -4,7 +4,7 @@ Status: shipped, at the snapshot (`server/extensions.ts`, `extensions/settings/R
 
 Each feature that is not core infrastructure is an extension folder with server or web facets (`extensions/README.md`). A user or a project adds, replaces, or disables a feature with no change to the core (`docs/settings.md`). A surface lets an extension provide a full-screen app with the agent one keystroke away (`docs/extensions/surfaces.md`).
 
-The snapshot adds `open`, `speech`, `openai-voice`, and `gemini-voice`, and returns the `video` extension (`extensions/open/README.md`, `extensions/speech/README.md`, `extensions/openai-voice/README.md`, `extensions/gemini-voice/README.md`, `extensions/video/README.md`). Public modules import through `@ultimate/` (`c7616f96`). Discovery reports React-only web facets (`420ed2b9`). Open extensions reload in a batch (`cf204e48`). The migration guide lists current extension contracts (`55394995`, `migrations/2026.12.2-extension-contracts.md`).
+The snapshot adds `farewell` (`30849d25`, `extensions/farewell/README.md`), after the earlier additions of `open`, `speech`, `openai-voice`, and `gemini-voice`, and the return of `video` (`extensions/open/README.md`, `extensions/speech/README.md`, `extensions/openai-voice/README.md`, `extensions/gemini-voice/README.md`, `extensions/video/README.md`). Public modules import through `@ultimate/` (`c7616f96`). Discovery reports React-only web facets (`420ed2b9`). Open extensions reload in a batch (`cf204e48`). The migration guides list current extension contracts and breaking changes (`55394995`, `migrations/2026.12.2-extension-contracts.md`, `f7716f03`, `fc183e90`, `migrations/2026.12.3-message-reference.md`). UI kit wrappers evaluate `props.children` once (`37eb625b`, `web/src/components/ui/children.ts`).
 
 The v2 cut drops these extensions:
 
@@ -50,6 +50,7 @@ Lint now enforces more rules on extension code: no comments except contract docu
 - `extensions/`: the built-ins, each with a README
 - `extensions/compact-transcript/README.md`: folds live work
 - `extensions/diff/README.md`: shows branch changes in the right panel
+- `extensions/farewell/README.md`: one-time farewell card for the move to Pi Roam
 - `extensions/launcher/README.md`: manages local and remote instances
 - `extensions/settings/README.md`: adds Settings sections
 - `extensions/threads/README.md`: adds conversation forks
@@ -104,3 +105,5 @@ Lint now enforces more rules on extension code: no comments except contract docu
 - `453f6ee8` moves live views into the right panel and Shortcuts and Memory into Settings
 - `f9e335ee` replaces side-chat with threads
 - `ddc8739a` adds this project's diff-scan extension
+- `30849d25` adds the `farewell` extension
+- `f7716f03` and `fc183e90` document the `2026.12.3` contract changes (`Release`, `v2Migration`, and `WorkNarratorInput`)

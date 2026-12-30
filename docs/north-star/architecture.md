@@ -130,7 +130,8 @@ These flows connect the parts at the snapshot. The linked files hold the mechani
 | `extensions/manager/`             | The Extensions section of the Settings page                                       | [Manager](../../extensions/manager/README.md)                           |
 | `extensions/settings/`            | One Settings page with sections contributed by extensions                         | [Settings page](../../extensions/settings/README.md)                    |
 | `extensions/threads/`             | Full-history forks that do not interrupt their source                             | [Threads](../../extensions/threads/README.md)                           |
-| `extensions/update/`              | CalVer releases and stable or nightly update channels                             | [Update](../../extensions/update/README.md)                             |
+| `extensions/update/`              | CalVer releases, update channels, and `durable` branch tracking                   | [Update](../../extensions/update/README.md)                             |
+| `extensions/farewell/`            | One-time farewell card for the move to Pi Roam                                    | [Farewell](../../extensions/farewell/README.md)                         |
 | `.ultimate/extensions/diff-scan/` | Project extension that finds diff findings                                        | [`.ultimate` diff-scan](../../.ultimate/extensions/diff-scan/README.md) |
 | `agents/`                         | Built-in agent definitions                                                        | [Subagents](../subagents.md)                                            |
 | `skills/`                         | Built-in skills for setup, walkthroughs, extensions, and UI checks                | [Discovery and settings](../settings.md)                                |

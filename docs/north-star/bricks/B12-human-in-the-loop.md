@@ -2,7 +2,7 @@
 
 Status: shipped, at the snapshot ([Messages](../../../extensions/messages/README.md), [Inbox](../../../extensions/inbox/README.md)). Source: upstream.
 
-Prompt bars appear above a composer (`86eb99b5`, `9aa47f0a`). A `#open-` place link opens a place (`21fbdfa1`, `extensions/open/README.md`). A user can quote a message into any chat and name projects as chips (`64f8f910`, `7c5b7715`). Quick conversation references are available (`fdb088d2`). Live thinking summaries appear in compact transcript work folds (`9e91d5c6`, `ac52c4bd`). The Inbox folds recently answered, completed, and dismissed items (`8efc8faa`) and starts threads from to-dos (`18995fb6`). The threads panel X hides instead of concluding (`c63e1e09`). The `speech` extension owns the voice registry and chosen voice. `openai-voice` and `gemini-voice` provide voices for Read aloud and the narrator (`3768e5b6`). Video uploads can be chunked up to 256 MB (`d03ba8d2`), and the returning `video` extension provides `watch_video` (`d8a65657`, `extensions/video/README.md`).
+Prompt bars appear above a composer (`86eb99b5`, `9aa47f0a`). The `farewell` extension shows a one-time farewell card above `@ultimate`'s composer announcing the move to Pi Roam, dismissed machine-wide in `~/.ultimate/farewell.json` (`30849d25`, `extensions/farewell/README.md`). A `#open-` place link opens a place (`21fbdfa1`, `extensions/open/README.md`). A user can quote a message into any chat and name projects as chips (`64f8f910`, `7c5b7715`), with machine names containing spaces quoted and code spans binary-searched (`dd6678ea`, `018e4e8d`). Quick conversation references are available (`fdb088d2`). Live thinking summaries appear in compact transcript work folds (`9e91d5c6`, `ac52c4bd`). The Inbox folds recently answered, completed, and dismissed items (`8efc8faa`) and starts threads from to-dos (`18995fb6`). The threads panel X hides instead of concluding (`c63e1e09`). The `speech` extension owns the voice registry and chosen voice. `openai-voice` and `gemini-voice` provide voices for Read aloud and the narrator (`3768e5b6`). Video uploads can be chunked up to 256 MB (`d03ba8d2`), and the returning `video` extension provides `watch_video` (`d8a65657`, `extensions/video/README.md`).
 
 The user stays in control without watching each conversation ([Messages](../../../extensions/messages/README.md)). Questions stay open until the user answers or dismisses them, or @ultimate settles them from the user's words ([Messages](../../../extensions/messages/README.md)). Each non-standing conversation keeps one open question. Its next `ask` closes the earlier question in the same commit ([Messages](../../../extensions/messages/README.md)). A dismissed question sends a note to its asker ([Messages](../../../extensions/messages/README.md)). The user can review a branch diff and send line comments, pause the host, stop one bash call, or start a thread ([Diff](../../../extensions/diff/README.md), [Pause](../../../extensions/pause/README.md), [Coding tools](../../../extensions/coding-tools/README.md), [Threads](../../../extensions/threads/README.md)).
 
@@ -28,7 +28,7 @@ Read aloud puts a speaker button on agent messages. It plays the answer and mark
 
 The user can install the web app on a device's home screen (`web/public/manifest.webmanifest`). Draft images survive a page reload (`web/src/app/drafts.ts`). Compact transcript folds tool calls, thinking, and background updates into an expandable run in every conversation ([Compact transcript](../../../extensions/compact-transcript/README.md)).
 
-The composer attaches files. Images go inline. Other files upload to the host, and the prompt names their path ([Attachments](../../../extensions/attachments/README.md)). The browser resizes images that are too large ([Attachments](../../../extensions/attachments/README.md)). In Diff, changed images appear before and after. A click opens the image viewer ([Diff](../../../extensions/diff/README.md), `ff5c7052`).
+The composer attaches files. Images go inline. Other files upload to the host, with unfinished uploads staged outside the finished folder, and the prompt names their path (`22a4ad72`, `6326ba49`, [Attachments](../../../extensions/attachments/README.md)). The browser resizes images that are too large ([Attachments](../../../extensions/attachments/README.md)). Question cards leave keys to focused place buttons and option previews (`153ac9aa`, `1525a16d`), and the image viewer steps through a card's forwarded images one image at a time (`67b0f77e`, `37eb625b`). In Diff, changed images appear before and after. A click opens the image viewer ([Diff](../../../extensions/diff/README.md), `ff5c7052`).
 
 The optional `push` extension sends Web Push notifications for questions, landings, and @ultimate's failed runs. It can offer Reply and Approve actions ([Push](../../../extensions/push/README.md)). On a phone, rows go edge to edge, and the composer is a sheet on the status line (`1be263cf`, `web/src/index.css`).
 
@@ -57,6 +57,7 @@ The `screen-recorder`, old Gemini `video`, and `reel` extensions were dropped (`
 - [OpenAI voice](../../../extensions/openai-voice/README.md): OpenAI speech
 - [Gemini voice](../../../extensions/gemini-voice/README.md): Gemini speech
 - [Video](../../../extensions/video/README.md): video attachments and questions
+- [Farewell](../../../extensions/farewell/README.md): one-time Pi Roam migration card
 - [Settings](../../../extensions/settings/README.md): extension settings
 - [Image viewer](../../../web/src/components/image-viewer.solid.tsx)
 - `web/public/manifest.webmanifest`: installable web app
@@ -112,3 +113,4 @@ The `screen-recorder`, old Gemini `video`, and `reel` extensions were dropped (`
 - `ff5c7052` adds before-and-after image viewing to Diff
 - `22f8c816` adds line comments to Diff
 - `930a2c10` adds the ShowMe tester
+- `30849d25` adds the one-time Pi Roam farewell card

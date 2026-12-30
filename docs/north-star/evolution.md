@@ -1,6 +1,6 @@
 # Evolution
 
-This file says where uao can change next, and the risk of each kind of change. [history.md](history.md) says how the code got here. Each count is for upstream at `62e250ce`.
+This file says where uao can change next, and the risk of each kind of change. [history.md](history.md) says how the code got here. Each count is for upstream at `f63ee10c`.
 
 ## Change map
 
@@ -11,7 +11,7 @@ Each row is one kind of change. The columns have these meanings:
 - **Layer**: a number from [Layers](architecture.md#layers). "Beside" means next to the layers. "None" means outside them
 - **Goes live**: short for the [layer table](../../AGENTS.md#layers-and-how-they-reload) and [Discovery and settings](../settings.md)
 - **Checks**: "Base" is `pnpm check` and the tests that cover the change ([Conventions](../../AGENTS.md#conventions)). After a submission, the landing queue runs the checks of `.ultimate/settings.json`: `pnpm check`, then `pnpm test:affected`, with timeouts of 120 and 900 seconds (`.ultimate/settings.json`, [B10](bricks/B10-isolates-previews-lander.md)). `pnpm check` covers only the repository (`extensions/README.md`)
-- **Merge risk**: upstream commits that touch the path, from `git log --no-merges --oneline 62e250ce -- '<path>' | wc -l`. Quote a path that contains `*`. High is 100 or more, medium is 20 to 99, and low is 1 to 19. "None" means outside the repository. Frequent upstream edits to a path increase the risk of merge conflicts when uao also edits it (inferred)
+- **Merge risk**: upstream commits that touch the path, from `git log --no-merges --oneline f63ee10c -- '<path>' | wc -l`. Quote a path that contains `*`. High is 100 or more, medium is 20 to 99, and low is 1 to 19. "None" means outside the repository. Frequent upstream edits to a path increase the risk of merge conflicts when uao also edits it (inferred)
 
 For a facet count, use `extensions/*/server.ts` or `extensions/*/api.ts` as the quoted path. For web facets, pass both `extensions/*/web.tsx` and `extensions/*/web.solid.tsx`, because the move to Solid renamed each file ([D046](decisions/D046-solid-interface.md)). For a row with two paths, pass both paths to one `git log`, so a commit counts once.
 
@@ -19,23 +19,23 @@ The runtime risk follows the layer, not the count. A broken web facet shows an e
 
 | Change              | Place                             | Layer  | Goes live              | Checks                 | Merge risk         |
 | ------------------- | --------------------------------- | ------ | ---------------------- | ---------------------- | ------------------ |
-| Web facet           | `extensions/<name>/web.solid.tsx` | 4 or 5 | Rebuild, page switches | Base                   | High, 838          |
-| Server facet        | `extensions/<name>/server.ts`     | 4 or 5 | Reinstall on save      | Base                   | High, 1,527        |
-| Extension contract  | `extensions/<name>/api.ts`        | 4 or 5 | With its importers     | Base, `pnpm deps`      | High, 213          |
+| Web facet           | `extensions/<name>/web.solid.tsx` | 4 or 5 | Rebuild, page switches | Base                   | High, 839          |
+| Server facet        | `extensions/<name>/server.ts`     | 4 or 5 | Reinstall on save      | Base                   | High, 1,549        |
+| Extension contract  | `extensions/<name>/api.ts`        | 4 or 5 | With its importers     | Base, `pnpm deps`      | High, 217          |
 | New built-in        | A new folder in `extensions/`     | 5      | Like its facets        | Base                   | Low, note 1        |
 | Project extension   | `.ultimate/extensions/<name>/`    | 6      | Note 2                 | Base                   | Medium, 44         |
 | Personal extension  | `~/.ultimate/extensions/<name>/`  | 6      | Like its facets        | None                   | None               |
-| Helper              | `lib/`                            | Beside | With its importers     | Base                   | High, 309          |
-| Web core            | `web/`                            | 3      | Rebuild, page switches | Base                   | High, 810          |
-| Core                | `server/`, `shared/`              | 2      | The `restart` tool     | Base                   | High, 380          |
+| Helper              | `lib/`                            | Beside | With its importers     | Base                   | High, 313          |
+| Web core            | `web/`                            | 3      | Rebuild, page switches | Base                   | High, 815          |
+| Core                | `server/`, `shared/`              | 2      | The `restart` tool     | Base                   | High, 388          |
 | Supervisor          | `bin/`                            | None   | `pnpm start` only      | Base                   | Medium, 46         |
-| Built-in definition | `agents/<name>.md`                | Beside | Note 3                 | Base                   | High, 225          |
+| Built-in definition | `agents/<name>.md`                | Beside | Note 3                 | Base                   | High, 226          |
 | Project definition  | A new file in `.ultimate/agents/` | Beside | At its next start      | Base                   | Medium, 74         |
 | Project setting     | `.ultimate/settings.json`         | Beside | Live, `port` at start  | Base                   | Medium, 44         |
 | Personal setting    | `~/.ultimate/settings.json`       | Beside | Live                   | None                   | None               |
-| Project skill       | `.ultimate/skills/<name>/`        | Beside | Note 3                 | Base                   | Medium, 91         |
-| Pi patch            | `patches/`, `pnpm-workspace.yaml` | 1      | Note 5                 | Base, note 5           | Medium, 86, note 5 |
-| Rule                | `AGENTS.md`                       | None   | Note 3                 | Base                   | High, 177          |
+| Project skill       | `.ultimate/skills/<name>/`        | Beside | Note 3                 | Base                   | Medium, 92         |
+| Pi patch            | `patches/`, `pnpm-workspace.yaml` | 1      | Note 5                 | Base, note 5           | Medium, 87, note 5 |
+| Rule                | `AGENTS.md`                       | None   | Note 3                 | Base                   | High, 178          |
 | North-star          | `docs/north-star/`                | None   | When an agent reads it | Base, `check_links.py` | None, 0            |
 
 Notes:
@@ -48,50 +48,50 @@ Notes:
 
 ## Stable parts and parts that change often
 
-The conversation lifecycle and the web app have many historical edits. Recent work added live thinking summaries and message quotes, and added speech providers and video uploads and questions (inferred from the table below and [Areas in motion at the snapshot](#areas-in-motion-at-the-snapshot)). Since `c387c88b`, each extension's tests live in its own folder, so the count of an extension folder includes its tests from that commit on. `git log --no-merges --format=%ad --date=short 62e250ce -- <path>` gives each count. "Last 3 days" counts 2026-12-19 to 2026-12-21. Filter that output with `rg '2026-12-19|2026-12-20|2026-12-21' | wc -l` for the recent count.
+The conversation lifecycle and the web app have many historical edits. Recent work added the `farewell` extension for the Pi Roam move, `durable` branch tracking, release `2026.12.3`, and workspace crash-recovery and background-release fixes (inferred from the table below and [Areas in motion at the snapshot](#areas-in-motion-at-the-snapshot)). Since `c387c88b`, each extension's tests live in its own folder, so the count of an extension folder includes its tests from that commit on. `git log --no-merges --format=%ad --date=short f63ee10c -- <path>` gives each count. "Last 3 days" counts 2026-12-26 to 2026-12-28. Filter that output with `rg '2026-12-26|2026-12-27|2026-12-28' | wc -l` for the recent count.
 
 | Path                            | Commits | Last 3 days | Reading                                       |
 | ------------------------------- | ------: | ----------: | --------------------------------------------- |
-| `test/`                         |   1,773 |          14 | Changes with most features                    |
-| `web/src/sdk`                   |     466 |           8 | The Solid SDK and the stream of reads         |
-| `web/src/app`                   |     466 |          13 | The Solid shell and the work fold             |
-| `extensions/messages`           |     424 |           6 | Messages, reports, and question cards         |
-| `extensions/subagents`          |     357 |           2 | Changes often                                 |
-| `extensions/workspaces`         |     346 |           1 | Changes often                                 |
+| `test/`                         |   1,784 |           4 | Changes with most features                    |
+| `web/src/sdk`                   |     466 |           0 | The Solid SDK and the stream of reads         |
+| `web/src/app`                   |     467 |           0 | The Solid shell and the work fold             |
+| `extensions/messages`           |     433 |           3 | Messages, reports, and question cards         |
+| `extensions/subagents`          |     360 |           1 | Changes often                                 |
+| `extensions/workspaces`         |     357 |           8 | Changes often                                 |
 | `extensions/lineage`            |     320 |           0 | Changes often                                 |
-| `extensions/conversations`      |     300 |           1 | Changes often                                 |
-| `lib/`                          |     309 |           4 | Formatters, secrets, and agent discovery      |
-| `extensions/automations`        |     280 |           0 | Three triggers that wake or show a prompt bar |
-| `agents/`                       |     225 |           0 | Agent tools and instructions                  |
-| `AGENTS.md`                     |     177 |           0 | Project rules and test paths                  |
+| `extensions/conversations`      |     304 |           2 | Changes often                                 |
+| `lib/`                          |     313 |           2 | Formatters, secrets, and agent discovery      |
+| `extensions/automations`        |     284 |           3 | Three triggers that wake or show a prompt bar |
+| `agents/`                       |     226 |           0 | Agent tools and instructions                  |
+| `AGENTS.md`                     |     178 |           1 | Project rules and test paths                  |
 | `extensions/self`               |      86 |           0 | Few recent changes                            |
 | `shared/protocol.ts`            |      74 |           0 | Few recent changes                            |
 | `bin/`                          |      46 |           0 | Few recent changes                            |
-| `extensions/threads`            |      47 |           2 | Note below                                    |
-| `shared/extension-api.ts`       |      30 |           1 | Eight built-ins ship off by default           |
+| `extensions/threads`            |      50 |           1 | Note below                                    |
+| `shared/extension-api.ts`       |      30 |           0 | Eight built-ins ship off by default           |
 | `server/supervisor-protocol.ts` |      15 |           0 | Few recent changes                            |
 
-A count covers 83 days. A low count can mean a new path rather than a stable one. A rename starts a new count, and a reused name joins two counts. `extensions/threads` holds 11 commits of the feature threads of 2026-10-29 and 2026-10-30, and 36 commits of the threads that replace side chat since 2026-12-09 (`050141d2`, `fe08571f`, `f9e335ee`). The side chat folder has 144 commits, including `f9e335ee`, which removed it (`git log --no-merges --oneline 62e250ce -- extensions/side-chat | wc -l`). `extensions/messages` has 424 commits (the command above). The command gives 102 for the Board folder. 94 of them, including the rename `28d657a`, are from the Board extension before it became `extensions/messages`. The other 8 come from the v2 board of 2026-12-09, which `96059add` renamed to the Inbox (`git log --no-merges --oneline 62e250ce -- extensions/board | wc -l`).
+A count covers 89 days. A low count can mean a new path rather than a stable one. A rename starts a new count, and a reused name joins two counts. `extensions/threads` holds 11 commits of the feature threads of 2026-10-29 and 2026-10-30, and 39 commits of the threads that replace side chat since 2026-12-09 (`050141d2`, `fe08571f`, `f9e335ee`). The side chat folder has 144 commits, including `f9e335ee`, which removed it (`git log --no-merges --oneline f63ee10c -- extensions/side-chat | wc -l`). `extensions/messages` has 433 commits (the command above). The command gives 102 for the Board folder. 94 of them, including the rename `28d657a`, are from the Board extension before it became `extensions/messages`. The other 8 come from the v2 board of 2026-12-09, which `96059add` renamed to the Inbox (`git log --no-merges --oneline f63ee10c -- extensions/board | wc -l`).
 
-Thirty-seven extension folders are absent from `extensions/` at snapshot `62e250ce`. Seventeen were absent at `0634e2ec`. The name `threads` came back with `f9e335ee`, so sixteen of those are still absent. The December 16 sync removed twenty-two more: `acp`, `antigravity`, `debug`, `dream`, `health`, `info`, `notices`, `page-agent`, `phase`, `plan`, `presence`, `questions`, `reel`, `review`, `screen-recorder`, `sender`, `share`, `side-chat`, `splash`, `todos`, `video`, and `viewers` (`e0ff0b7f`, `68e6a206`, `3ddf9b8c`, `8baa7d25`, `a4574f48`, `7ae0be64`, `c6b885b5`, `77bbc673`, `4095e3b3`, `dd38a6d3`, `26c61f12`, `f9e335ee`, `0c6c0488`). `showme` also went and came back (`68e6a206`, `181cbdd7`). Before that sync, thirteen folders were deleted, including the minimap, feature threads, Sketch, and the redraws extension (`6dfcf451`, `fe08571f`, `e6909945`, `b4de946d`). Four folders moved into other folders: the Board folder became `extensions/messages` (`28d657a`), the voice folder became `extensions/dictation` (`4533a515`), the live voice folder became the side chat folder (`d9d02fd3`), and the join files of the sync folder moved into `extensions/cloud` when `67caeb65` retired @sync. This command counts folders that appear in history but are absent at the snapshot:
+Thirty-seven extension folders are absent from `extensions/` at snapshot `f63ee10c`. Seventeen were absent at `0634e2ec`. The name `threads` came back with `f9e335ee`, so sixteen of those are still absent. The December 16 sync removed twenty-two more: `acp`, `antigravity`, `debug`, `dream`, `health`, `info`, `notices`, `page-agent`, `phase`, `plan`, `presence`, `questions`, `reel`, `review`, `screen-recorder`, `sender`, `share`, `side-chat`, `splash`, `todos`, `video`, and `viewers` (`e0ff0b7f`, `68e6a206`, `3ddf9b8c`, `8baa7d25`, `a4574f48`, `7ae0be64`, `c6b885b5`, `77bbc673`, `4095e3b3`, `dd38a6d3`, `26c61f12`, `f9e335ee`, `0c6c0488`). `showme` also went and came back (`68e6a206`, `181cbdd7`). Before that sync, thirteen folders were deleted, including the minimap, feature threads, Sketch, and the redraws extension (`6dfcf451`, `fe08571f`, `e6909945`, `b4de946d`). Four folders moved into other folders: the Board folder became `extensions/messages` (`28d657a`), the voice folder became `extensions/dictation` (`4533a515`), the live voice folder became the side chat folder (`d9d02fd3`), and the join files of the sync folder moved into `extensions/cloud` when `67caeb65` retired @sync. This command counts folders that appear in history but are absent at the snapshot:
 
 ```sh
 comm -23 \
-	<(git log --format= --name-only 62e250ce -- extensions | awk -F/ 'NF > 2 { print $2 }' | sort -u) \
-	<(git ls-tree -d --name-only 62e250ce:extensions | sort) | wc -l
+	<(git log --format= --name-only f63ee10c -- extensions | awk -F/ 'NF > 2 { print $2 }' | sort -u) \
+	<(git ls-tree -d --name-only f63ee10c:extensions | sort) | wc -l
 ```
 
-Output: `37`. The `video` folder returned in the December 23 sync (`d8a65657`), so 21 of the 22 folders removed on December 16 remain absent. The sync created `gemini-voice` and `openai-voice` (`3768e5b6`), `open` (`21fbdfa1`), and `speech` (`3768e5b6`), and `video` (`d8a65657`). The `extensions/video` folder has 30 work commits. The December 16 sync added `compact-transcript`, `diff`, `launcher`, `settings`, and `threads` (`12baad5c`, `e8175b5c`, `b7f76f6c`, `6baf783f`, `f9e335ee`). The redraws extension came and went in the November 25 sync, on 2026-11-22 (`d4a349a9`, `b4de946d`). The December 9 sync added `sender`, `shortcuts`, and `showme` (`7d5affb3`, `3a30e891`, `773cdf7a`). The December 2 sync added `acp`, `dictation`, `limits`, `manager`, `page-agent`, `presence`, `tester`, and `viewers` (`fe1c9caa`, `4533a515`, `28555d41`, `1fb577c1`, `a8bd21a4`, `d0e7237a`, `cf59b966`, `585db442`). The November 25 sync added `antigravity`, `reel`, `screen-recorder`, `ui`, and `video` (`76280bf9`, `3abdf324`, `9538d3e2`, `bd5246de`, `604927c2`). The November 18 sync added `diagrams`, `entries`, `projects`, and `read-aloud` (`c23dd36a`, `4601a36c`, `f5e963f1`, `e78fefa8`). The November 11 sync added `inbox` (`995c52d4`). The November 9 sync added `attachments`, `push`, `share`, and `wire` (`80016496`, `ff44988c`, `9b8f1866`). [history.md](history.md#eras) lists the main removals by era.
+Output: `37`. The December 30 sync adds `farewell` (`30849d25`, 9 work commits). The `video` folder returned in the December 23 sync (`d8a65657`), so 21 of the 22 folders removed on December 16 remain absent. The December 23 sync created `gemini-voice` and `openai-voice` (`3768e5b6`), `open` (`21fbdfa1`), and `speech` (`3768e5b6`), and `video` (`d8a65657`). The `extensions/video` folder has 31 work commits. The December 16 sync added `compact-transcript`, `diff`, `launcher`, `settings`, and `threads` (`12baad5c`, `e8175b5c`, `b7f76f6c`, `6baf783f`, `f9e335ee`). The redraws extension came and went in the November 25 sync, on 2026-11-22 (`d4a349a9`, `b4de946d`). The December 9 sync added `sender`, `shortcuts`, and `showme` (`7d5affb3`, `3a30e891`, `773cdf7a`). The December 2 sync added `acp`, `dictation`, `limits`, `manager`, `page-agent`, `presence`, `tester`, and `viewers` (`fe1c9caa`, `4533a515`, `28555d41`, `1fb577c1`, `a8bd21a4`, `d0e7237a`, `cf59b966`, `585db442`). The November 25 sync added `antigravity`, `reel`, `screen-recorder`, `ui`, and `video` (`76280bf9`, `3abdf324`, `9538d3e2`, `bd5246de`, `604927c2`). The November 18 sync added `diagrams`, `entries`, `projects`, and `read-aloud` (`c23dd36a`, `4601a36c`, `f5e963f1`, `e78fefa8`). The November 11 sync added `inbox` (`995c52d4`). The November 9 sync added `attachments`, `push`, `share`, and `wire` (`80016496`, `ff44988c`, `9b8f1866`). [history.md](history.md#eras) lists the main removals by era.
 
 ### Areas that change together
 
-Some paths change together. `comm -12 <(git log --no-merges --format=%h 62e250ce -- <a> | sort) <(git log --no-merges --format=%h 62e250ce -- <b> | sort) | wc -l` counts commits that touch both paths:
+Some paths change together. `comm -12 <(git log --no-merges --format=%h f63ee10c -- <a> | sort) <(git log --no-merges --format=%h f63ee10c -- <b> | sort) | wc -l` counts commits that touch both paths:
 
 - `web/src/app` and `web/src/sdk`: 224 commits. A change to the app often changes the SDK (inferred)
-- `extensions/conversations` paired with `extensions/workspaces`, `extensions/lineage`, or `extensions/subagents`: 103, 96, and 95 commits, respectively. Branches, isolates, and conversations change as one lifecycle (inferred)
+- `extensions/conversations` paired with `extensions/workspaces`, `extensions/lineage`, or `extensions/subagents`: 105, 96, and 95 commits, respectively. Branches, isolates, and conversations change as one lifecycle (inferred)
 - `AGENTS.md` and `extensions/subagents`: 43 commits. A change to delegation changes the rules too (inferred)
 - `server/extensions.ts` and `shared/protocol.ts`: 36 commits
-- `package.json` and `pnpm-lock.yaml`: 55 commits
+- `package.json` and `pnpm-lock.yaml`: 56 commits
 
 ## Seams
 
@@ -111,20 +111,20 @@ Two limits apply. Lander checks, the push target, and the preview family assignm
 
 ## Areas in motion at the snapshot
 
-These areas changed on 2026-12-19, 2026-12-20, and 2026-12-21, the last three full days of work at the snapshot. Upstream made 47 work commits in those days (`git log --no-merges --format=%ad --date=short 62e250ce | rg '2026-12-19|2026-12-20|2026-12-21' | wc -l`). Each row uses the same command with `-- <path>`.
+These areas changed on 2026-12-26, 2026-12-27, and 2026-12-28, the last three calendar days at the snapshot (no work commits carry author date 2026-12-27). Upstream made 40 work commits in those days (`git log --no-merges --format=%ad --date=short f63ee10c | rg '2026-12-26|2026-12-27|2026-12-28' | wc -l`). Each row uses the same command with `-- <path>`.
 
-| Area               | Path                             | Commits | Change and evidence                                                                                                                   |
-| ------------------ | -------------------------------- | ------: | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Tests              | `test/`                          |      14 | Tests cover live thinking, speech disable-each, and chunked video uploads (`ac52c4bd`, `80150ad7`, `d03ba8d2`)                        |
-| Web app            | `web/src/app/`                   |      13 | The work fold and composer changed (`455182ca`, `9ff0c5b2`, `4aada2be`)                                                               |
-| SDK                | `web/src/sdk/`                   |       8 | The SDK carries message and thinking summaries (`889e3bb9`, `ac52c4bd`, `9e91d5c6`)                                                   |
-| Messages           | `extensions/messages/`           |       6 | Message quotes and reopened branches (`63a2ed88`, `889e3bb9`)                                                                         |
-| Compact transcript | `extensions/compact-transcript/` |       5 | Live thinking summaries roll into the work fold (`48badf37`, `9e91d5c6`, `d115e4de`)                                                  |
-| Docs               | `docs/`                          |       5 | Docs cover video in settings and message quotes and the reference picker (`d8a65657`, `64f8f910`, `889e3bb9`, `a0b0726b`, `d22dd8e4`) |
-| Speech             | `extensions/speech/`             |       4 | Shared speech providers shipped (`3768e5b6`, `4a49b573`, `9236e1ca`)                                                                  |
-| Read aloud         | `extensions/read-aloud/`         |       4 | Read aloud consumes the shared providers (`455182ca`, `3768e5b6`, `4a49b573`)                                                         |
-| Helpers            | `lib/`                           |       4 | Shared helpers changed with the new providers (`061940f5`, `97cf6b3f`, `3768e5b6`)                                                    |
-| Project setup      | `.ultimate/`                     |       4 | Project prompts and definitions changed (`f86d3f03`, `363747f9`, `9ce1d12d`)                                                          |
+| Area         | Path                       | Commits | Change and evidence                                                                                                       |
+| ------------ | -------------------------- | ------: | ------------------------------------------------------------------------------------------------------------------------- |
+| Farewell     | `extensions/farewell/`     |       9 | One-time farewell card for the Pi Roam move (`30849d25`, `549f421b`, `701b2a73`)                                          |
+| Workspaces   | `extensions/workspaces/`   |       8 | Crash-interrupted removal rebuilds and background release reports (`e47114fd`, `544312cf`, `9efef71f`)                    |
+| Server       | `server/`                  |       4 | Gzip refusal handling on `/api/models`, real home path comparison, and trace keys (`bb99b2a5`, `28955758`, `08c2ec3f`)    |
+| Tests        | `test/`                    |       4 | CLI `durable` tracking, `/api/models` gzip, and trace error filter tests (`0d0ee8d0`, `bb99b2a5`, `08c2ec3f`)             |
+| Messages     | `extensions/messages/`     |       3 | Option preview keys, ask tool guidance, and shared conversation state (`1525a16d`, `e2a31ff7`, `9f354a46`)                |
+| Automations  | `extensions/automations/`  |       3 | Context condition re-arming and nudge threshold updates (`2e8723fc`, `55846085`, `155b730e`)                              |
+| Migrations   | `migrations/`              |       3 | Release `2026.12.3` guide covering `Release`, `v2Migration`, and `WorkNarratorInput` (`f7716f03`, `fc183e90`, `4e2ff7c6`) |
+| README       | `README.md`                |       3 | Pi Roam move notice, `npx ultimate@1` install, and X contact link (`79a0e457`, `96db5b93`, `f1f3de8e`)                    |
+| Coding tools | `extensions/coding-tools/` |       2 | Stop only the named subagent's background commands (`e612682a`, `6fae412f`)                                               |
+| Helpers      | `lib/`                     |       2 | `durable` branch fast-forward support and shared Solid root helper (`426cf413`, `9f354a46`)                               |
 
 The v2 cut touches most folders from 2026-12-08 to 2026-12-11, before these three days ([Era 15](history.md#era-15-distilled)). This table counts author dates, including contributions merged later.
 
