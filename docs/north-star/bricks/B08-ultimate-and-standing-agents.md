@@ -2,7 +2,7 @@
 
 Status: shipped, at the snapshot (`agents/ultimate.md`, `extensions/lineage/README.md`). Source: upstream.
 
-The user talks to one standing agent, @ultimate. Its ongoing conversation manages the project memory, which stays on conversation 1 (`04d60384`). It carries branch outcomes (`extensions/lineage/README.md`). The old separate roots, tally, and abstracts are gone (`extensions/lineage/README.md`, `89780b1b`). @ultimate starts and steers branches (`agents/ultimate.md`). The compaction nudge is a prompt bar above its composer. It has buttons for self-improvement or compact now, and it watches only `@ultimate` (`86eb99b5`, `6ff4a3d9`). Self-improve scout tasks use repository evidence only (`5b7601bf`).
+The user talks to one standing agent, @ultimate. Its ongoing conversation manages the project memory, which stays on conversation 1 (`04d60384`). It carries branch outcomes (`extensions/lineage/README.md`). The old separate roots, tally, and abstracts are gone (`extensions/lineage/README.md`, `89780b1b`). @ultimate starts and steers branches (`agents/ultimate.md`). It reads threads through the call in their start note, leaving out history from before the fork (`7076ef7b`, `agents/ultimate.md`). The Inbox sends @ultimate its full open to-do list once per context, then only changes (`0517dc50`, `extensions/inbox/README.md`). The `farewell` extension shows a one-time farewell card above @ultimate's composer for the move to Pi Roam (`30849d25`, `extensions/farewell/README.md`). The compaction nudge is a prompt bar above its composer. It has buttons for self-improvement or compact now, and it watches only `@ultimate` (`86eb99b5`, `6ff4a3d9`). Self-improve scout tasks use repository evidence only (`5b7601bf`).
 
 @ultimate can also pursue a user-granted hands-off goal ([B12](B12-human-in-the-loop.md), `agents/ultimate.md`).
 
@@ -27,6 +27,7 @@ Keep warm remains available and is on by default. It can renew @ultimate's promp
 - `extensions/keep-warm/`: prompt-cache pings
 - `skills/self-improve/SKILL.md`: the self-improvement pass
 - `extensions/threads/`: conversation forks
+- `extensions/farewell/`: one-time Pi Roam farewell card
 - `extensions/agent/`: the Agent surface
 
 ## Decisions
