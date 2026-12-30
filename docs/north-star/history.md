@@ -944,32 +944,32 @@ Upstream announces that `HazAT/ultimate` is moving to Ultimate for Pi Roam (`c7b
 
 `git log --merges --format='%h %s' 62e250ce..f63ee10c` lists the sync's merges. Twenty-four outside pull requests appear in merge subjects that name `PR #<n>`, `pull request #<n>`, or `branch 'pr-<n>'`, excluding `c196094a` (`Merge main into #873`). Each row gives the work commit from the merged side, then the merge commit.
 
-| PR                                                 | Change                                                                                  | Work commit and merge  |
-| -------------------------------------------------- | --------------------------------------------------------------------------------------- | ---------------------- |
-| [#848](https://github.com/HazAT/ultimate/pull/848) | Gzip `GET /api/models` responses                                                        | `0e09a86c`, `55fc752a` |
-| [#852](https://github.com/HazAT/ultimate/pull/852) | Schedule worktree release in the background on conclude                                 | `c42465c9`, `e7a53063` |
-| [#853](https://github.com/HazAT/ultimate/pull/853) | Leave keyboard shortcuts to focused place buttons inside question cards                 | `153ac9aa`, `9c83af6f` |
-| [#854](https://github.com/HazAT/ultimate/pull/854) | Skim only the requested range in windowed video quick looks                             | `77a6bd7d`, `75ba365f` |
-| [#855](https://github.com/HazAT/ultimate/pull/855) | Stage unfinished attachment uploads outside the finished folder                         | `22a4ad72`, `5441b88a` |
-| [#857](https://github.com/HazAT/ultimate/pull/857) | Share thread, underway, and sidebar conversation memos across rows                      | `78a5389d`, `dec129dd` |
-| [#865](https://github.com/HazAT/ultimate/pull/865) | Query failed trace calls with `errors: true` and reject unknown query keys              | `36764aea`, `a5020f12` |
-| [#867](https://github.com/HazAT/ultimate/pull/867) | Route nothing for Claude Code's "(no content)" placeholder                              | `5abc96db`, `f0e2dca8` |
-| [#868](https://github.com/HazAT/ultimate/pull/868) | Land on a new Ultimate conversation once so a phone's sidebar stays open                | `9e9411a8`, `94781781` |
-| [#870](https://github.com/HazAT/ultimate/pull/870) | List a symlinked project home once                                                      | `1cc13f40`, `e1576aa3` |
-| [#871](https://github.com/HazAT/ultimate/pull/871) | Binary-search code spans in mentions and quotes                                         | `018e4e8d`, `0666b8ca` |
-| [#872](https://github.com/HazAT/ultimate/pull/872) | Quote machine names with spaces in project references                                   | `dd6678ea`, `d6a3a4be` |
-| [#873](https://github.com/HazAT/ultimate/pull/873) | Run tester and lander commands with `bash` from `PATH`, not `/bin/bash`                 | `fa93dd70`, `c349e627` |
-| [#874](https://github.com/HazAT/ultimate/pull/874) | Fast-forward in the lander regardless of the user's `merge.ff` setting                  | `20a32892`, `68350ac5` |
-| [#876](https://github.com/HazAT/ultimate/pull/876) | Reject unknown read options in Codemode                                                 | `f56d6a5e`, `ff2a2f16` |
-| [#877](https://github.com/HazAT/ultimate/pull/877) | Keep the page in the back/forward cache with the composer focused                       | `106819d2`, `6aafdf83` |
-| [#882](https://github.com/HazAT/ultimate/pull/882) | Skip inherited history and yield between sidebar activity pages                         | `15883e69`, `ee6fac79` |
-| [#884](https://github.com/HazAT/ultimate/pull/884) | Clarify in the ask tool that drafts go in top-level text or option preview              | `ad3b10ef`, `2c4402a8` |
-| [#885](https://github.com/HazAT/ultimate/pull/885) | Evaluate `props.children` once in UI kit wrappers so image viewer arrows step one image | `37eb625b`, `5e69ee81` |
-| [#886](https://github.com/HazAT/ultimate/pull/886) | Step through a card's forwarded images in the image viewer                              | `67b0f77e`, `1341dbe1` |
-| [#889](https://github.com/HazAT/ultimate/pull/889) | Keep the host answering during a Codemode history search                                | `0ec8d349`, `a0d6363f` |
-| [#891](https://github.com/HazAT/ultimate/pull/891) | Include the tailnet URL in the `instance list` tool result                              | `c46589ef`, `2aeb5f68` |
-| [#892](https://github.com/HazAT/ultimate/pull/892) | Re-arm context conditions on compaction, threshold change, and low thresholds           | `d95c19e2`, `98768c18` |
-| [#893](https://github.com/HazAT/ultimate/pull/893) | Yield overlay swipe-to-close to horizontal scrolling and ignore multi-touch             | `8e17144c`, `69da9915` |
+| PR                                                 | Change                                                                                                           | Work commit and merge  |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------- |
+| [#848](https://github.com/HazAT/ultimate/pull/848) | Gzip `GET /api/models` responses                                                                                 | `0e09a86c`, `55fc752a` |
+| [#852](https://github.com/HazAT/ultimate/pull/852) | Schedule worktree release in the background on conclude                                                          | `c42465c9`, `e7a53063` |
+| [#853](https://github.com/HazAT/ultimate/pull/853) | Leave keyboard shortcuts to focused place buttons inside question cards                                          | `153ac9aa`, `9c83af6f` |
+| [#854](https://github.com/HazAT/ultimate/pull/854) | Skim only the requested range in windowed video quick looks                                                      | `77a6bd7d`, `75ba365f` |
+| [#855](https://github.com/HazAT/ultimate/pull/855) | Stage unfinished attachment uploads outside the finished folder; `6326ba49` reserves `.partial` instead          | `22a4ad72`, `5441b88a` |
+| [#857](https://github.com/HazAT/ultimate/pull/857) | Share thread, underway, and sidebar conversation memos across rows                                               | `78a5389d`, `dec129dd` |
+| [#865](https://github.com/HazAT/ultimate/pull/865) | Query failed trace calls with `errors: true`; `08c2ec3f` moves unknown-key checks to Codemode                    | `36764aea`, `a5020f12` |
+| [#867](https://github.com/HazAT/ultimate/pull/867) | Route nothing for Claude Code's "(no content)" placeholder                                                       | `5abc96db`, `f0e2dca8` |
+| [#868](https://github.com/HazAT/ultimate/pull/868) | Land on a new Ultimate conversation once so a phone's sidebar stays open                                         | `9e9411a8`, `94781781` |
+| [#870](https://github.com/HazAT/ultimate/pull/870) | List a symlinked project home once                                                                               | `1cc13f40`, `e1576aa3` |
+| [#871](https://github.com/HazAT/ultimate/pull/871) | Binary-search code spans in mentions and quotes                                                                  | `018e4e8d`, `0666b8ca` |
+| [#872](https://github.com/HazAT/ultimate/pull/872) | Quote machine names with spaces in project references                                                            | `dd6678ea`, `d6a3a4be` |
+| [#873](https://github.com/HazAT/ultimate/pull/873) | Run tester and lander commands with `bash` from `PATH`, not `/bin/bash`                                          | `fa93dd70`, `c349e627` |
+| [#874](https://github.com/HazAT/ultimate/pull/874) | Fast-forward in the lander regardless of the user's `merge.ff` setting                                           | `20a32892`, `68350ac5` |
+| [#876](https://github.com/HazAT/ultimate/pull/876) | Reject unknown read options in Codemode                                                                          | `f56d6a5e`, `ff2a2f16` |
+| [#877](https://github.com/HazAT/ultimate/pull/877) | Keep the page in the back/forward cache with the composer focused                                                | `106819d2`, `6aafdf83` |
+| [#882](https://github.com/HazAT/ultimate/pull/882) | Skip inherited history and yield between sidebar activity pages                                                  | `15883e69`, `ee6fac79` |
+| [#884](https://github.com/HazAT/ultimate/pull/884) | Clarify in the ask tool that drafts go in top-level text or option preview                                       | `ad3b10ef`, `2c4402a8` |
+| [#885](https://github.com/HazAT/ultimate/pull/885) | Evaluate `props.children` once in UI kit wrappers so image viewer arrows step one image                          | `37eb625b`, `5e69ee81` |
+| [#886](https://github.com/HazAT/ultimate/pull/886) | Step through a card's forwarded images in the image viewer; `aee436b7` moves the group to the Inbox reading pane | `67b0f77e`, `1341dbe1` |
+| [#889](https://github.com/HazAT/ultimate/pull/889) | Keep the host answering during a Codemode history search                                                         | `0ec8d349`, `a0d6363f` |
+| [#891](https://github.com/HazAT/ultimate/pull/891) | Include the tailnet URL in the `instance list` tool result                                                       | `c46589ef`, `2aeb5f68` |
+| [#892](https://github.com/HazAT/ultimate/pull/892) | Re-arm context conditions on compaction, threshold change, and low thresholds                                    | `d95c19e2`, `98768c18` |
+| [#893](https://github.com/HazAT/ultimate/pull/893) | Yield overlay swipe-to-close to horizontal scrolling and ignore multi-touch                                      | `8e17144c`, `69da9915` |
 
 ## Life of a change unit
 
